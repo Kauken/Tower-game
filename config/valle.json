@@ -10,9 +10,9 @@
     "PPP.P...P..~~PPP",
     "PMM.UU..M..~~.PP",
     "PM..UU.,,...~~MP",
-    "P.,,...,,.M.~~.P",
-    "PM.,.M..UU..~~MP",
-    "P..M....UU..~~.P",
+    "P.,,.UU,,.M.~~.P",
+    "PM.,.UU.M...~~MP",
+    "P.,M..,,....~~.P",
     "PP..,,M..,,.~~PP",
     "PA.,,,..F..,~~.A",
     "A.,,,,....,,.~~A",
@@ -59,12 +59,12 @@
     },
     {
       "nome": "Le colline di rame",
-      "fino_riga": 12,
+      "fino_riga": 10,
       "era": 3
     },
     {
       "nome": "Il prato di casa",
-      "fino_riga": 23,
+      "fino_riga": 24,
       "era": 1
     },
     {
@@ -76,9 +76,9 @@
   "vista": {
     "cella_iniziale": [
       8,
-      17.6
+      18
     ],
-    "celle_in_larghezza": 8.4,
+    "celle_in_larghezza": 9,
     "zoom_massimo": 1.9,
     "trascina_px": 9
   },

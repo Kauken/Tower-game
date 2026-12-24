@@ -89,7 +89,7 @@ export function gestoPer(p, i, mano) {
   if (!aperta(p, i)) return null
   const o = cosaIn(p, i)
   if (mano.tipo === 'zappa' && !o && !acqua(i)) return 'zappa'
-  if (mano.tipo === 'zappa' && o?.t === 'erba' && !o.alta) return 'zappa'
+  if (mano.tipo === 'zappa' && o?.t === 'erba') return 'zappa'
   if (mano.tipo === 'zappa' && o?.t === 'campo' && !o.seme) return 'spiana'
   if (mano.tipo === 'seme' && o?.t === 'campo' && !o.seme) return 'semina'
   if (mano.tipo === 'ghianda' && piantabile(p, i)) return 'pianta'
@@ -115,7 +115,10 @@ export function applica(p, gesto, i, mano) {
   if (gesto === 'cura') return o?.t === 'campo' && !!o.seme && cura(p, i, o)
   if (gesto === 'servi') return o?.t === 'edificio' && !!edifici[o.id].ricetta && servi(p, a, o)
   if (gesto === 'zappa') {
-    if (!libera(p, i)) return false
+    if (o?.t === 'erba' && o.alta) {
+      racconta(p, 'falciato', { i })
+      for (const [id, n] of Object.entries(natura.erba.da)) metti(p, id, n, i)
+    } else if (!libera(p, i)) return false
     p.celle[i] = { t: 'campo', seme: null, cresce: 0, acqua: false, bevuto: 0 }
     racconta(p, 'zappato', { i })
     return true
@@ -135,6 +138,7 @@ export function applica(p, gesto, i, mano) {
   if (gesto === 'pianta') {
     if (!piantabile(p, i) || quanti(p, 'ghianda') < 1) return false
     p.roba.ghianda--
+    p.piantato = true
     const specie = ['quercia', 'quercia', 'ciliegio', 'pino'][(Math.random() * 4) | 0]
     p.celle[i] = { t: 'albero', specie, vita: natura.albero.colpi, cresce: 0 }
     racconta(p, 'seminato', { i })
