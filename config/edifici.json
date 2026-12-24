@@ -1,45 +1,149 @@
 {
-  "muro": {
-    "nome": "Muro", "icona": "stone-wall", "testo": "Devia l'orda, o la fa fermare a romperlo.", "costo": 9, "vita": 130, "tipo": "muro",
-    "miglioria": { "costo_per": 1.1, "vita_per": 0.9, "testo": "Molto più resistente" }
+  "banco": {
+    "nome": "Banco da lavoro",
+    "testo": "Qui fabbrichi a mano: tieni premuto.",
+    "lato": 1,
+    "costo": {
+      "legno": 6,
+      "pietra": 3
+    },
+    "massimo": 1
   },
-  "spine": {
-    "nome": "Fossa di spine", "scuola": "ferro", "icona": "spikes", "testo": "Si cammina sopra, e fa male. Mettila dove passano.", "costo": 26, "vita": 100, "tipo": "trappola", "passabile": true,
-    "danno": 9, "ricarica": 0.5,
-    "miglioria": { "costo_per": 1, "danno_per": 0.8, "testo": "Punte più lunghe" }
+  "pollaio": {
+    "nome": "Pollaio",
+    "testo": "Le galline mangiano grano e fanno uova.",
+    "lato": 2,
+    "costo": {
+      "asse": 8,
+      "corda": 4
+    },
+    "ricetta": {
+      "dentro": {
+        "grano": 1
+      },
+      "fuori": {
+        "uovo": 1
+      },
+      "s": 9
+    },
+    "capienza": 10,
+    "galline": 3
   },
-  "arcieri": {
-    "nome": "Torretta degli arcieri", "scuola": "ferro", "icona": "watchtower", "testo": "Frecce rapide a chi passa vicino.", "costo": 45, "vita": 110,
-    "tipo": "proiettile", "aspetto": "freccia", "danno": 9, "ricarica": 0.7, "gittata": 105, "velocita": 420, "colpi": 1, "perfora": 1,
-    "miglioria": { "costo_per": 1, "danno_per": 0.7, "vita_per": 0.4, "gittata_per": 0.1, "testo": "Più danno, più vista" }
+  "dispensa": {
+    "nome": "Dispensa",
+    "testo": "+40 posti nel paniere per ogni cosa.",
+    "lato": 1,
+    "costo": {
+      "asse": 14,
+      "corda": 5
+    },
+    "posti": 40
   },
-  "braciere": {
-    "nome": "Braciere", "scuola": "fuoco", "icona": "fire-bowl", "testo": "Fiammate tutt'intorno.", "costo": 55, "vita": 110,
-    "tipo": "nova", "aspetto": "fiamma", "danno": 8, "ricarica": 1.4, "raggio": 62, "colpi": 1, "stato": { "tipo": "brucia", "dps": 5, "s": 2.5 },
-    "miglioria": { "costo_per": 1, "danno_per": 0.6, "vita_per": 0.4, "area_per": 0.12, "stato_per": 0.6, "testo": "Fiamme più alte" }
+  "ruota": {
+    "nome": "Ruota ad acqua",
+    "testo": "Dà 4 di forza alle macchine. Va in riva al ruscello.",
+    "lato": 2,
+    "costo": {
+      "asse": 14,
+      "corda": 6,
+      "pietra": 8
+    },
+    "forza": 4,
+    "riva": true
   },
-  "obelisco": {
-    "nome": "Obelisco di brina", "scuola": "gelo", "icona": "obelisk", "testo": "Rallenta chi gli passa accanto.", "costo": 50, "vita": 120,
-    "tipo": "nova", "aspetto": "gelo", "danno": 4, "ricarica": 1.1, "raggio": 72, "colpi": 1, "stato": { "tipo": "gelo", "s": 1.6 }, "congela": 0.02,
-    "miglioria": { "costo_per": 1, "danno_per": 0.8, "vita_per": 0.4, "area_per": 0.15, "congela": 0.03, "testo": "Più largo, e può congelare" }
+  "segheria": {
+    "nome": "Segheria",
+    "testo": "Un tronco diventa due assi, da sola.",
+    "lato": 2,
+    "costo": {
+      "asse": 12,
+      "pietra": 10,
+      "ingranaggio": 2
+    },
+    "usa": 2,
+    "ricetta": {
+      "dentro": {
+        "legno": 1
+      },
+      "fuori": {
+        "asse": 2
+      },
+      "s": 3
+    },
+    "capienza": 12
   },
-  "spira": {
-    "nome": "Spira del mago", "scuola": "fulmine", "icona": "wizard-staff", "testo": "Saette che saltano fra i nemici.", "costo": 62, "vita": 90,
-    "tipo": "catena", "danno": 12, "ricarica": 1.25, "gittata": 100, "salti": 2, "salto": 55, "colpi": 1, "stato": { "tipo": "scossa", "s": 1.6 },
-    "miglioria": { "costo_per": 1, "danno_per": 0.6, "vita_per": 0.4, "salti": 1, "testo": "Più danno, un salto in più" }
+  "irrigatore": {
+    "nome": "Irrigatore",
+    "testo": "Annaffia da solo i campi attorno.",
+    "lato": 1,
+    "costo": {
+      "asse": 4,
+      "ingranaggio": 2,
+      "argilla": 4
+    },
+    "usa": 1,
+    "annaffia": 1.6
   },
-  "alambicco": {
-    "nome": "Alambicco", "scuola": "veleno", "icona": "round-potion", "testo": "Versa pozze di veleno sulla strada.", "costo": 58, "vita": 90,
-    "tipo": "pozza", "aspetto": "veleno", "danno": 3, "ricarica": 2.6, "gittata": 100, "raggio": 32, "durata": 3.2, "colpi": 1, "stato": { "tipo": "veleno", "dps": 2.4, "s": 4 },
-    "miglioria": { "costo_per": 1, "stato_per": 0.6, "vita_per": 0.4, "area_per": 0.15, "testo": "Veleno più forte" }
+  "macina": {
+    "nome": "Macina",
+    "testo": "Il grano diventa farina, da sola.",
+    "lato": 2,
+    "costo": {
+      "asse": 14,
+      "pietra": 24,
+      "ingranaggio": 4
+    },
+    "usa": 2,
+    "ricetta": {
+      "dentro": {
+        "grano": 2
+      },
+      "fuori": {
+        "farina": 1
+      },
+      "s": 3.5
+    },
+    "capienza": 16
   },
-  "cappella": {
-    "nome": "Cappella", "scuola": "sacro", "icona": "church", "testo": "Ripara muri, case ed edifici attorno e giudica i nemici.", "costo": 65, "vita": 140,
-    "tipo": "colpo", "danno": 26, "ricarica": 2.3, "gittata": 100, "raggio": 22, "colpi": 1, "stato": { "tipo": "marchio", "s": 3 }, "ripara": 7, "raggio_ripara": 100,
-    "miglioria": { "costo_per": 1, "danno_per": 0.6, "vita_per": 0.4, "ripara": 7, "testo": "Ripara e colpisce di più" }
+  "forno": {
+    "nome": "Forno",
+    "testo": "Farina e un po' di legna: esce il pane.",
+    "lato": 2,
+    "costo": {
+      "argilla": 24,
+      "pietra": 16
+    },
+    "ricetta": {
+      "dentro": {
+        "farina": 2,
+        "legno": 1
+      },
+      "fuori": {
+        "pane": 1
+      },
+      "s": 6
+    },
+    "capienza": 12
   },
-  "mercato": {
-    "nome": "Mercato", "icona": "coins-pile", "testo": "Rende oro a ogni ondata, se resta in piedi.", "costo": 50, "vita": 90, "tipo": "rendita", "rendita": 13, "massimo": 2,
-    "miglioria": { "costo_per": 1, "vita_per": 0.3, "rendita": 11, "testo": "+11 oro a ondata" }
+  "alveare": {
+    "nome": "Alveare",
+    "testo": "Fa miele se ha lavanda vicino.",
+    "lato": 1,
+    "costo": {
+      "asse": 8,
+      "corda": 4
+    },
+    "ricetta": {
+      "dentro": {},
+      "fuori": {
+        "miele": 1
+      },
+      "s": 18
+    },
+    "capienza": 6,
+    "vicino": {
+      "seme": "lavanda",
+      "raggio": 2.9
+    }
   }
 }

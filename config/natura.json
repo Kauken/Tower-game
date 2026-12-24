@@ -1,0 +1,103 @@
+{
+  "erba": {
+    "da": {
+      "fibra": 1
+    },
+    "ricresce_s": [
+      70,
+      150
+    ]
+  },
+  "albero": {
+    "colpi": 4,
+    "da": {
+      "legno": 3,
+      "ghianda": 1
+    },
+    "ghianda_in_piu": 0.35,
+    "cresce_s": 75
+  },
+  "masso": {
+    "colpi": 5,
+    "da": {
+      "pietra": 4
+    }
+  },
+  "vene": {
+    "vena_pietra": {
+      "colpi": 3,
+      "da": {
+        "pietra": 1
+      },
+      "nome": "Roccia"
+    },
+    "vena_argilla": {
+      "colpi": 3,
+      "da": {
+        "argilla": 1
+      },
+      "nome": "Argilla"
+    },
+    "vena_rame": {
+      "colpi": 4,
+      "da": {},
+      "nome": "Rame",
+      "chiusa": "Il rame è troppo duro per le mani. Servirà una trivella."
+    }
+  },
+  "semi": {
+    "rapa": {
+      "nome": "Rape",
+      "cresce_s": 16,
+      "resa": 1
+    },
+    "grano": {
+      "nome": "Grano",
+      "cresce_s": 26,
+      "resa": 2
+    },
+    "carota": {
+      "nome": "Carote",
+      "cresce_s": 34,
+      "resa": 2
+    },
+    "lavanda": {
+      "nome": "Lavanda",
+      "cresce_s": 45,
+      "resa": 1
+    }
+  },
+  "sete_a": 0.5,
+  "passata": {
+    "ogni": 8,
+    "premio": 1,
+    "pausa_s": 0.9
+  },
+  "colpo_ogni_s": 0.24,
+  "attrezzi": {
+    "falce": [
+      0.45,
+      1.05
+    ],
+    "acqua": [
+      0.4,
+      1.05
+    ],
+    "cesto": [
+      0.4,
+      1.0
+    ],
+    "colpo": [
+      1,
+      2
+    ]
+  },
+  "folletto": {
+    "ogni_s": [
+      70,
+      130
+    ],
+    "resta_s": 45,
+    "regalo": 6
+  }
+}

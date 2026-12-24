@@ -1,0 +1,219 @@
+{
+  "paniere": 40,
+  "ere": [
+    {
+      "nome": "L'era delle mani",
+      "testo": "Tutto comincia da qui."
+    },
+    {
+      "nome": "L'era dell'acqua",
+      "testo": "Il ruscello lavora con te. Le nuvole lasciano la riva bassa."
+    },
+    {
+      "nome": "L'era del vapore",
+      "testo": "Sulle colline c'è il rame. Trivelle, nastri e la prima mietitrice: la prossima cosa da costruire insieme."
+    }
+  ],
+  "elenco": [
+    {
+      "id": "prato",
+      "era": 1,
+      "dopo": [],
+      "nome": "Un prato in ordine",
+      "testo": "Chi mi solletica le radici? Falcia un po' di quell'erba alta.",
+      "vuole": {
+        "fibra": 14
+      },
+      "sblocca": [
+        "zappa",
+        "rapa"
+      ],
+      "premio": "Zappa e semi di rapa"
+    },
+    {
+      "id": "orto",
+      "era": 1,
+      "dopo": [
+        "prato"
+      ],
+      "nome": "Il primo orto",
+      "testo": "Terra smossa, un seme, un po' d'acqua. Non serve altro.",
+      "vuole": {
+        "rapa": 10
+      },
+      "sblocca": [
+        "banco",
+        "corda",
+        "asse"
+      ],
+      "premio": "Banco da lavoro"
+    },
+    {
+      "id": "legna",
+      "era": 1,
+      "dopo": [
+        "prato"
+      ],
+      "nome": "Legna e sassi",
+      "testo": "Prendi pure dal bosco. Le ghiande però rimettile a posto.",
+      "vuole": {
+        "legno": 12,
+        "pietra": 8
+      },
+      "sblocca": [
+        "falce2"
+      ],
+      "premio": "Falce larga: tagli il doppio"
+    },
+    {
+      "id": "mani",
+      "era": 1,
+      "dopo": [
+        "orto",
+        "legna"
+      ],
+      "nome": "Mani che sanno fare",
+      "testo": "Un'asse dritta è già mezza casa.",
+      "vuole": {
+        "asse": 10,
+        "corda": 5
+      },
+      "sblocca": [
+        "pollaio",
+        "grano"
+      ],
+      "premio": "Pollaio e semi di grano"
+    },
+    {
+      "id": "aia",
+      "era": 1,
+      "dopo": [
+        "mani"
+      ],
+      "nome": "Rumore nell'aia",
+      "testo": "Le galline! Quanto mi mancava quel baccano.",
+      "vuole": {
+        "uovo": 6,
+        "grano": 16
+      },
+      "sblocca": [
+        "dispensa",
+        "carota",
+        "ascia2"
+      ],
+      "premio": "Dispensa, carote e ascia affilata"
+    },
+    {
+      "id": "risveglio1",
+      "era": 1,
+      "dopo": [
+        "aia"
+      ],
+      "grande": true,
+      "nome": "Il primo risveglio",
+      "testo": "Ancora un po'... e apro gli occhi.",
+      "vuole": {
+        "asse": 24,
+        "corda": 10,
+        "carota": 20,
+        "uovo": 10
+      },
+      "sblocca": [
+        "ruota",
+        "ingranaggio"
+      ],
+      "premio": "Comincia l'era dell'acqua"
+    },
+    {
+      "id": "corrente",
+      "era": 2,
+      "dopo": [
+        "risveglio1"
+      ],
+      "nome": "La forza del ruscello",
+      "testo": "L'acqua passa e non chiede niente. Mettila al lavoro.",
+      "vuole": {
+        "ingranaggio": 6,
+        "argilla": 10
+      },
+      "sblocca": [
+        "segheria",
+        "acqua2"
+      ],
+      "premio": "Segheria e annaffiatoio largo"
+    },
+    {
+      "id": "pioggia",
+      "era": 2,
+      "dopo": [
+        "corrente"
+      ],
+      "nome": "Pioggia a comando",
+      "testo": "Quanta strada, con quell'annaffiatoio. Riposati.",
+      "vuole": {
+        "asse": 40,
+        "argilla": 16
+      },
+      "sblocca": [
+        "irrigatore"
+      ],
+      "premio": "Irrigatore: i campi bevono da soli"
+    },
+    {
+      "id": "mulino",
+      "era": 2,
+      "dopo": [
+        "corrente"
+      ],
+      "nome": "Polvere bianca",
+      "testo": "Sento già il profumo.",
+      "vuole": {
+        "grano": 50,
+        "pietra": 24
+      },
+      "sblocca": [
+        "macina",
+        "cesto2"
+      ],
+      "premio": "Macina e cesto largo"
+    },
+    {
+      "id": "forno",
+      "era": 2,
+      "dopo": [
+        "pioggia",
+        "mulino"
+      ],
+      "nome": "Il forno acceso",
+      "testo": "Farina, fuoco, pazienza.",
+      "vuole": {
+        "farina": 20,
+        "argilla": 24
+      },
+      "sblocca": [
+        "forno",
+        "alveare",
+        "lavanda"
+      ],
+      "premio": "Forno, alveare e lavanda"
+    },
+    {
+      "id": "risveglio2",
+      "era": 2,
+      "dopo": [
+        "forno"
+      ],
+      "grande": true,
+      "nome": "Il secondo risveglio",
+      "testo": "Pane e miele. Come una volta.",
+      "vuole": {
+        "pane": 20,
+        "miele": 10,
+        "ingranaggio": 16,
+        "asse": 60
+      },
+      "sblocca": [],
+      "premio": "Le nuvole lasciano le colline"
+    }
+  ]
+}

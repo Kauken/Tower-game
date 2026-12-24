@@ -1,0 +1,30 @@
+{
+  "corda": {
+    "dentro": {
+      "fibra": 3
+    },
+    "fuori": {
+      "corda": 1
+    },
+    "s": 0.45
+  },
+  "asse": {
+    "dentro": {
+      "legno": 1
+    },
+    "fuori": {
+      "asse": 1
+    },
+    "s": 0.5
+  },
+  "ingranaggio": {
+    "dentro": {
+      "asse": 2,
+      "corda": 1
+    },
+    "fuori": {
+      "ingranaggio": 1
+    },
+    "s": 0.8
+  }
+}

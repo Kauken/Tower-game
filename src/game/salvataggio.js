@@ -1,66 +1,20 @@
-// Due cose salvate, separate apposta:
-//   i progressi   rune, scuole, bauli, record. Non si perdono mai.
-//   la partita    l'assedio in corso, salvato in ogni momento di quiete.
-// Si passa tutto da qui: con Capacitor si cambia questo file e basta.
+// L'unico file che tocca la memoria del telefono. Con Capacitor si cambia qui.
 
-import { progressi as regole, scuole, sinergie } from './config.js'
+const VALLE = 'vallechiara'
+const ROTTO = 'vallechiara_non_letto'
+const SUONI = 'vallechiara_suoni'
 
-const PROGRESSI = 'borgo_progressi'
-const PARTITA = 'borgo_partita'
-const ROTTO = 'borgo_non_letto'
-
-const posto = () => {
+const prova = (f, altrimenti = null) => {
   try {
-    return window.localStorage
+    return f()
   } catch (e) {
-    return null
+    return altrimenti
   }
 }
-const scrivi = (chiave, testo) => {
-  try {
-    posto().setItem(chiave, testo)
-    return true
-  } catch (e) {
-    return false
-  }
-}
-const leggi = (chiave) => {
-  try {
-    return posto().getItem(chiave)
-  } catch (e) {
-    return null
-  }
-}
-const togli = (chiave) => {
-  try {
-    posto().removeItem(chiave)
-  } catch (e) {
-    /* niente da togliere */
-  }
-}
-
-export function progressiNuovi() {
-  return {
-    versione: regole.versione, rune: 0, scuole: Object.keys(scuole).filter((s) => !scuole[s].prezzo), bauli: [], fondamenta: {},
-    gradoMassimo: 0, sinergieViste: [], partite: 0, vittorie: 0, ondataMigliore: 0, audio: true, guardiano: 'capitano', guida: false
-  }
-}
-
-export function leggiProgressi() {
-  const testo = leggi(PROGRESSI)
-  if (!testo) return progressiNuovi()
-  try {
-    const d = JSON.parse(testo)
-    if (d.versione !== regole.versione) throw new Error('versione')
-    return { ...progressiNuovi(), ...d }
-  } catch (e) {
-    scrivi(ROTTO, testo) // mai buttare un salvataggio che non si capisce
-    return progressiNuovi()
-  }
-}
-
-export const scriviProgressi = (d) => scrivi(PROGRESSI, JSON.stringify(d))
-export const leggiPartita = () => leggi(PARTITA)
-export const scriviPartita = (testo) => scrivi(PARTITA, testo)
-export const togliPartita = () => togli(PARTITA)
-export const totaleSinergie = Object.keys(sinergie.coppie).length + Object.keys(sinergie.maestrie).length
+export const leggiValle = () => prova(() => window.localStorage.getItem(VALLE))
+export const scriviValle = (testo) => prova(() => window.localStorage.setItem(VALLE, testo))
+export const togliValle = () => prova(() => window.localStorage.removeItem(VALLE))
+// Un salvataggio che non si capisce si mette da parte, non si butta.
+export const mettiDaParte = (testo) => prova(() => window.localStorage.setItem(ROTTO, testo))
+export const leggiSuoni = () => prova(() => JSON.parse(window.localStorage.getItem(SUONI))) || { effetti: true, musica: true }
+export const scriviSuoni = (s) => prova(() => window.localStorage.setItem(SUONI, JSON.stringify(s)))

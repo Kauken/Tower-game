@@ -1,8 +1,0 @@
-{
-  "ferro": { "nome": "Ferro", "colore": "#c9d2dc", "scuro": "#4c5664", "icona": "crossed-swords", "prezzo": 0, "testo": "Lame, dardi e colpi critici." },
-  "fuoco": { "nome": "Fuoco", "colore": "#ff8a3d", "scuro": "#7a2e12", "icona": "flame", "prezzo": 0, "testo": "Brucia nel tempo e colpisce ad area." },
-  "gelo": { "nome": "Gelo", "colore": "#7fd8ff", "scuro": "#1e4f73", "icona": "snowflake-1", "prezzo": 0, "testo": "Rallenta l'orda e la congela." },
-  "fulmine": { "nome": "Fulmine", "colore": "#ffe14d", "scuro": "#6b5410", "icona": "lightning-arc", "prezzo": 20, "testo": "Salta da un nemico all'altro." },
-  "veleno": { "nome": "Veleno", "colore": "#a4e34a", "scuro": "#3a5a17", "icona": "poison-bottle", "prezzo": 45, "testo": "Si accumula e consuma anche i giganti." },
-  "sacro": { "nome": "Sacro", "colore": "#ffd9f2", "scuro": "#74406b", "icona": "sun-priest", "prezzo": 80, "testo": "Giudica i più forti e protegge il borgo." }
-}

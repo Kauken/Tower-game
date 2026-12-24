@@ -1,0 +1,88 @@
+{
+  "cella": 48,
+  "mappa": [
+    "PPPPPPPPPP~~PPPP",
+    "PPx.P..x.P~~.PPP",
+    "PP..,..,,.~~x.PP",
+    "Px.,x..,..~~..PP",
+    "PP...,,..x.~~.PP",
+    "PP.x...P..,~~x.P",
+    "PPP.P...P..~~PPP",
+    "PMM.UU..M..~~.PP",
+    "PM..UU.,,...~~MP",
+    "P.,,...,,.M.~~.P",
+    "PM.,.M..UU..~~MP",
+    "P..M....UU..~~.P",
+    "PP..,,M..,,.~~PP",
+    "PA.,,,..F..,~~.A",
+    "A.,,,,....,,.~~A",
+    "A,,,.HH..,,,.~~P",
+    "P,,,.HH.....,~~A",
+    "A.,......GGG..~~",
+    "A.,,.....GGG..~~",
+    "P.,,..,,.GGG..~~",
+    "A,,,,.,,,....,~~",
+    "AA,,,,,,,.RR.~~A",
+    "PAA,,.M.,.RR.~~A",
+    "PAAFA.MM.,,.~~AP",
+    "PP.,,.,.,,.~~~AP",
+    "A.,,..CC..~~~,,A",
+    "A,,...CC.~~~..,A",
+    "P,,.....~~~.,,.F",
+    "A..,,..~~~..,,,A",
+    "F,..,.~~~..M,,AP",
+    "A..,,~~~..MM,.AP",
+    "P,,.~~~,,..,,AAP",
+    "AA.~~~..,,,.FAPP",
+    "PP~~~PAPPAPPPPPP"
+  ],
+  "legenda": {
+    ".": "prato",
+    ",": "erba",
+    "A": "quercia",
+    "P": "pino",
+    "F": "ciliegio",
+    "M": "masso",
+    "R": "vena_pietra",
+    "C": "vena_argilla",
+    "U": "vena_rame",
+    "x": "cristallo",
+    "~": "acqua",
+    "H": "casa",
+    "G": "grande"
+  },
+  "regioni": [
+    {
+      "nome": "Il bosco di cristallo",
+      "fino_riga": 6,
+      "era": 4
+    },
+    {
+      "nome": "Le colline di rame",
+      "fino_riga": 12,
+      "era": 3
+    },
+    {
+      "nome": "Il prato di casa",
+      "fino_riga": 23,
+      "era": 1
+    },
+    {
+      "nome": "La riva bassa",
+      "fino_riga": 33,
+      "era": 2
+    }
+  ],
+  "vista": {
+    "cella_iniziale": [
+      8,
+      17.6
+    ],
+    "celle_in_larghezza": 8.4,
+    "zoom_massimo": 1.9,
+    "trascina_px": 9
+  },
+  "giorno_s": 420,
+  "tetto_fuori_s": 14400,
+  "salva_ogni_s": 5
+}

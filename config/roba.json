@@ -1,0 +1,51 @@
+{
+  "fibra": {
+    "nome": "Fibra"
+  },
+  "legno": {
+    "nome": "Legno"
+  },
+  "pietra": {
+    "nome": "Pietra"
+  },
+  "ghianda": {
+    "nome": "Ghiande",
+    "senza_limite": true
+  },
+  "rapa": {
+    "nome": "Rape"
+  },
+  "grano": {
+    "nome": "Grano"
+  },
+  "carota": {
+    "nome": "Carote"
+  },
+  "lavanda": {
+    "nome": "Lavanda"
+  },
+  "corda": {
+    "nome": "Corda"
+  },
+  "asse": {
+    "nome": "Assi"
+  },
+  "uovo": {
+    "nome": "Uova"
+  },
+  "ingranaggio": {
+    "nome": "Ingranaggi"
+  },
+  "argilla": {
+    "nome": "Argilla"
+  },
+  "farina": {
+    "nome": "Farina"
+  },
+  "pane": {
+    "nome": "Pane"
+  },
+  "miele": {
+    "nome": "Miele"
+  }
+}

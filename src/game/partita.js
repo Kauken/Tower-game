@@ -1,433 +1,458 @@
-// Una partita, dall'inizio alla fine. E' l'unico posto che ne cambia la fase:
+// Le regole della valle. Qui non si disegna e non si tocca lo schermo: lo
+// stesso codice gira nel simulatore (strumenti/simula.mjs).
 //
-//   quiete   costruisci, ripari, guardi cosa arriva. Il tempo e' fermo.
-//   ondata   l'orda entra nel borgo.
-//   fine     la torre e' caduta, oppure e' arrivata l'alba.
-//
-// Le `scelte` sono la coda di quello che il giocatore deve decidere: finche' ce
-// n'e' una, il gioco e' in pausa.
+// La valle e' un elenco di celle. Una cella e' vuota (null) oppure ha dentro
+// una cosa sola: erba, albero, masso, vena, campo, edificio. Le cose larghe
+// stanno nella cella in alto a sinistra e segnano le altre come 'parte'.
 
-import { partita as regole, edifici, guardiani, progressi } from './config.js'
-import { semeNuovo } from './caso.js'
-import {
-  generaVillaggio, creaStrade, rimescolaStrade, ricalcolaStrade, indiceCella, centroX, centroY, COLONNE, RIGHE, TORRE_X, TORRE_Y
-} from './villaggio.js'
-import { ricalcola } from './statistiche.js'
-import { aggiornaBonus, curaTorre, scoppio, blocca, crescitaEco, colpisci, vicinoA } from './danni.js'
-import { sinergie } from './config.js'
-import { preparaOndata, aggiornaArrivi, aggiornaNemici, rifaiVivi, scegliLati } from './nemici.js'
-import { aggiornaTorre, aggiornaStrutture, aggiornaProiettili, aggiornaPozze, cadeMagia } from './attacchi.js'
-import { apriMercante, apriBivio, attraversa, pescaCarte, pescaReliquie, daiCarta, daiReliquia } from './offerte.js'
+import { valle, roba, natura, edifici, ricette, traguardi, LARGA, ALTA } from './config.js'
 
-const F = sinergie.forze
-const niente = () => {}
-export const EFFETTI_MUTI = {
-  numero: niente, saetta: niente, nube: niente, nova: niente, tiro: niente, lancio: niente, castigo: niente, magia: niente,
-  morte: niente, crollo: niente, torreColpita: niente, dardoNemico: niente, costruito: niente, raccolto: niente
-}
+export const VERSIONE = 1
+export const indice = (c, r) => r * LARGA + c
+export const colonna = (i) => i % LARGA
+export const riga = (i) => (i / LARGA) | 0
+const dentro = (c, r) => c >= 0 && r >= 0 && c < LARGA && r < ALTA
+const segno = (i) => valle.legenda[valle.mappa[riga(i)][colonna(i)]]
+export const acqua = (i) => segno(i) === 'acqua'
+export const regioneDi = (r) => valle.regioni.find((x) => r <= x.fino_riga)
+export const aperta = (p, i) => regioneDi(riga(i)).era <= p.era
+const fra = (a, b) => a + Math.random() * (b - a)
+export const ha = (p, id) => p.sblocchi.includes(id)
 
-const CAMPI_SALVATI = [
-  'seme', 'caso', 'guardiano', 'grado', 'scuoleAperte', 'bauliAperti', 'fondamenta', 'ondata', 'oro', 'oroFrazione', 'vita', 'vitaExtra', 'vitaQuota',
-  'livello', 'esperienza', 'dadi', 'dadiDati', 'benedizioni', 'reliquie', 'villaggio', 'scelte', 'ampolle', 'uccisi', 'danniFatti',
-  'sinergieViste', 'resuscitata', 'sfidaAccettata', 'lati', 'durata', 'riepilogo'
-]
-
-function base() {
+export function creaPartita() {
   const p = {
-    ondata: 0, oro: 0, oroFrazione: 0, oroOndata: 0, vita: regole.torre.vita, vitaMassima: 0, vitaExtra: 0, vitaQuota: 1,
-    livello: 1, esperienza: 0, dadi: regole.scelte.dadi_iniziali, dadiDati: 0,
-    armi: [], benedizioni: {}, reliquie: [], strutture: [], ampolle: [], forzieri: [], scelte: [], eventi: [], lati: [],
-    uccisi: 0, danniFatti: {}, sinergieViste: [], sinergie: [], resuscitata: false, sfida: false, sfidaAccettata: false, durata: 0, riepilogo: null,
-    fase: 'quiete', vinta: false, tempo: 0, tempoOndata: 0, prossimaSaetta: 0, magiaT: 0, magieInArrivo: [], furia: 0,
-    campanaT: 0, albaT: 0, nuvolaT: 0, bonus: 1, bonusT: 0, boss: null, inArrivo: [], prossimo: 0, totaleOndata: 0, stradeSporche: true,
-    vivi: [], fx: EFFETTI_MUTI, strade: creaStrade()
+    versione: VERSIONE, era: 1, tempo: 0, roba: {}, sblocchi: [], fatti: [], consegne: {}, celle: [],
+    folletto: null, prossimoFolletto: natura.folletto.ogni_s[0], visti: [], raccolti: 0, eventi: []
   }
-  p.nemici = Array.from({ length: regole.limiti.nemici }, () => ({ attivo: false, orbite: new Array(8).fill(0), x: 0, y: 0, vx: 0, vy: 0 }))
-  p.proiettili = Array.from({ length: regole.limiti.proiettili }, () => ({ attivo: false, colpiti: [] }))
-  p.pozze = Array.from({ length: regole.limiti.pozze }, () => ({ attivo: false }))
+  for (let i = 0; i < LARGA * ALTA; i++) p.celle.push(nasce(i))
+  for (let i = 0; i < LARGA * ALTA; i++) {
+    const s = segno(i)
+    if ((s === 'casa' || s === 'grande') && !p.celle[i]) occupa(p, i, { t: s, lato: s === 'casa' ? 2 : 3 })
+  }
   return p
 }
 
-const nuovaStruttura = (tipo, c, r, variante = 0) => ({ tipo, c, r, livello: 1, viva: true, vita: undefined, vitaMassima: 0, t: 0, scossa: 0, scatto: -9, variante, speso: 0 })
-
-export function creaPartita({ guardiano, grado = 0, scuole, bauli = [], fondamenta = {}, seme = semeNuovo() }) {
-  const p = base()
-  Object.assign(p, { guardiano, grado, scuoleAperte: scuole, bauliAperti: bauli, fondamenta, seme, caso: seme })
-  p.villaggio = generaVillaggio(p)
-  for (const k of p.villaggio.case) p.strutture.push(nuovaStruttura('casa', k.c, k.r, k.variante))
-  p.oro = regole.economia.oro_iniziale + (fondamenta.scorte || 0) * progressi.fondamenta.scorte.oro_iniziale
-  p.armi.push({ id: guardiani[guardiano].arma, livello: 1, evoluta: false, t: 0, angolo: 0, coda: 0, codaT: 0 })
-  ricalcola(p)
-  p.vita = p.vitaMassima
-  p.lati = scegliLati(p, 1)
-  rimescolaStrade(p)
-  ricalcolaStrade(p)
-  return p
-}
-
-export function impacchetta(p) {
-  const dati = {}
-  for (const k of CAMPI_SALVATI) dati[k] = p[k]
-  dati.armi = p.armi.map((a) => ({ id: a.id, livello: a.livello, evoluta: a.evoluta }))
-  dati.strutture = p.strutture.map((s) => ({ tipo: s.tipo, c: s.c, r: s.r, livello: s.livello, viva: s.viva, vita: s.vita, variante: s.variante, speso: s.speso }))
-  return JSON.stringify(dati)
-}
-
-export function riapri(testo) {
-  const dati = JSON.parse(testo)
-  const p = base()
-  for (const k of CAMPI_SALVATI) if (dati[k] !== undefined) p[k] = dati[k]
-  p.armi = dati.armi.map((a) => ({ ...a, t: 0, angolo: 0, coda: 0, codaT: 0 }))
-  p.strutture = dati.strutture.map((s) => ({ ...nuovaStruttura(s.tipo, s.c, s.r), ...s }))
-  const vita = dati.vita
-  p.sinergie = null
-  ricalcola(p)
-  p.vita = Math.min(vita, p.vitaMassima)
-  rimescolaStrade(p)
-  ricalcolaStrade(p)
-  return p
-}
-
-export const sogliaEsperienza = (p) =>
-  Math.round(regole.esperienza.prima_soglia + regole.esperienza.crescita_lineare * Math.pow(p.livello - 1, regole.esperienza.crescita_esponente))
-
-// ------------------------------------------------------------------- un passo
-
-export function avviaOndata(p) {
-  if (p.fase !== 'quiete' || p.scelte.length) return false
-  p.ondata++
-  p.fase = 'ondata'
-  p.sfida = p.sfidaAccettata
-  p.sfidaAccettata = false
-  p.tempoOndata = 0
-  p.oroOndata = 0
-  p.magiaT = 0
-  p.boss = null
-  p.campanaT = F.campana_ogni_s / 2
-  p.albaT = F.alba_ogni_s / 2
-  p.riepilogo = null
-  preparaOndata(p)
-  p.eventi.push({ tipo: 'ondata', n: p.ondata })
-  return true
-}
-
-export function passo(p, dt) {
-  if (p.scelte.length || p.fase === 'fine') return
-  p.tempo += dt
-  if (p.fase !== 'ondata') return
-  p.durata += dt
-  if (p.stradeSporche) {
-    p.stradeSporche = false
-    ricalcolaStrade(p)
-    ricalcola(p) // un edificio perso puo' spegnere una sinergia
-  }
-  p.bonusT -= dt
-  if (p.bonusT <= 0) {
-    p.bonusT = 0.25
-    aggiornaBonus(p)
-  }
-  aggiornaArrivi(p, dt)
-  rifaiVivi(p)
-  aggiornaNemici(p, dt)
-  aggiornaTorre(p, dt)
-  aggiornaStrutture(p, dt)
-  aggiornaProiettili(p, dt)
-  aggiornaPozze(p, dt)
-  aggiornaPoteri(p, dt)
-  aggiornaForzieri(p, dt)
-
-  if (p.vita <= 0) {
-    p.fase = 'fine'
-    p.vinta = false
-    p.eventi.push({ tipo: 'fine' })
-    return
-  }
-  while (p.esperienza >= sogliaEsperienza(p)) {
-    p.esperienza -= sogliaEsperienza(p)
-    p.livello++
-    p.scelte.push({ tipo: 'livello', titolo: 'Livello ' + p.livello, carte: null })
-  }
-  if (p.scelte.length) return preparaScelta(p)
-  if (p.prossimo >= p.inArrivo.length && !p.forzieri.length) {
-    rifaiVivi(p)
-    if (!p.vivi.length) chiudiOndata(p)
-  }
-}
-
-// Le carte si pescano quando tocca a loro, non quando sali di livello: con due
-// livelli insieme la seconda mano deve sapere cosa hai preso nella prima.
-function preparaScelta(p) {
-  const s = p.scelte[0]
-  if (!s) return
-  if (s.tipo === 'livello' && !s.carte) s.carte = pescaCarte(p, s.soloArmi)
-  if (s.tipo === 'reliquia' && !s.reliquie) s.reliquie = pescaReliquie(p, s.quante, s.minima, s.massima)
-  if (s.tipo === 'mercante' && !s.merce) Object.assign(s, apriMercante(p))
-  if (s.tipo === 'bivio' && !s.porte) Object.assign(s, apriBivio(p))
-  if (s.tipo === 'reliquia' && !s.reliquie.length) {
-    p.scelte.shift()
-    p.oro += regole.forziere.oro
-    preparaScelta(p)
-  }
-}
-
-function aggiornaPoteri(p, dt) {
-  const sp = p.sp
-  if (p.S.rigenera) curaTorre(p, p.S.rigenera * dt)
-  if (p.magiaT > 0) p.magiaT -= dt
-  if (p.furia > 0) p.furia -= dt
-  for (let i = p.magieInArrivo.length - 1; i >= 0; i--) {
-    const m = p.magieInArrivo[i]
-    m.s -= dt
-    if (m.s <= 0) {
-      p.magieInArrivo.splice(i, 1)
-      cadeMagia(p, m.x, m.y)
-    }
-  }
-  if (sp.campana && (p.campanaT -= dt) <= 0) {
-    p.campanaT = F.campana_ogni_s
-    p.fx.nova(TORRE_X, TORRE_Y, 330, 'sacro')
-    for (const n of p.vivi) if (n.attivo) blocca(n, F.campana_s)
-  }
-  if (sp.alba && (p.albaT -= dt) <= 0) {
-    p.albaT = F.alba_ogni_s
-    p.fx.nova(TORRE_X, TORRE_Y, 330, 'gelo')
-    for (const n of p.vivi) if (n.attivo) blocca(n, regole.stati.congelato_s)
-  }
-  if (sp.nuvola && (p.nuvolaT -= dt) <= 0) {
-    p.nuvolaT = F.nuvola_ogni_s
-    const vivi = p.vivi.filter((n) => n.attivo)
-    if (vivi.length) {
-      const n = vivi[Math.floor(Math.random() * vivi.length)]
-      p.fx.saetta(n.x, n.y - 160, n.x, n.y)
-      colpisci(p, n, F.nuvola_danno * crescitaEco(p), 'fulmine', 'eco', 'nuvola')
-    }
-  }
-}
-
-function aggiornaForzieri(p, dt) {
-  for (let i = p.forzieri.length - 1; i >= 0; i--) {
-    const f = p.forzieri[i]
-    f.s -= dt
-    if (f.s > 0) continue
-    p.forzieri.splice(i, 1)
-    const R = regole.forziere
-    const tiro = Math.random()
-    p.fx.raccolto(f.x, f.y, 'forziere')
-    if (tiro < R.reliquia) p.scelte.push({ tipo: 'reliquia', titolo: 'Il forziere del campione', quante: 2, minima: 1, massima: 2 })
-    else if (tiro < R.reliquia + R.potenziamento) p.scelte.push({ tipo: 'livello', titolo: 'Il forziere del campione', carte: null })
-    else {
-      const oro = R.oro + R.oro_per_ondata * p.ondata
-      p.oro += oro
-      p.eventi.push({ tipo: 'oro', quanto: oro })
-    }
-  }
-}
-
-function chiudiOndata(p) {
-  const E = regole.economia
-  let tasse = 0
-  let salve = 0
-  let mercati = 0
-  for (const s of p.strutture) {
-    if (!s.viva) continue
-    if (s.tipo === 'casa') {
-      salve++
-      tasse += regole.casa.tassa * p.S.tasse
-    } else if (s.e.rendita) mercati += s.e.rendita
-    s.vita = Math.min(s.vitaMassima, s.vita + s.vitaMassima * regole.strutture.recupero_fine_ondata)
-  }
-  tasse = Math.round(tasse)
-  const premio = E.premio_ondata + E.premio_ondata_crescita * p.ondata
-  p.riepilogo = { ondata: p.ondata, bottino: p.oroOndata, tasse, salve, case: regole.campo.case, mercati, premio }
-  p.oro += tasse + mercati + premio
-  curaTorre(p, p.vitaMassima * regole.torre.cura_fine_ondata)
-  for (const b of p.proiettili) b.attivo = false
-  for (const z of p.pozze) z.attivo = false
-  p.furia = 0
-  p.magiaT = 0
-  p.boss = null
-  p.magieInArrivo.length = 0
-
-  if (p.ondata >= regole.ondate_totali) {
-    p.fase = 'fine'
-    p.vinta = true
-    p.eventi.push({ tipo: 'fine' })
-    return
-  }
-  p.fase = 'quiete'
-  if (p.sfida) p.scelte.push({ tipo: 'reliquia', titolo: 'Sfida vinta', quante: 3, minima: 2, massima: 3 })
-  p.sfida = false
-  const T = regole.tappe
-  if (T.boss.includes(p.ondata)) p.scelte.push({ tipo: 'reliquia', titolo: 'Il tesoro del boss', quante: 3, minima: 2, massima: 3 })
-  if (T.bivio.includes(p.ondata)) p.scelte.push({ tipo: 'bivio' })
-  if (T.mercante.includes(p.ondata)) p.scelte.push({ tipo: 'mercante' })
-  p.lati = scegliLati(p, p.ondata + 1)
-  rimescolaStrade(p)
-  ricalcolaStrade(p)
-  preparaScelta(p)
-  p.eventi.push({ tipo: 'respinta', n: p.ondata })
-}
-
-// -------------------------------------------------------- comandi del giocatore
-
-function chiudiScelta(p, scelta) {
-  const i = p.scelte.indexOf(scelta)
-  if (i >= 0) p.scelte.splice(i, 1)
-  preparaScelta(p)
-}
-
-export function scegli(p, k) {
-  const s = p.scelte[0]
-  if (!s) return
-  if (s.tipo === 'livello') daiCarta(p, s.carte[k])
-  else if (s.tipo === 'reliquia') daiReliquia(p, s.reliquie[k])
-  else if (s.tipo === 'bivio') attraversa(p, s.porte[k])
-  chiudiScelta(p, s)
-}
-
-export function saltaScelta(p) {
-  const s = p.scelte[0]
-  if (!s) return
-  if (s.tipo === 'livello' || s.tipo === 'reliquia') p.oro += regole.economia.salta_carta
-  chiudiScelta(p, s)
-}
-
-export function rilancia(p) {
-  const s = p.scelte[0]
-  if (!s || p.dadi < 1) return false
-  if (s.tipo === 'livello') s.carte = pescaCarte(p, s.soloArmi)
-  else if (s.tipo === 'reliquia') s.reliquie = pescaReliquie(p, s.reliquie.length, s.minima || 1, s.massima || 3)
-  else return false
-  p.dadi--
-  return true
-}
-
-export function compra(p, cosa, k) {
-  const s = p.scelte[0]
-  if (!s || s.tipo !== 'mercante') return false
-  const voce = cosa === 'reliquia' ? s.merce[k] : cosa === 'arma' ? s.arma : cosa === 'cura' ? s.cura : null
-  if (cosa === 'rimescola') {
-    if (p.oro < s.rimescola) return false
-    p.oro -= s.rimescola
-    const prossimo = s.rimescola + regole.mercante.rimescola_aumento
-    const cura = s.cura
-    Object.assign(s, apriMercante(p), { rimescola: prossimo, cura })
-    return true
-  }
-  if (!voce || voce.preso || p.oro < voce.prezzo) return false
-  p.oro -= voce.prezzo
-  voce.preso = true
-  if (cosa === 'reliquia') daiReliquia(p, voce.id)
-  else if (cosa === 'arma') daiCarta(p, voce.carta)
-  else curaTorre(p, p.vitaMassima * regole.mercante.cura_quota)
-  return true
-}
-
-export const strutturaIn = (p, c, r) => p.strutture.find((s) => s.c === c && s.r === r) || null
-
-// Perche' qui non si puo' costruire? null vuol dire che si puo'.
-export function divieto(p, tipo, c, r) {
-  const b = regole.campo.bordo
-  if (c < b || r < b || c >= COLONNE - b || r >= RIGHE - b) return 'Troppo vicino al bosco'
-  if (p.villaggio.celle[indiceCella(c, r)] === 'torre') return 'Qui c\'è la torre'
-  if (p.villaggio.celle[indiceCella(c, r)] === 'ostacolo') return 'Il posto è occupato'
-  if (strutturaIn(p, c, r)) return 'Il posto è occupato'
-  const def = edifici[tipo]
-  if (def.massimo && p.strutture.filter((s) => s.tipo === tipo).length >= def.massimo) return 'Ne puoi avere al massimo ' + def.massimo
-  if (p.oro < def.costo) return 'Non hai abbastanza oro'
+function nasce(i) {
+  const s = segno(i)
+  if (s === 'erba') return { t: 'erba', alta: true, fra: 0 }
+  if (s === 'quercia' || s === 'pino' || s === 'ciliegio') return { t: 'albero', specie: s, vita: natura.albero.colpi, cresce: 1 }
+  if (s === 'masso') return { t: 'masso', vita: natura.masso.colpi }
+  if (natura.vene[s]) return { t: 'vena', id: s, vita: natura.vene[s].colpi }
+  if (s === 'cristallo') return { t: 'cristallo' }
   return null
 }
 
-export function costruisci(p, tipo, c, r) {
-  if (p.fase !== 'quiete' || divieto(p, tipo, c, r)) return false
-  p.oro -= edifici[tipo].costo
-  const s = nuovaStruttura(tipo, c, r)
-  s.speso = edifici[tipo].costo
-  p.strutture.push(s)
-  aggiornaBorgo(p)
-  p.fx.costruito(centroX(c), centroY(r))
+function occupa(p, i, cosa) {
+  for (let r = 0; r < cosa.lato; r++) for (let c = 0; c < cosa.lato; c++) p.celle[i + r * LARGA + c] = { t: 'parte', di: i }
+  p.celle[i] = cosa
+}
+
+export const ancora = (p, i) => (p.celle[i]?.t === 'parte' ? p.celle[i].di : i)
+export const cosaIn = (p, i) => p.celle[ancora(p, i)]
+export const racconta = (p, tipo, dati) => p.eventi.push({ tipo, ...dati })
+
+// ---------------------------------------------------------------- il paniere
+
+export const posti = (p) => {
+  let n = traguardi.paniere
+  for (const o of p.celle) if (o?.t === 'edificio' && edifici[o.id].posti) n += edifici[o.id].posti
+  return n
+}
+export const quanti = (p, id) => p.roba[id] || 0
+export const spazio = (p, id) => (roba[id].senza_limite ? 1e9 : Math.max(0, posti(p) - quanti(p, id)))
+
+function metti(p, id, n, i) {
+  const entra = Math.min(n, spazio(p, id))
+  if (entra > 0) {
+    p.roba[id] = quanti(p, id) + entra
+    if (!p.visti.includes(id)) p.visti.push(id)
+    racconta(p, 'preso', { id, n: entra, i })
+  }
+  return entra
+}
+const pieno = (p, id, i) => {
+  if (spazio(p, id) > 0) return false
+  racconta(p, 'pieno', { id, i })
+  return true
+}
+export const bastano = (p, costo) => Object.entries(costo).every(([id, n]) => quanti(p, id) >= n)
+const paga = (p, costo) => {
+  for (const [id, n] of Object.entries(costo)) p.roba[id] -= n
+}
+
+// ------------------------------------------------------------------ il dito
+
+// Quale gesto comincia chi appoggia il dito qui? Quello che hai in mano vale
+// solo dove ha senso; altrove il dito fa quello che la cosa chiede. Se la
+// risposta e' null, il dito sposta la vista.
+export function gestoPer(p, i, mano) {
+  if (!aperta(p, i)) return null
+  const o = cosaIn(p, i)
+  if (mano.tipo === 'zappa' && !o && !acqua(i)) return 'zappa'
+  if (mano.tipo === 'zappa' && o?.t === 'erba' && !o.alta) return 'zappa'
+  if (mano.tipo === 'zappa' && o?.t === 'campo' && !o.seme) return 'spiana'
+  if (mano.tipo === 'seme' && o?.t === 'campo' && !o.seme) return 'semina'
+  if (mano.tipo === 'ghianda' && piantabile(p, i)) return 'pianta'
+  if (!o) return null
+  if (o.t === 'erba') return o.alta ? 'falcia' : null
+  if (o.t === 'albero') return o.cresce >= 1 ? 'colpisci' : null
+  if (o.t === 'masso' || o.t === 'vena') return 'colpisci'
+  if (o.t === 'campo') return o.seme ? 'cura' : null
+  if (o.t === 'edificio') return edifici[o.id].ricetta ? 'servi' : 'apri'
+  if (o.t === 'grande' || o.t === 'casa') return 'apri'
+  return null
+}
+const libera = (p, i) => !acqua(i) && (!p.celle[i] || (p.celle[i].t === 'erba' && !p.celle[i].alta))
+const piantabile = (p, i) => libera(p, i) && aperta(p, i)
+
+// Applica il gesto a una cella. Dice se ha fatto qualcosa.
+export function applica(p, gesto, i, mano) {
+  if (!aperta(p, i)) return false
+  const a = ancora(p, i)
+  const o = p.celle[a]
+  if (gesto === 'falcia') return o?.t === 'erba' && o.alta && falcia(p, i, o)
+  if (gesto === 'colpisci') return !!o && ((o.t === 'albero' && o.cresce >= 1) || o.t === 'masso' || o.t === 'vena') && colpisci(p, i, o)
+  if (gesto === 'cura') return o?.t === 'campo' && !!o.seme && cura(p, i, o)
+  if (gesto === 'servi') return o?.t === 'edificio' && !!edifici[o.id].ricetta && servi(p, a, o)
+  if (gesto === 'zappa') {
+    if (!libera(p, i)) return false
+    p.celle[i] = { t: 'campo', seme: null, cresce: 0, acqua: false, bevuto: 0 }
+    racconta(p, 'zappato', { i })
+    return true
+  }
+  if (gesto === 'spiana') {
+    if (o?.t !== 'campo' || o.seme) return false
+    p.celle[i] = null
+    racconta(p, 'zappato', { i })
+    return true
+  }
+  if (gesto === 'semina') {
+    if (o?.t !== 'campo' || o.seme) return false
+    Object.assign(o, { seme: mano.id, cresce: 0, acqua: false, bevuto: 0 })
+    racconta(p, 'seminato', { i })
+    return true
+  }
+  if (gesto === 'pianta') {
+    if (!piantabile(p, i) || quanti(p, 'ghianda') < 1) return false
+    p.roba.ghianda--
+    const specie = ['quercia', 'quercia', 'ciliegio', 'pino'][(Math.random() * 4) | 0]
+    p.celle[i] = { t: 'albero', specie, vita: natura.albero.colpi, cresce: 0 }
+    racconta(p, 'seminato', { i })
+    return true
+  }
+  return false
+}
+
+function falcia(p, i, o) {
+  if (pieno(p, 'fibra', i)) return false
+  o.alta = false
+  o.fra = fra(...natura.erba.ricresce_s)
+  racconta(p, 'falciato', { i })
+  for (const [id, n] of Object.entries(natura.erba.da)) metti(p, id, n, i)
   return true
 }
 
-function aggiornaBorgo(p) {
-  ricalcola(p)
-  ricalcolaStrade(p)
-}
-
-export const costoMiglioria = (s) => Math.round(edifici[s.tipo].costo * edifici[s.tipo].miglioria.costo_per * s.livello)
-export const costoRicostruzione = (s) => (s.tipo === 'casa' ? regole.casa.ricostruire : Math.round(s.speso * regole.strutture.quota_ricostruzione))
-export const resoDemolizione = (s) => Math.round(s.speso * regole.strutture.quota_demolizione * (s.viva ? 1 : 0.3))
-
-export function migliora(p, s) {
-  if (p.fase !== 'quiete' || s.tipo === 'casa' || !s.viva || s.livello >= regole.strutture.livello_massimo) return false
-  const costo = costoMiglioria(s)
-  if (p.oro < costo) return false
-  p.oro -= costo
-  s.speso += costo
-  s.livello++
-  s.vita = undefined
-  s.vitaMassima = 0
-  aggiornaBorgo(p)
-  p.fx.costruito(centroX(s.c), centroY(s.r))
+function colpisci(p, i, o) {
+  const def = o.t === 'albero' ? natura.albero : o.t === 'masso' ? natura.masso : natura.vene[o.id]
+  if (def.chiusa) {
+    racconta(p, 'nota', { testo: def.chiusa, i })
+    return false
+  }
+  if (pieno(p, Object.keys(def.da)[0], i)) return false
+  o.vita -= natura.attrezzi.colpo[ha(p, 'ascia2') ? 1 : 0]
+  racconta(p, 'colpo', { i, su: o.t, specie: o.specie || o.id })
+  if (o.vita > 0) return true
+  for (const [id, n] of Object.entries(def.da)) metti(p, id, n, i)
+  if (o.t === 'vena') {
+    o.vita = def.colpi
+    return true
+  }
+  if (o.t === 'albero' && Math.random() < natura.albero.ghianda_in_piu) metti(p, 'ghianda', 1, i)
+  p.celle[i] = null
+  racconta(p, 'caduto', { i, su: o.t, specie: o.specie })
   return true
 }
 
-export function ricostruisci(p, s) {
-  if (p.fase !== 'quiete' || s.viva) return false
-  const costo = costoRicostruzione(s)
-  if (p.oro < costo) return false
-  p.oro -= costo
-  s.viva = true
-  s.vita = undefined
-  s.vitaMassima = 0
-  aggiornaBorgo(p)
-  p.fx.costruito(centroX(s.c), centroY(s.r))
+export const assetato = (o) => !o.acqua && o.cresce < 1 && (o.bevuto === 0 || o.cresce >= natura.sete_a)
+const bagna = (o) => {
+  o.acqua = true
+  o.bevuto++
+}
+
+function cura(p, i, o) {
+  if (o.cresce >= 1) {
+    const id = o.seme
+    // A paniere pieno il campo si libera lo stesso: se restasse occupato, un
+    // orto tutto maturo della verdura sbagliata bloccherebbe la valle.
+    if (spazio(p, id) <= 0) racconta(p, 'avanzo', { id, i })
+    p.raccolti++
+    racconta(p, 'raccolto', { i, id })
+    metti(p, id, natura.semi[id].resa, i)
+    Object.assign(o, { seme: null, cresce: 0, acqua: false, bevuto: 0 })
+    return true
+  }
+  if (!assetato(o)) return false
+  bagna(o)
+  racconta(p, 'bagnato', { i })
   return true
 }
 
-export function demolisci(p, s) {
-  if (p.fase !== 'quiete' || s.tipo === 'casa') return false
-  p.oro += resoDemolizione(s)
-  p.strutture.splice(p.strutture.indexOf(s), 1)
-  aggiornaBorgo(p)
+// Il premio della passata lunga: ogni tot raccolti senza staccare il dito.
+export function premioPassata(p, id, i) {
+  if (metti(p, id, natura.passata.premio, i)) racconta(p, 'passata', { id, i })
+}
+
+// Un tocco su una macchina: prende quello che ha fatto e la riempie.
+function servi(p, i, o) {
+  const e = edifici[o.id]
+  let fatto = false
+  for (const id of Object.keys(e.ricetta.fuori)) {
+    const n = Math.min(o.fuori[id] || 0, spazio(p, id))
+    if (n > 0) {
+      o.fuori[id] -= n
+      metti(p, id, n, i)
+      fatto = true
+    } else if (o.fuori[id] > 0) pieno(p, id, i)
+  }
+  let manca = null
+  for (const id of Object.keys(e.ricetta.dentro)) {
+    const n = Math.min(e.capienza - (o.dentro[id] || 0), quanti(p, id))
+    if (n > 0) {
+      p.roba[id] -= n
+      o.dentro[id] = (o.dentro[id] || 0) + n
+      racconta(p, 'versato', { id, n, i })
+      fatto = true
+    }
+    if (!(o.dentro[id] >= e.ricetta.dentro[id])) manca ||= id
+  }
+  if (!fatto) {
+    const perche = manca ? 'Serve: ' + roba[manca].nome.toLowerCase() : o.stato === 'solo' ? 'Vuole lavanda qui vicino' : 'Sta lavorando'
+    racconta(p, 'nota', { testo: e.nome + '. ' + perche, i })
+  }
+  return fatto
+}
+
+// --------------------------------------------------------------- costruire
+
+export function forza(p) {
+  let data = 0
+  let usata = 0
+  for (const o of p.celle) {
+    if (o?.t !== 'edificio') continue
+    data += edifici[o.id].forza || 0
+    usata += edifici[o.id].usa || 0
+  }
+  return { data, usata }
+}
+
+export function divieto(p, id) {
+  const e = edifici[id]
+  if (e.massimo && p.celle.filter((o) => o?.t === 'edificio' && o.id === id).length >= e.massimo) return 'Ne basta uno'
+  if (!bastano(p, e.costo)) return 'Ti manca: ' + Object.entries(e.costo).filter(([k, n]) => quanti(p, k) < n).map(([k, n]) => n - quanti(p, k) + ' ' + roba[k].nome.toLowerCase()).join(', ')
+  if (e.usa) {
+    const f = forza(p)
+    if (f.data - f.usata < e.usa) return 'Non basta la forza: serve un\'altra ruota ad acqua'
+  }
+  return null
+}
+
+export function siMette(p, id, i) {
+  const { lato, riva } = edifici[id]
+  const c0 = colonna(i)
+  const r0 = riga(i)
+  if (!dentro(c0, r0) || !dentro(c0 + lato - 1, r0 + lato - 1)) return false
+  for (let r = r0; r < r0 + lato; r++) for (let c = c0; c < c0 + lato; c++) if (!libera(p, indice(c, r)) || !aperta(p, indice(c, r))) return false
+  if (!riva) return true
+  for (let k = 0; k < lato; k++) {
+    for (const [c, r] of [[c0 - 1, r0 + k], [c0 + lato, r0 + k], [c0 + k, r0 - 1], [c0 + k, r0 + lato]]) if (dentro(c, r) && acqua(indice(c, r))) return true
+  }
+  return false
+}
+
+// Il dito non e' preciso: si prende il posto buono piu' vicino a dove tocca.
+export function postoVicino(p, id, x, y) {
+  const lato = edifici[id].lato
+  let meglio = -1
+  let d0 = 1.7
+  for (let r = Math.floor(y - lato - 1); r <= y + 1; r++) for (let c = Math.floor(x - lato - 1); c <= x + 1; c++) {
+    const d = Math.hypot(c + lato / 2 - x, r + lato / 2 - y)
+    if (d < d0 && dentro(c, r) && siMette(p, id, indice(c, r))) {
+      d0 = d
+      meglio = indice(c, r)
+    }
+  }
+  return meglio
+}
+
+export function costruisci(p, id, i) {
+  if (divieto(p, id) || !siMette(p, id, i)) return false
+  paga(p, edifici[id].costo)
+  occupa(p, i, { t: 'edificio', id, lato: edifici[id].lato, dentro: {}, fuori: {}, fatto: 0, stato: 'vuota' })
+  racconta(p, 'costruito', { i, id })
   return true
 }
 
-export const macerie = (p) => p.strutture.filter((s) => !s.viva)
-
-export function ricostruisciTutto(p) {
-  // prima le case: pagano le tasse
-  const elenco = macerie(p).sort((a, b) => (a.tipo === 'casa' ? 0 : 1) - (b.tipo === 'casa' ? 0 : 1))
-  let fatte = 0
-  for (const s of elenco) if (ricostruisci(p, s)) fatte++
-  return fatte
-}
-
-export function usaAmpolla(p, a) {
-  const i = p.ampolle.indexOf(a)
-  if (i < 0 || p.fase !== 'ondata') return false
-  const def = regole.ampolle.tipi[a.tipo]
-  p.ampolle.splice(i, 1)
-  p.fx.raccolto(a.x, a.y, a.tipo)
-  if (a.tipo === 'fuoco') {
-    const area = def.area * p.S.area
-    p.fx.magia(a.x, a.y, area, 'fuoco')
-    scoppio(p, a.x, a.y, area, def.danno * Math.pow(def.per_ondata, p.ondata - 1), 'fuoco', 'ampolle')
-  } else if (a.tipo === 'gelo') {
-    p.fx.nova(TORRE_X, TORRE_Y, 330, 'gelo')
-    for (const n of p.vivi) if (n.attivo) blocca(n, def.durata_s)
-  } else if (a.tipo === 'furia') p.furia = def.durata_s
-  else if (a.tipo === 'cura') curaTorre(p, p.vitaMassima * def.quota)
-  else if (a.tipo === 'oro') p.oro += def.oro + p.ondata
+// Smontare rende tutto: spostare una cosa non deve mai costare.
+export function smonta(p, i) {
+  const a = ancora(p, i)
+  const o = p.celle[a]
+  if (o?.t !== 'edificio') return false
+  const e = edifici[o.id]
+  if (e.forza) {
+    const f = forza(p)
+    if (f.data - e.forza < f.usata) {
+      racconta(p, 'nota', { testo: 'Le macchine hanno bisogno di questa ruota', i: a })
+      return false
+    }
+  }
+  for (let k = 0; k < p.celle.length; k++) if (p.celle[k]?.di === a) p.celle[k] = null
+  p.celle[a] = null
+  for (const mucchio of [e.costo, o.dentro, o.fuori]) for (const [id, n] of Object.entries(mucchio)) p.roba[id] = quanti(p, id) + n
+  racconta(p, 'smontato', { i: a })
   return true
 }
 
-export function runeGuadagnate(p) {
-  const R = regole.rune
-  const finite = p.vinta ? p.ondata : Math.max(0, p.ondata - (p.fase === 'quiete' ? 0 : 1))
-  let r = finite * R.per_ondata + regole.tappe.boss.filter((b) => b <= finite).length * R.per_boss
-  if (p.vinta) r += R.vittoria
-  return Math.round(r * regole.difficolta.gradi[p.grado].rune)
+export function fabbrica(p, id) {
+  const r = ricette[id]
+  if (!ha(p, id) || !bastano(p, r.dentro) || spazio(p, id) < 1) return false
+  paga(p, r.dentro)
+  for (const [k, n] of Object.entries(r.fuori)) metti(p, k, n, null)
+  racconta(p, 'fabbricato', { id })
+  return true
 }
 
-export { vicinoA }
+// ---------------------------------------------------------------- traguardi
+
+export const attivi = (p) => traguardi.elenco.filter((t) => !p.fatti.includes(t.id) && t.dopo.every((d) => p.fatti.includes(d)))
+export const consegnato = (p, t, id) => p.consegne[t.id]?.[id] || 0
+
+export function consegna(p, idTraguardo) {
+  const t = attivi(p).find((x) => x.id === idTraguardo)
+  if (!t) return false
+  const c = (p.consegne[t.id] ||= {})
+  let dato = false
+  for (const [id, n] of Object.entries(t.vuole)) {
+    const k = Math.min(n - (c[id] || 0), quanti(p, id))
+    if (k <= 0) continue
+    p.roba[id] -= k
+    c[id] = (c[id] || 0) + k
+    dato = true
+    racconta(p, 'consegnato', { id, n: k })
+  }
+  if (Object.entries(t.vuole).every(([id, n]) => c[id] >= n)) {
+    p.fatti.push(t.id)
+    delete p.consegne[t.id]
+    for (const s of t.sblocca) if (!p.sblocchi.includes(s)) p.sblocchi.push(s)
+    if (t.grande) p.era++
+    racconta(p, t.grande ? 'era' : 'traguardo', { traguardo: t })
+  }
+  return dato
+}
+
+// ----------------------------------------------------------- il tempo passa
+
+export function passo(p, dt) {
+  p.tempo += dt
+  for (let i = 0; i < p.celle.length; i++) {
+    const o = p.celle[i]
+    if (!o) continue
+    if (o.t === 'campo') {
+      if (o.seme && o.cresce < 1 && o.acqua) {
+        const prima = o.cresce
+        o.cresce = Math.min(1, o.cresce + dt / natura.semi[o.seme].cresce_s)
+        if (o.bevuto === 1 && prima < natura.sete_a && o.cresce >= natura.sete_a) {
+          o.cresce = natura.sete_a
+          o.acqua = false
+        }
+        if (o.cresce >= 1) racconta(p, 'maturo', { i })
+      }
+    } else if (o.t === 'albero') {
+      if (o.cresce < 1) o.cresce = Math.min(1, o.cresce + dt / natura.albero.cresce_s)
+    } else if (o.t === 'erba') {
+      if (!o.alta && (o.fra -= dt) <= 0) o.alta = true
+    } else if (o.t === 'edificio') lavora(p, i, o, dt)
+  }
+  const F = natura.folletto
+  if (p.folletto) {
+    p.folletto.resta -= dt
+    if (p.folletto.resta <= 0) p.folletto = null
+  } else if ((p.prossimoFolletto -= dt) <= 0 && p.fatti.length > 1) {
+    p.prossimoFolletto = fra(...F.ogni_s)
+    p.folletto = { c: fra(2, 11), r: fra(14, 22), resta: F.resta_s }
+  }
+}
+
+function lavora(p, i, o, dt) {
+  const e = edifici[o.id]
+  if (e.annaffia) {
+    o.fatto += dt
+    if (o.fatto < 0.8) return
+    o.fatto = 0
+    const c0 = colonna(i)
+    const r0 = riga(i)
+    for (let r = r0 - 2; r <= r0 + 2; r++) for (let c = c0 - 2; c <= c0 + 2; c++) {
+      if (!dentro(c, r) || Math.hypot(c - c0, r - r0) > e.annaffia) continue
+      const x = p.celle[indice(c, r)]
+      if (x?.t === 'campo' && x.seme && assetato(x)) {
+        bagna(x)
+        racconta(p, 'spruzzo', { i, su: indice(c, r) })
+      }
+    }
+    return
+  }
+  const q = e.ricetta
+  if (!q) return
+  const uscita = Object.keys(q.fuori)[0]
+  if ((o.fuori[uscita] || 0) + q.fuori[uscita] > e.capienza) o.stato = 'piena'
+  else if (!Object.entries(q.dentro).every(([id, n]) => o.dentro[id] >= n)) o.stato = 'vuota'
+  else if (e.vicino && !seminatoVicino(p, i, e.vicino)) o.stato = 'solo'
+  else {
+    o.stato = 'lavora'
+    o.fatto += dt / q.s
+    if (o.fatto >= 1) {
+      o.fatto = 0
+      for (const [id, n] of Object.entries(q.dentro)) o.dentro[id] -= n
+      for (const [id, n] of Object.entries(q.fuori)) o.fuori[id] = (o.fuori[id] || 0) + n
+      racconta(p, 'prodotto', { i, id: uscita })
+    }
+  }
+}
+
+function seminatoVicino(p, i, { seme, raggio }) {
+  const c0 = colonna(i)
+  const r0 = riga(i)
+  for (let r = r0 - 3; r <= r0 + 3; r++) for (let c = c0 - 3; c <= c0 + 3; c++) {
+    if (dentro(c, r) && p.celle[indice(c, r)]?.seme === seme && Math.hypot(c - c0, r - r0) <= raggio) return true
+  }
+  return false
+}
+
+export function prendiFolletto(p) {
+  if (!p.folletto) return
+  const scelte = p.visti.filter((id) => id !== 'ghianda' && spazio(p, id) > 0)
+  const id = scelte[(Math.random() * scelte.length) | 0] || 'fibra'
+  p.folletto = null
+  metti(p, id, natura.folletto.regalo, null)
+  racconta(p, 'regalo', { id, n: natura.folletto.regalo })
+}
+
+// ------------------------------------------------------------- salvataggio
+
+export const impacchetta = (p) => JSON.stringify({ ...p, eventi: [], folletto: null, salvatoIl: Date.now() })
+
+export function riapri(testo) {
+  const p = JSON.parse(testo)
+  if (p.versione !== VERSIONE || p.celle.length !== LARGA * ALTA) throw new Error('salvataggio di un\'altra versione')
+  // Una cosa tolta dalla configurazione sparisce, il resto della valle resta.
+  p.celle.forEach((o, i) => {
+    if ((o?.t === 'edificio' && !edifici[o.id]) || (o?.t === 'campo' && o.seme && !natura.semi[o.seme])) p.celle[i] = null
+  })
+  p.eventi = []
+  // Mentre non c'eri crescono i campi e lavorano le macchine, fino a un tetto.
+  const via = Math.min(valle.tetto_fuori_s, Math.max(0, (Date.now() - p.salvatoIl) / 1000))
+  for (let t = 0; t < via; t += 1) {
+    passo(p, 1)
+    p.eventi.length = 0
+  }
+  return { p, via }
+}
