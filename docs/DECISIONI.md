@@ -6,6 +6,34 @@ Ogni voce ha la data e, dove si può, **le parole esatte dell'autore**. Riassume
 
 ## Aperte
 
+### C1. Le mani hanno abbastanza da fare quando le macchine fanno tutto?
+
+È il rischio numero uno di questo gioco: l'automazione riporta a *"guardavo e basta"*. La risposta di progetto è che ogni era **dà un gesto nuovo mentre ne toglie uno** (nastri da disegnare, mietitrice da guidare). Si verifica al punto 3 e di nuovo al punto 7 della roadmap.
+
+### C2. Il gioco va sul sito pubblico?
+
+Il sito mostra ancora il gioco dell'isola. Metterci Vallechiara vuol dire renderla visibile a tutti: serve un sì esplicito dell'autore.
+
+---
+
+## Decise
+
+- 2026-12-24: **SI CAMBIA GIOCO: FATTORIA CHE SI AUTOMATIZZA.** Parole dell'autore, dopo aver provato Torre di Guardia: *"No, lo trovo noioso non so, se invece facciamo un gioco farming? Tipo uno stradew valley, graveyard keeper e giochi simili, però che si parte da cose manuali e poi si inizia ad automatizzare il tutto, prendendo spunto anche da minecraft moddato, lightyear frontier e satisfactory. Con mileston che cambiano l era del gioco e che sei soddisfatto quando raggiungi un obbiettivo. Molto cozy game ma con molta progressione. Non che raggiungo subito l automatismo massivo. Ma inizio da poco e poi inizio con struttre e mezzi avanzati. Ambientazione molto colorata e che spinge a giocare e a rilassarsi"*
+- 2026-12-24: **PERCHÉ TORRE DI GUARDIA ANNOIAVA.** Risposta: *"Guardavo e basta"* e *"L'aspetto o l'atmosfera"*. Da qui le regole 11 e 14 di `CLAUDE.md`.
+- 2026-12-24: **NESSUN PERSONAGGIO.** Quinta conferma. Si guarda dall'alto e si agisce col dito.
+- 2026-12-24: **VALLE FANTASY.** Prati luminosi, ruscelli, macchine di legno e ottone, poi vapore e cristalli.
+- 2026-12-24: **Prima due ere fatte bene, poi il resto.** Scelta di progetto, detta all'autore: si prova prima di costruire tutto.
+- 2026-12-24: **Il paniere è uno solo per tutta la valle.** Scelta di progetto. Nell'isola non c'era un magazzino centrale perché il gioco era il trasporto; qui nessuno trasporta niente, e un magazzino per edificio sarebbe solo burocrazia. Se i nastri dell'era 3 lo chiedono, si riapre.
+- 2026-12-24: **Gli alberi non ricrescono da soli.** Regola dell'autore, ripresa dall'isola: si ripiantano con le ghiande.
+
+---
+
+# Archivio: Torre di Guardia (chiusa il 2026-12-24)
+
+**Niente di quello che segue vale per il gioco di adesso.** Il codice è al commit `cebd670`.
+
+## Aperte (decadute)
+
 ### B1. Quanto deve fare il giocatore durante l'ondata?
 
 Oggi: una magia da lanciare e le ampolle da raccogliere. Il tower defense di agosto fu bocciato perché *"molto noioso da vedere e giocare"*, quindi è il rischio numero uno. **Si decide dopo le cinque partite di prova**, non prima: se serve di più, la prima strada è una seconda magia.
@@ -16,7 +44,7 @@ Il "non si può perdere" era una costante dei progetti precedenti. Un roguelike 
 
 ---
 
-## Decise
+## Decise allora
 
 - 2026-12-24: **SI TORNA ALLE ONDE, E DIVENTA UN ROGUELIKE.** Parole dell'autore: *"Ripartiamo con il progetto, vorrei tornare su un'idea di sorta di tower defence a ondate, e rogue like. Con moltissime varianti e sinergie tra le pool che si possono sbloccare. La possibilità di trovare potenziamenti durante le ondate e effettuare potenziamenti spendendo i soldi andando nel negozio in punti specifici della partita. Non vorrei un tower defence a corsie. Ma più un gioco a orde [...] Vorrei un po' di Isaac e un po' di Vampire Survivors."* Chiude il gioco dell'isola, che resta al commit `f10a275`.
 - 2026-12-24: **UN BORGO, NON UNA TORRE SOLA.** Domanda: cosa controlli? Risposta: *"Va bene la torre al centro ferma, ma non dev'essere un'unica torre, e non per forza più torri. Magari una sorta di villaggio e le orde si intrufolano in mezzo alle case per arrivare alla torre principale. Possiamo comprare edifici e muri per difendere."* Resta quindi vero il rifiuto del personaggio da muovere.

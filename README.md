@@ -1,24 +1,18 @@
-# Torre di Guardia
+# Vallechiara
 
-Roguelike a ondate per telefono, in un borgo medievale fantasy. L'orda si infila fra le case per arrivare alla torre: si comprano muri ed edifici, si scelgono armi e reliquie, si cercano le sinergie fra sei scuole.
+Una valle fantasy da coltivare col dito, che poco per volta impara a lavorare da sola. Gioco rilassante per telefono, in italiano, in verticale.
 
-Vite, React e canvas 2D, senza librerie di gioco.
-
-```bash
+```
 npm install
-npm run dev      # sviluppo
-npm run build    # deve passare senza errori
-npm run simula   # il computer gioca centinaia di partite e dice come sono andate
+npm run dev       sviluppo
+npm run build     build di produzione
+npm run simula    il computer gioca e dice quanto dura
+npm run pagina    tutto il gioco in un file solo
 ```
 
-Serve Node 20 o superiore. Ogni modifica sul ramo `main` viene pubblicata su https://kauken.github.io/Tower-game/.
+- Cos'è il gioco: `docs/GDD.md`
+- Cosa si fa dopo: `docs/ROADMAP.md`
+- Dove si mettono le mani: `docs/ARCHITETTURA.md`
+- Perché è così: `docs/DECISIONI.md`
 
-| Cartella | Contenuto |
-| --- | --- |
-| `config/` | tutti i numeri e i contenuti del gioco |
-| `src/game/` | motore e disegno |
-| `src/ui/` | interfaccia React |
-| `strumenti/` | simulatore e generatore di icone |
-| `docs/` | design, roadmap, architettura, decisioni |
-
-Icone di [game-icons.net](https://game-icons.net), CC BY 3.0. Caratteri Grenze Gotisch e Alegreya Sans, SIL Open Font License.
+I giochi precedenti sono nella storia: Torre di Guardia al commit `cebd670`, l'isola al commit `f10a275`.

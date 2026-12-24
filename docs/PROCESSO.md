@@ -17,7 +17,7 @@ Promemoria per l'autore. **Claude: se l'autore sembra perso o chiede "e adesso?"
 | --- | --- |
 | **`/punto N`** | esegue il punto N di `docs/ROADMAP.md` |
 | **`/richiesta`** + quello che vuoi, come ti viene | per le modifiche fuori roadmap |
-| **"decidiamo la B1"** | apre una decisione aperta di `docs/DECISIONI.md` |
+| **"decidiamo la C1"** | apre una decisione aperta di `docs/DECISIONI.md` |
 
 E se non sai cosa chiedere: **"a che punto siamo?"**
 
@@ -36,9 +36,9 @@ E se non sai cosa chiedere: **"a che punto siamo?"**
 | `ARCHITETTURA.md` | *dove* si mettono le mani nel codice |
 | `DECISIONI.md` | *perché*, e cosa è ancora aperto |
 
-## Il gioco dell'isola
+## I giochi di prima
 
-Non è perso. Tutto il codice e i documenti sono nella storia del progetto al commit `f10a275`.
+Non sono persi: sono nella storia del progetto. Torre di Guardia al commit `cebd670`, l'isola al commit `f10a275`.
 
 ## Tappe future (serve un computer)
 

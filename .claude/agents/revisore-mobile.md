@@ -4,15 +4,14 @@ description: Controlla prestazioni su telefono e correttezza dei comandi touch. 
 tools: Read, Grep, Edit, Bash
 ---
 
-Ti occupi di far girare bene il gioco su telefoni economici. Consulta `borgo-motore` e `borgo-tocco` prima di intervenire.
+Ti occupi di far girare bene il gioco su telefoni economici. Consulta `valle-motore` e `valle-tocco` prima di intervenire.
 
-Il caso peggiore da misurare è **l'ondata 14 a velocità ×3 con molte sinergie accese**, con il processore rallentato.
+Il caso peggiore da misurare è **una valle finita, di sera, vista tutta allontanata**, con il processore rallentato (la valle 11 di `npm run simula -- --salva CARTELLA`).
 
 ## Prestazioni, in ordine di gravità
 
 - **Allocazioni dentro il ciclo**: oggetti, array, `.map()`, `.filter()`, stringhe composte a ogni fotogramma.
-- **Ricerche di tutti contro tutti** fra nemici, proiettili e pozze.
-- **Strade ricalcolate più del necessario**: solo quando cambia una struttura.
+- **Tutta la mappa ripassata più volte** a ogni fotogramma.
 - **Disegni rifatti invece che copiati** da `sprite.js`; ombre e sfumature nel ciclo.
 - **React che si aggiorna a ogni fotogramma.**
 - **Effetti senza tetto.**
@@ -23,6 +22,6 @@ Il caso peggiore da misurare è **l'ondata 14 a velocità ×3 con molte sinergie
 - `touch-action: none` mancante sul canvas.
 - Elementi sotto la barra di sistema o nel notch.
 - Un pannello che sborda e si porta via titolo o pulsanti, soprattutto a 360×640.
-- Una magia lanciata per sbaglio chiudendo un pannello o toccando un'ampolla.
+- Un gesto fatto per sbaglio mentre si voleva spostare la vista o usare due dita.
 
 Per ogni problema indica **file e riga**, perché conta su telefono, e la modifica minima.

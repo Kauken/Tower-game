@@ -1,54 +1,37 @@
 # Dove si mettono le mani
 
+## I file
+
+| File | Cosa fa |
+| --- | --- |
+| `config/valle.json` | la mappa a lettere, le terre, la vista, il salvataggio |
+| `config/natura.json` | semi, alberi, vene, erba, attrezzi, spiritello |
+| `config/roba.json` | tutto quello che sta nel paniere |
+| `config/ricette.json` | cosa si fa al banco |
+| `config/edifici.json` | costi, macchine, forza del ruscello |
+| `config/traguardi.json` | ere e traguardi |
+| `config/aspetto.json` | luce del giorno, tetti agli effetti |
+| `src/game/config.js` | carica i file e **controlla** che siano coerenti (`trovaErrori`) |
+| `src/game/partita.js` | **le regole.** Non sa niente dello schermo: la usa anche il simulatore |
+| `src/game/salvataggio.js` | l'unico che tocca la memoria del telefono |
+| `src/game/sprite.js` | tutti i disegni, fatti una volta e poi copiati |
+| `src/game/disegno.js` | la scena, riga per riga dall'alto in basso |
+| `src/game/effetti.js` | granelli, cose che volano, scritte |
+| `src/game/suono.js` | rumori e musica, senza file audio |
+| `src/game/gioco.js` | ciclo, dito, vista, consigli; trasforma gli eventi in effetti e suoni |
+| `src/ui/` | interfaccia React e stile |
+| `strumenti/simula.mjs` | il giocatore finto |
+| `strumenti/pagina.mjs` | tutto il gioco in un file solo |
+
 ## Il giro
 
-`config/*.json` → `config.js` li legge e **li controlla** (`trovaErrori`) → `partita.js` fa avanzare lo stato `p` di 1/60 di secondo alla volta → `disegno.js` ed `effetti.js` lo disegnano → `gioco.js` tiene il ciclo, i tocchi e avvisa React → `src/ui/` mostra i pannelli.
+Il dito → `gestoPer` decide il gesto quando si appoggia → `applica` su ogni cella toccata → il motore scrive in `p.eventi` → `gioco.js` li legge e fa partire effetti, suoni, avvisi → React si aggiorna quattro volte al secondo, o subito se è successo qualcosa.
 
-**Il motore non sa niente dello schermo.** I file da `caso` a `partita` girano anche senza browser: è così che il simulatore gioca centinaia di partite. Non ci va mai `window`, `document` o un disegno.
+## Le trappole già viste
 
-## `config/`
-
-| File | Cosa c'è |
-| --- | --- |
-| `partita` | campo, torre, oro, esperienza, tappe, difficoltà, limiti |
-| `scuole`, `sinergie` | le sei scuole, le 15 coppie, le 6 maestrie, i tre effetti di supporto |
-| `armi`, `edifici`, `benedizioni`, `reliquie`, `guardiani` | quello che il giocatore usa |
-| `nemici`, `ondate` | chi arriva, quando, da quanti lati |
-| `progressi` | bauli e fondamenta |
-| `grafica` | colori, dimensioni, effetti |
-
-## `src/game/`
-
-| File | Responsabilità |
-| --- | --- |
-| `config.js` | carica e controlla. `SPECIALI` elenca gli effetti che il motore conosce |
-| `caso.js` | casualità con seme, dentro `p.caso`: stessa partita, stesso seme |
-| `villaggio.js` | genera il borgo e calcola le strade dell'orda |
-| `statistiche.js` | `ricalcola(p)`: conta le scuole, accende le sinergie, somma i bonus |
-| `danni.js` | colpi, stati, morti, ampolle. Qui vive quasi ogni sinergia |
-| `attacchi.js` | armi, edifici, proiettili, pozze, magia |
-| `nemici.js` | arrivi, movimento, boss |
-| `offerte.js` | carte, mercante, bivio, reliquie |
-| `partita.js` | fasi, costruzione, comandi, salvataggio della partita |
-| `salvataggio.js` | l'unico posto che tocca la memoria del telefono |
-| `sprite.js`, `disegno.js`, `effetti.js`, `suono.js` | quello che si vede e si sente |
-| `gioco.js` | il direttore: ciclo, tocchi, pausa, titolo |
-
-## Tre cose che hanno già morso
-
-- **Le distanze delle strade stanno in un `Float64Array`.** Con la precisione ridotta mezza orda restava senza strada e attraversava i muri. `terrenoPerso(p)` lo controlla, e il simulatore si ferma se succede.
-- **L'origine `eco`** marca gli effetti nati da altri effetti. Un effetto nuovo dentro `danni.js` deve usarla, o due sinergie si alimentano a vicenda per sempre.
-- **Le strade si rimescolano a fine ondata, non all'inizio.** Se si rimescolassero al corno, i puntini rossi mostrerebbero una strada diversa da quella vera.
-
-## Aggiungere roba
-
-- **Una reliquia o una benedizione che cambia numeri**: solo `config`, campo `mod`, con i nomi di `statistiche_base`.
-- **Un effetto nuovo**: nome in `SPECIALI`, poi il pezzo di codice in `danni.js` o `attacchi.js`, poi la voce in `config` con `speciali`.
-- **Un nemico**: `nemici.json`, il disegno in `sprite.js`, poi un'ondata che lo usa.
-- **Un'icona**: metti il nome in `config` (campo `icona`), poi `npm i --no-save @iconify-json/game-icons` e `npm run icone`. I nomi si cercano su game-icons.net. Licenza CC BY 3.0: il credito sta nella schermata Crediti e non si toglie.
-
-## Verificare
-
-- `npm run build`
-- `npm run simula -- 100 --stile attento` (stili: distratto, normale, attento; `--grado 0-4`; `--tutto` apre ogni scuola). Sotto le cento partite i numeri ballano di dieci punti.
-- Nel browser in sviluppo, `window.gioco` dà accesso alla partita.
+- **Un campo maturo si libera sempre**, anche a paniere pieno. Prima no, e la partita si bloccava.
+- **L'alveare senza lavanda vicina non fa niente.** È voluto, ma va detto: campo `dove` in `edifici.json` e fumetto con la lavanda.
+- **Cambiare la mappa cambia la durata**: dopo, si rifà `npm run simula`.
+- **I pannelli lunghi**: ogni griglia ha `minmax(0, 1fr)`, o il contenuto la allarga fuori dallo schermo.
+- **Un campo nuovo di `p`** che conta deve passare da `impacchetta` e `riapri`.
+- **Una cosa larga 2 o 3 celle** occupa la cella in alto a sinistra; le altre sono `{ t: 'parte', di }`. `ancora(p, i)` trova quella giusta.

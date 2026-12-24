@@ -52,7 +52,7 @@ Ogni lezione va in **un file**, scelto in base a cosa è:
 | Che tipo di lezione | Dove va |
 | --- | --- |
 | Una regola di lavoro | una regola numerata in `CLAUDE.md` |
-| Una cosa che l'autore ha rifiutato | l'elenco delle parole vietate in `borgo-glossario` |
+| Una cosa che l'autore ha rifiutato | l'elenco delle parole vietate in `valle-glossario` |
 | Una scelta di design e il suo perché | `docs/DECISIONI.md`, con le parole dell'autore |
 | Lo stato di cosa esiste adesso | `docs/ROADMAP.md` |
 

@@ -9,7 +9,7 @@ Chi scrive non è un programmatore e lavora dal telefono: le richieste arrivano 
 
 ## Procedura
 
-1. **Traduci nel vocabolario del progetto** usando la skill `borgo-glossario`. "La scuola", "la reliquia", "la quiete", "il potenziamento" hanno un significato preciso nel codice. E **controlla il registro dei rifiuti**: se quello che stai per proporre e' gia' stato rifiutato, dillo invece di costruirlo.
+1. **Traduci nel vocabolario del progetto** usando la skill `valle-glossario`. "La scuola", "la reliquia", "la quiete", "il potenziamento" hanno un significato preciso nel codice. E **controlla il registro dei rifiuti**: se quello che stai per proporre e' gia' stato rifiutato, dillo invece di costruirlo.
 2. **Distingui il sintomo dalla richiesta.** "Il gioco è noioso all'inizio" non è una richiesta di funzionalità: è un sintomo. Risali a cosa lo causa prima di proporre soluzioni.
 3. **Riformula come specifica**, in questa forma:
 
@@ -27,16 +27,16 @@ Chi scrive non è un programmatore e lavora dal telefono: le richieste arrivano 
 - Se la richiesta contiene più cose, **non farle tutte**: elencale, proponi l'ordine, chiedi da quale iniziare. Un lavoro alla volta è una regola del progetto.
 - Se la richiesta contraddice `docs/GDD.md`, segnalalo prima di eseguire: potrebbe essere un cambio di design voluto, oppure una dimenticanza.
 - Se la richiesta implica un numero, non inventarlo nel codice: va in `config/`.
-- Se la richiesta e' di bilanciamento travestita da funzionalita' ("il drago è impossibile"), passala all'agente `bilanciatore`.
+- Se la richiesta e' di bilanciamento travestita da funzionalita' ("le assi non bastano mai"), passala all'agente `bilanciatore`.
 - Non ampliare mai la richiesta di tua iniziativa. Se noti qualcosa che manca, mettilo in fondo come suggerimento separato.
 
 ## Esempio
 
-Richiesta: *"non si capisce perché muoio"*
+Richiesta: *"non si capisce perché il mulino è fermo"*
 
 Specifica:
-**Cosa faccio**: a fine partita si vede chi ha fatto più danni alla torre.
-**Comportamento atteso**: sotto il risultato, i tre nemici che hanno tolto più vita, con disegno e quota.
-**Cosa NON tocco**: bilanciamento, rune, schermata delle armi.
-**File coinvolti**: `src/game/nemici.js` per contare, `src/ui/Menu.jsx` per mostrare.
-**Come si verifica**: perdi apposta alla terza ondata senza costruire niente. I goblin devono essere primi.
+**Cosa faccio**: il fumetto sopra una macchina ferma mostra anche quanti ne mancano.
+**Comportamento atteso**: sul mulino fermo si vede il grano e "2/4".
+**Cosa NON tocco**: ricette, tempi, le altre macchine.
+**File coinvolti**: `src/game/disegno.js`, funzione `edificio`.
+**Come si verifica**: costruisci un mulino con meno di 4 grano nel paniere e toccalo.

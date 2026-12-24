@@ -1,83 +1,68 @@
-# Torre di Guardia: il documento di design (v8)
+# Vallechiara: documento di design
 
-Un borgo medievale, una torre al centro, quindici ondate. L'orda esce dal bosco e **passa in mezzo alle case**. Tu costruisci, scegli i potenziamenti e guardi se la tua combinazione regge.
+**v9, 2026-12-24.** Comanda su tutto. Se il codice dice una cosa diversa, uno dei due è sbagliato.
 
-Un po' di Vampire Survivors (orde fitte, la torre spara da sola, sali di livello e scegli una carta), un po' di Isaac (reliquie, oggetti che si incastrano, bauli che allargano il mazzo), un po' di tower defense (muri ed edifici, ma **niente corsie**).
+## 1. Cos'è
 
-## La frase che decide tutto
+Una valle addormentata sotto le nuvole. La coltivi strisciando il dito, costruisci le prime macchine di legno e ottone, e a ogni grande traguardo il Grande Albero si sveglia un po', le nuvole se ne vanno e si apre una terra nuova.
 
-> ### Ogni scelta deve cambiare che partita stai giocando.
+> **Ogni era toglie un gesto che hai fatto cento volte, e te ne dà uno nuovo.**
 
-Una carta, un edificio o una reliquia vale se sposta le scelte dopo di sé. Un aumento che si prende sempre, o mai, è fuori posto.
+Quello che si deve provare, in ordine: **calma**, **piacere nelle mani**, **sollievo** quando una macchina prende il tuo posto, **orgoglio** guardando la valle dall'alto.
 
-## 1. Il campo
+## 2. I gesti
 
-- 9 colonne per 13 righe, la torre in mezzo, 8 case e 6 ostacoli messi a caso a ogni partita.
-- **Non ci sono corsie.** L'orda cerca da sola la strada più breve fra case, ostacoli ed edifici. Se chiudi un passaggio gira attorno; se il giro costa troppo, si ferma a sfondare.
-- Un muro quindi non è un blocco: è **un modo di decidere dove passano**. I puntini rossi in fase di quiete mostrano le strade vere della prossima ondata, e cambiano mentre costruisci.
-- Le case pagano la tassa a fine ondata se sono in piedi. Qualcuno viene solo per bruciarle.
+Nessun personaggio. Il dito capisce da solo cosa fare da quello che tocca **per primo**, e poi continua a fare quello finché non lo alzi.
 
-## 2. Il giro di una partita
-
-1. **Quiete.** Costruisci, ripari, migliori. Nessun timer.
-2. **Suoni il corno**: parte l'ondata. La torre e gli edifici sparano da soli. Tu lanci la **magia** del guardiano toccando il campo, e raccogli le **ampolle** lasciate dai nemici.
-3. Durante l'ondata si sale di **livello**: il gioco si ferma e scegli una carta su tre.
-4. A fine ondata arrivano tasse e premio. Poi, in punti fissi:
-
-| Tappa | Dopo le ondate | Cosa dà |
-| --- | --- | --- |
-| **Il mercante** | 2, 4, 7, 9, 12, 14 | reliquie, un livello d'arma, riparazioni: si paga in oro |
-| **Il bivio** | 3, 6, 8, 11, 13 | due porte, se ne prende una |
-| **Il boss** | 5, 10, 15 | Re Troll, Lich, Vharax il Drago |
-
-Tre atti da cinque ondate: bosco (goblin, lupi, orchi), morti (scheletri, zombi, spettri), inferno (diavoletti, segugi, gargolle).
-
-## 3. Le scuole e le sinergie
-
-Sei scuole: **ferro, fuoco, gelo, fulmine, veleno, sacro**. Ognuna porta un guardiano, due armi, un edificio, due benedizioni e le sue reliquie.
-
-Ogni cosa che prendi **conta un punto** per la sua scuola:
-
-- **3 punti in una e 3 in un'altra** accendono la loro sinergia. Sono quindici, una per ogni coppia (fuoco e veleno: chi muore bruciando avvelenato esplode).
-- **6 punti in una sola** accendono la sua maestria. Sono sei.
-
-È il cuore del gioco: le sinergie sono **fra i gruppi che sblocchi**, quindi ogni scuola nuova moltiplica le partite possibili invece di aggiungerne una.
-
-Un effetto nato da un altro effetto (origine `eco`) non ne fa partire altri. Senza questa regola due sinergie si rincorrerebbero all'infinito.
-
-## 4. Quello che si prende in partita
-
-| Cosa | Quante | Regola |
-| --- | --- | --- |
-| **Armi** della torre | 12, se ne portano 4 | 5 livelli, poi si **evolvono** se hai la benedizione giusta |
-| **Benedizioni** | 18, se ne portano 6 | potenziano numeri; 12 su 18 servono a un'evoluzione |
-| **Reliquie** | circa 50, senza limite | da mercante, boss, forzieri e bivi. Le migliori cambiano una regola |
-| **Edifici** | 9 | si comprano in quiete, 3 livelli |
-
-L'evoluzione è il traguardo di una partita buona: nelle simulazioni chi ne ottiene una vince quasi sempre.
-
-## 5. Quello che resta
-
-Anche perdendo si guadagnano **rune**. Si spendono nella sala delle rune:
-
-- **scuole** nuove (fulmine 20, veleno 45, sacro 80), che portano tutto il loro gruppo
-- **bauli**, che aggiungono reliquie al mazzo
-- **fondamenta**, piccoli aiuti fissi
-
-Vincere apre il grado di assedio successivo (cinque in tutto).
-
-## 6. Perdere
-
-La torre può cadere, e la partita finisce lì. **I progressi no**: rune, scuole e sinergie scoperte restano sempre. La sconfitta deve far dire *"la prossima volta provo il gelo"*, mai *"ho buttato venti minuti"*.
-
-## 7. Il bersaglio del bilanciamento
-
-Misurato con `npm run simula` su centinaia di partite giocate dal computer.
-
-| Giocatore finto | Vince, grado I |
+| Si striscia su | Succede |
 | --- | --- |
-| distratto (sceglie a caso) | sotto il 10% |
-| normale e attento, scuole di partenza | 20-35% |
-| attento, tutto sbloccato | intorno al 60%, poi salgono i gradi |
+| erba alta | si falcia, dà fibra, ricresce |
+| campo assetato (goccia) | si annaffia |
+| campo maturo (brilla) | si raccoglie; ogni 8 in una passata sola, una in più in regalo |
+| albero, sasso, vena | tieni premuto: colpi uno dopo l'altro |
+| macchina | un tocco prende quello che ha fatto e la ricarica dal paniere |
+| prato vuoto, acqua | si sposta la vista; con due dita si allontana |
 
-Una partita intera dura circa 10 minuti di combattimento, più le scelte.
+In basso si prende in mano la zappa, un seme o le ghiande. I semi sono infiniti.
+
+**L'acqua:** una pianta beve quando la semini e di nuovo a metà. Se non beve si ferma e aspetta, non muore.
+
+## 3. Il paniere
+
+Uno solo, per tutta la valle: 40 posti per ogni cosa, 40 in più per ogni Dispensa. Se è pieno, quello che raccogli in più va agli uccellini, ma il campo si libera sempre.
+
+## 4. Le ere
+
+| Era | Terra che si apre | Gesto nuovo | Gesto tolto | Stato |
+| --- | --- | --- | --- | --- |
+| **1. Delle mani** | il prato di casa | tutti: falciare, seminare, annaffiare, fabbricare al banco | niente | **fatta** |
+| **2. Dell'acqua** | la riva bassa | costruire e servire le macchine, scegliere dove metterle | annaffiare (irrigatore), segare (segheria) | **fatta** |
+| **3. Del vapore** | le colline del rame | disegnare i nastri col dito, guidare la mietitrice | servire le macchine a mano, raccogliere campo per campo | da fare |
+| **4. Dei cristalli** | il bosco di cristallo | tracciare le rotte dei dirigibili | portare avanti le cose una per una | da fare |
+
+**La forza del ruscello:** una ruota dà 4, segheria e macina usano 2, un irrigatore 1. Se non basta, il gioco non fa costruire e lo dice. Mai un guasto.
+
+## 5. I traguardi
+
+Undici, in `config/traguardi.json`. Si consegna al Grande Albero, anche poco per volta. Ognuno sblocca qualcosa che si usa subito. I due "risvegli" cambiano era.
+
+## 6. Quanto dura
+
+Misurato con `npm run simula` il 2026-12-24. Il ritmo è quanti secondi costa un gesto al giocatore finto.
+
+| | svelto | normale | tranquillo |
+| --- | --- | --- | --- |
+| Primo orto | 0,7 min | 0,9 | 1,4 |
+| Primo risveglio | 4,8 | 5,7 | 8,2 |
+| Il forno acceso | 12,4 | 17,7 | 28,6 |
+| Secondo risveglio | 18,3 | 26,6 | 43,9 |
+
+**Bersagli:** un traguardo ogni 1-2 minuti nella prima era, ogni 2-10 nella seconda; mai più del 10% del tempo ad aspettare. Una persona vera, che si guarda intorno, ci mette probabilmente fra 30 e 60 minuti: **va confermato giocando**.
+
+A gioco chiuso la valle va avanti per al massimo 4 ore.
+
+## 7. L'aspetto
+
+Prati luminosi, ruscello turchese, casetta col tetto rosso, legno e ottone. Tutto si muove un poco: erba, chiome, nuvole, farfalle. La luce cambia dall'alba alla sera ed è **solo bella da vedere**: di notte non succede niente di male. Quello che dorme è grigio-azzurro, quello che si sveglia prende colore.
+
+La musica è un giro lento che non si ripete mai uguale. Raccogliere suona una scala che sale.
