@@ -67,6 +67,7 @@ L'autore **non sa programmare** e lavora **dal telefono**. Quindi:
 - `npm run build`: build di produzione (**deve passare**)
 - `npm run simula -- 100 --stile attento`: il computer gioca e fa i conti
 - `npm run icone`: rifà le icone (vedi `ARCHITETTURA.md`)
+- `npm run pagina`: tutto il gioco in un file solo, `pagina/index.html`, da pubblicare come pagina di prova
 
 ## Pubblicazione
 

@@ -4,6 +4,7 @@
 //   npm run simula -- 400               quante partite
 //   npm run simula -- 200 --grado 1     una difficolta' precisa
 //   npm run simula -- 200 --stile attento
+//   npm run simula -- 200 --guardiano strega
 //   npm run simula -- 200 --tutto       con tutti gli sblocchi gia' aperti
 //
 // Usa i moduli veri del gioco, non una copia.
@@ -27,6 +28,8 @@ const tutto = args.includes('--tutto')
 const scuole = tutto ? K.NOMI_SCUOLE : K.NOMI_SCUOLE.filter((s) => !K.scuole[s].prezzo)
 const bauli = tutto ? Object.keys(K.progressi.bauli) : []
 const guardiani = Object.keys(K.guardiani).filter((g) => scuole.includes(K.guardiani[g].scuola))
+const soloUno = opz('guardiano', null)
+if (soloUno) guardiani.splice(0, guardiani.length, soloUno)
 const stili = opz('stile', null) ? [opz('stile')] : ['distratto', 'normale', 'attento']
 
 const cont = {}

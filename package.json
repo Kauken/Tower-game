@@ -8,7 +8,8 @@
     "build": "vite build",
     "preview": "vite preview",
     "simula": "node strumenti/simula.mjs",
-    "icone": "node strumenti/icone.mjs"
+    "icone": "node strumenti/icone.mjs",
+    "pagina": "node strumenti/pagina.mjs"
   },
   "dependencies": {
     "@fontsource/alegreya-sans": "^5.3.1",

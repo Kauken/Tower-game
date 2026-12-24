@@ -19,7 +19,7 @@
   },
   "palla_fuoco": {
     "nome": "Palla di fuoco", "scuola": "fuoco", "icona": "fireball", "testo": "Esplode e lascia i nemici in fiamme.",
-    "tipo": "proiettile", "aspetto": "fuoco", "danno": 17, "ricarica": 1.25, "gittata": 170, "velocita": 260, "colpi": 1, "perfora": 1, "esplode": 34,
+    "tipo": "proiettile", "aspetto": "fuoco", "danno": 20, "ricarica": 1.12, "gittata": 170, "velocita": 260, "colpi": 1, "perfora": 1, "esplode": 34,
     "stato": { "tipo": "brucia", "dps": 5, "s": 3 },
     "livelli": [
       { "testo": "+35% danno", "danno_per": 0.35 }, { "testo": "Esplosione più larga", "esplode_per": 0.3 },
