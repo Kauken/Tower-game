@@ -1,4 +1,0 @@
-{
-  "_nota": "LE MONETE NON ESISTONO PIU'. Sono state tolte il 2026-08-15 su decisione dell'autore: 'vedo ancora valuta per sbloccare gli oggetti, e che posso vendere gli oggetti inutilmente'. Una cosa si sblocca fabbricandone un'altra, e i materiali non si vendono a nessuno.",
-  "_nota_valore": "Il campo 'prezzo' dei materiali in isola.json NON e' un prezzo: e' il VALORE, e serve solo a noi per bilanciare - a dire se una lavorazione conviene. Il giocatore non lo vede da nessuna parte."
-}

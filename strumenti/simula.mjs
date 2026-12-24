@@ -1,204 +1,84 @@
-// La simulazione headless: **l'isola che gira senza essere disegnata.**
+// Fa giocare al computer centinaia di partite e dice come sono andate.
 //
-// Serve a rispondere con dei numeri alla domanda che regge tutto
-// `docs/MATERIALI.md`:
+//   npm run simula                      200 partite, gradi e stili misti
+//   npm run simula -- 400               quante partite
+//   npm run simula -- 200 --grado 1     una difficolta' precisa
+//   npm run simula -- 200 --stile attento
+//   npm run simula -- 200 --tutto       con tutti gli sblocchi gia' aperti
 //
-//     QUANTO VALE UN MINUTO DELL'OPERAIO?
-//
-// C'e' un operaio solo, quindi ogni cosa si misura in **valore** al minuto del
-// suo tempo. E' l'unico numero che permette di confrontare fra loro cose diverse:
-// tagliare alberi, scavare rame vicino, scavare rame ricco lontano, fabbricare
-// tavole. A occhio non si vede, e questo gioco e' una questione di portata.
-//
-// Si usa cosi':      npm run simula
-//
-// Carica i moduli veri del gioco (non una copia), attraverso Vite perche' il
-// codice legge la configurazione con gli import JSON. **Non tocca il disegno**:
-// e' la prova che la logica di gioco sta in piedi da sola.
+// Usa i moduli veri del gioco, non una copia.
 
 import { createServer } from 'vite'
+import { giocaPartita } from './bot.mjs'
 
-const vite = await createServer({
-  server: { middlewareMode: true },
-  appType: 'custom',
-  logLevel: 'error'
-})
-
-const carica = (via) => vite.ssrLoadModule(via)
-
-const config = await carica('/src/game/config.js')
-const mondo = await carica('/src/game/mondo.js')
-const { creaLavori } = await carica('/src/game/lavori.js')
-const { creaCasse } = await carica('/src/game/casse.js')
-const { creaProgetti } = await carica('/src/game/progetti.js')
-const { creaBraccianti } = await carica('/src/game/braccianti.js')
-
-const PASSO = config.simulazione.passo_ms
-// Il 'prezzo' di un materiale non e' piu' un prezzo — le monete sono state
-// tolte. E' il VALORE, e serve solo qui: a dire se una lavorazione conviene.
-// Il giocatore non lo vede da nessuna parte.
-const valore = (id) => {
-  const m = config.elencoMateriali.find((v) => v.id === id)
-  return m ? m.prezzo : 0
+const args = process.argv.slice(2)
+const opz = (nome, def) => (args.includes('--' + nome) ? args[args.indexOf('--' + nome) + 1] : def)
+const quante = Number(args.find((a) => /^\d+$/.test(a) && !args[args.indexOf(a) - 1]?.startsWith('--')) || 200)
+const vite = await createServer({ server: { middlewareMode: true, hmr: false, ws: false }, appType: 'custom', logLevel: 'error' })
+const G = {}
+for (const [k, f] of Object.entries({ config: 'config', partita: 'partita', offerte: 'offerte', villaggio: 'villaggio', attacchi: 'attacchi' })) G[k] = await vite.ssrLoadModule('/src/game/' + f + '.js')
+const errori = G.config.trovaErrori()
+if (errori.length) {
+  console.log('CONFIGURAZIONE INCOERENTE\n- ' + errori.join('\n- '))
+  process.exit(1)
 }
+const K = G.config
+const tutto = args.includes('--tutto')
+const scuole = tutto ? K.NOMI_SCUOLE : K.NOMI_SCUOLE.filter((s) => !K.scuole[s].prezzo)
+const bauli = tutto ? Object.keys(K.progressi.bauli) : []
+const guardiani = Object.keys(K.guardiani).filter((g) => scuole.includes(K.guardiani[g].scuola))
+const stili = opz('stile', null) ? [opz('stile')] : ['distratto', 'normale', 'attento']
 
-// Un operaio che lavora davvero: prende il prossimo bersaglio, e quando lo
-// zaino e' pieno va a posare al casotto. E' il giro vero del gioco, compresa
-// la camminata — che e' esattamente il costo che vogliamo misurare.
-//
-// **Si misura il TEMPO PER FARE UN TOT, non il tot fatto in un tempo.** E' una
-// differenza che sembra pedante e non lo e': il bosco ha otto alberi, quindi a
-// tempo fisso tutti gli scenari col bosco davano lo stesso numero — quello di
-// otto alberi — e un'ascia migliore non si vedeva. Misurando il tempo, l'ascia
-// si vede subito.
-function gira({ bersagli, fatti = [], ricetta = null, obiettivo = 90, minutiMassimi = 30 }) {
-  mondo.reimpostaMondo()
-  const lavori = creaLavori()
-  const casse = creaCasse()
-  const progetti = creaProgetti()
-  // **Non si compra piu' niente**: un progetto e' fatto e basta, ed e' quello
-  // che accende il suo effetto.
-  for (const id of fatti) {
-    progetti.segnaFatto(id)
+const cont = {}
+const conta = (gruppo, chiave, vinta, ondata) => {
+  const g = (cont[gruppo] ||= {})
+  const v = (g[chiave] ||= { n: 0, vinte: 0, ondate: 0 })
+  v.n++
+  v.vinte += vinta ? 1 : 0
+  v.ondate += ondata
+}
+const perOndata = {}
+const cadute = {}
+const quotaDanni = {}
+let durata = 0
+let bloccate = 0
+const inizio = Date.now()
+for (let i = 0; i < quante; i++) {
+  const stile = stili[i % stili.length]
+  const guardiano = guardiani[Math.floor(i / stili.length) % guardiani.length]
+  const { p, diario } = giocaPartita(G, { guardiano, grado: Number(opz('grado', 0)), scuole, bauli, fondamenta: {}, stile })
+  if (p.bloccata) bloccate++
+  durata += p.durata
+  conta('stile', stile, p.vinta, p.ondata)
+  conta('guardiano', guardiano, p.vinta, p.ondata)
+  for (const a of p.armi) conta('arma', a.id + (a.evoluta ? ' (evoluta)' : ''), p.vinta, p.ondata)
+  for (const r of p.reliquie) conta('reliquia', r, p.vinta, p.ondata)
+  for (const s of p.sinergie) conta('sinergia', s, p.vinta, p.ondata)
+  for (const t of new Set(p.strutture.map((s) => s.tipo))) if (t !== 'casa') conta('edificio', t, p.vinta, p.ondata)
+  const totale = Object.values(p.danniFatti).reduce((a, b) => a + b, 0)
+  for (const [k, v] of Object.entries(p.danniFatti)) (quotaDanni[k] ||= []).push(v / totale)
+  if (!p.vinta) cadute[p.ondata] = (cadute[p.ondata] || 0) + 1
+  for (const d of diario) {
+    const v = (perOndata[d.n] ||= { n: 0, vita: 0, livello: 0, s: 0, oro: 0, case: 0 })
+    v.n++
+    for (const k of ['vita', 'livello', 's', 'oro', 'case']) v[k] += d[k]
   }
-
-  const squadra = creaBraccianti({
-    casse,
-    progetti,
-    alloScarico: () => {},
-    alCambioDelMondo: () => {},
-    alFabbricato: () => {},
-    alGuadagno: () => {}
-  })
-  const operaio = squadra.squadra[0]
-  const casotto = casse.elenco.find((c) => c.eIlCasotto)
-
-  // Il valore si conta guardando **dove sta la roba**, non sommandolo mentre
-  // succede: contare a mano gli eventi e' il modo piu' facile per contare due
-  // volte la stessa cosa, ed e' successo.
-  function valoreFatto() {
-    let totale = 0
-    for (const m of config.elencoMateriali) {
-      totale += (casotto.inventario.quanti(m.id) + operaio.inventario.quanti(m.id)) * valore(m.id)
-    }
-    return totale
+}
+const pc = (x) => (100 * x).toFixed(0).padStart(3) + '%'
+const medie = Object.values(cont.sinergia || {}).reduce((a, v) => a + v.n, 0) / quante
+console.log(`\nSinergie accese a fine partita: ${medie.toFixed(1)} in media`)
+console.log(`\n${quante} partite in ${((Date.now() - inizio) / 1000).toFixed(0)}s, durata media ${(durata / quante / 60).toFixed(1)} minuti di combattimento, ${bloccate} bloccate`)
+for (const [gruppo, voci] of Object.entries(cont)) {
+  console.log('\n' + gruppo.toUpperCase().padEnd(30) + 'partite  vinte  ondata media')
+  for (const [k, v] of Object.entries(voci).sort((a, b) => b[1].vinte / b[1].n - a[1].vinte / a[1].n)) {
+    console.log(k.padEnd(30) + String(v.n).padStart(6) + '  ' + pc(v.vinte / v.n) + '   ' + (v.ondate / v.n).toFixed(1).padStart(5))
   }
-
-  let quale = 0
-  let esaurito = false
-  const passiMassimi = Math.round((minutiMassimi * 60000) / PASSO)
-  let passi = 0
-
-  while (passi < passiMassimi) {
-    if (lavori.quantiInAttesa() === 0) {
-      if (operaio.inventario.caselleLibere() === 0 || (esaurito && operaio.inventario.stato.pezzi > 0)) {
-        lavori.ordinaScambio('deposita', casotto.tx, casotto.ty, '')
-      } else if (ricetta && operaio.inventario.quanti('legno') >= 6) {
-        lavori.ordinaFabbrica(casotto.tx, casotto.ty, ricetta)
-      } else {
-        let dato = false
-        for (let t = 0; t < bersagli.length && !dato; t++) {
-          const b = bersagli[(quale + t) % bersagli.length]
-          const cosa = mondo.risorsaIn(b[0], b[1])
-          if (cosa) {
-            dato = lavori.ordinaRaccolta(b[0], b[1], cosa)
-          }
-        }
-        quale++
-        if (!dato) {
-          // finito quello che c'era da raccogliere: si porta a casa e si chiude
-          esaurito = true
-          if (operaio.inventario.stato.pezzi === 0) {
-            break
-          }
-        }
-      }
-    }
-    mondo.aggiornaMondo(PASSO)
-    squadra.aggiorna(lavori, PASSO, PASSO / 1000)
-    passi++
-    if (valoreFatto() >= obiettivo) {
-      break
-    }
-  }
-
-  const minuti = (passi * PASSO) / 60000
-  return { valorePerMinuto: valoreFatto() / minuti, minuti, valore: valoreFatto() }
 }
-
-// --- gli scenari ---
-//
-// Le tessere vengono dalla mappa in isola.json. Se la mappa cambia, questi
-// numeri vanno rifatti — ed e' giusto cosi': la distanza dal casotto E' il
-// bilanciamento.
-const BOSCO = [
-  [9, 20],
-  [10, 20],
-  [8, 21],
-  [9, 21],
-  [10, 21],
-  [11, 21],
-  [9, 22],
-  [10, 22]
-]
-const PIETRA = [[16, 11]]
-const RAME = [[7, 15]]
-const RAME_RICCO = [[16, 6]]
-
-// Le vene non finiscono, quindi si puo' chiedere loro un obiettivo grosso: e'
-// l'unico modo per far entrare nel conto anche i **viaggi**, che sono meta'
-// del tempo dell'operaio. Il bosco invece ha otto alberi e finisce: li' si
-// misura quanto ci mette a farlo fuori tutto, ed e' un confronto onesto lo
-// stesso perche' il lavoro da fare e' identico in tutti gli scenari.
-const LUNGO = { obiettivo: 400 }
-
-const prove = [
-  ['Bosco, a mani nude', () => gira({ bersagli: BOSCO })],
-  ['Bosco, con l’Ascia affilata', () => gira({ bersagli: BOSCO, fatti: ['ascia_affilata'] })],
-  ['Bosco, ascia + stivali', () => gira({ bersagli: BOSCO, fatti: ['ascia_affilata', 'stivali'] })],
-  ['Vena di pietra (vicina)', () => gira({ bersagli: PIETRA, ...LUNGO })],
-  ['Pietra, col piccone pesante', () => gira({ bersagli: PIETRA, ...LUNGO, fatti: ['ascia_affilata', 'piccone_pesante'] })],
-  ['Pietra, con lo zaino grande', () => gira({ bersagli: PIETRA, ...LUNGO, fatti: ['zaino_grande'] })],
-  ['Pietra, con gli stivali', () => gira({ bersagli: PIETRA, ...LUNGO, fatti: ['ascia_affilata', 'stivali'] })],
-  ['Vena di rame (media)', () => gira({ bersagli: RAME, ...LUNGO })],
-  ['Vena di rame RICCA (lontana)', () => gira({ bersagli: RAME_RICCO, ...LUNGO })],
-  ['Bosco, e le tavole al banco', () => gira({ bersagli: BOSCO, ricetta: 'tavola' })]
-]
-
-console.log('\n  QUANTO VALE UN MINUTO DELL’OPERAIO')
-console.log('  ' + '─'.repeat(52))
-const esiti = []
-for (const [nome, esegui] of prove) {
-  const esito = esegui()
-  esiti.push([nome, esito.valorePerMinuto])
-  console.log(
-    '  ' +
-      nome.padEnd(32) +
-      esito.valorePerMinuto.toFixed(1).padStart(7) +
-      ' valore/min' +
-      ('   (' + esito.valore.toFixed(0) + ' di valore in ' + esito.minuti.toFixed(1) + ' min)').padStart(26)
-  )
+console.log('\nONDATA  superata  vita torre  livello  durata  oro  case   cadute qui')
+for (const [n, v] of Object.entries(perOndata)) {
+  console.log(String(n).padStart(4) + String(v.n).padStart(10) + pc(v.vita / v.n).padStart(12) + (v.livello / v.n).toFixed(1).padStart(9) + (v.s / v.n).toFixed(0).padStart(7) + 's' + (v.oro / v.n).toFixed(0).padStart(5) + (v.case / v.n).toFixed(1).padStart(6) + String(cadute[n] || 0).padStart(9))
 }
-
-const base = esiti[0][1]
-console.log('  ' + '─'.repeat(52))
-console.log('\n  QUANTO RENDE OGNI SBLOCCO, rispetto al bosco a mani nude')
-console.log('  ' + '─'.repeat(52))
-for (const [nome, valore] of esiti.slice(1)) {
-  const volte = valore / base
-  const barra = '█'.repeat(Math.max(0, Math.round(volte * 8)))
-  console.log('  ' + nome.padEnd(34) + ('×' + volte.toFixed(2)).padStart(7) + '  ' + barra)
-}
-
-console.log('\n  DA LEGGERE COSI’ (docs/MATERIALI.md §1 e §5)')
-console.log('  • uno sblocco che non fa salire questo numero non serve a niente')
-console.log('  • un attrezzo deve ripagarsi in 3-8 minuti, una macchina in 8-20')
-console.log('  • se una vena lontana non rende piu’ di una vicina, la distanza non costa')
-console.log('')
-console.log('  QUELLO CHE QUESTO NUMERO NON DICE')
-console.log('  Misura il VALORE, che non e’ una moneta: le monete sono state tolte.')
-console.log('  sono l’unico modo di fabbricare gli attrezzi. Che il banco renda poco')
-console.log('  al minuto e’ giusto — e’ per questo che la segheria si desiderera’.')
-console.log('')
-
+console.log('\nDA DOVE VIENE IL DANNO (media quando c\'è)')
+console.log(Object.entries(quotaDanni).map(([k, v]) => [k, v.reduce((a, b) => a + b, 0) / v.length, v.length]).sort((a, b) => b[1] - a[1]).map(([k, v, n]) => '  ' + k.padEnd(18) + pc(v) + '  in ' + n).join('\n'))
 await vite.close()
+process.exit(0)

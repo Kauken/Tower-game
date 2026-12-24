@@ -1,0 +1,14 @@
+{
+  "versione": 1,
+  "bauli": {
+    "baule_folle": { "nome": "Baule del folle", "icona": "locked-chest", "prezzo": 25, "testo": "Oggetti potenti con un prezzo da pagare.", "reliquie": ["corona", "clessidra", "guanto", "rabbia", "bomba"] },
+    "baule_borgo": { "nome": "Baule del borgomastro", "icona": "chest", "prezzo": 30, "testo": "Per chi vince costruendo e difendendo le case.", "reliquie": ["contadini", "borgo", "muraglia", "progetti", "decime"] },
+    "baule_re": { "nome": "Tesoro del re", "icona": "open-treasure-chest", "prezzo": 70, "testo": "Gli oggetti che cambiano una partita da soli.", "reliquie": ["faretra", "anello", "prisma", "respiro", "sole_nero", "folgore"] }
+  },
+  "fondamenta": {
+    "scorte": { "nome": "Scorte", "icona": "coins", "testo": "+20 oro all'inizio", "prezzi": [10, 25, 50], "oro_iniziale": 20 },
+    "pietre": { "nome": "Fondamenta profonde", "icona": "stone-tower", "testo": "+20 vita alla torre", "prezzi": [10, 25, 50], "mod": { "vita_torre": 20 } },
+    "dadi": { "nome": "Dado portafortuna", "icona": "perspective-dice-six", "testo": "+1 rilancio a partita", "prezzi": [15, 35], "mod": { "dadi": 1 } },
+    "scuola": { "nome": "Scuola di guerra", "icona": "open-book", "testo": "+15% esperienza", "prezzi": [30, 70], "mod": { "esperienza": 0.15 } }
+  }
+}

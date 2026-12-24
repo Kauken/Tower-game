@@ -1,0 +1,80 @@
+{
+  "ondate_totali": 15,
+  "passo_s": 0.0166667,
+  "passi_massimi_per_fotogramma": 8,
+  "velocita_disponibili": [1, 2, 3],
+  "campo": {
+    "colonne": 9, "righe": 13, "cella": 44, "sotto": 2, "bordo": 1,
+    "case": 8, "ostacoli": 6, "distanza_minima_case_torre": 2,
+    "costo_struttura_base": 5, "costo_struttura_per_vita": 0.012, "costo_struttura_massimo": 14,
+    "varianti_strada": 3, "rumore_strada": 1.6
+  },
+  "torre": {
+    "vita": 120, "raggio": 26, "armi_massime": 4, "benedizioni_massime": 6,
+    "livello_massimo_arma": 5, "cura_fine_ondata": 0.08
+  },
+  "casa": { "vita": 90, "tassa": 5, "ricostruire": 30 },
+  "strutture": { "recupero_fine_ondata": 1, "quota_ricostruzione": 0.5, "quota_demolizione": 0.6, "livello_massimo": 3 },
+  "economia": { "oro_iniziale": 90, "premio_ondata": 12, "premio_ondata_crescita": 2, "salta_carta": 12 },
+  "esperienza": { "prima_soglia": 10, "crescita_lineare": 7, "crescita_esponente": 1.25 },
+  "scelte": {
+    "carte": 3, "dadi_iniziali": 2,
+    "peso_nuova_arma": 1.15, "peso_livello_arma": 1.35, "peso_benedizione": 1, "peso_evoluzione": 30,
+    "peso_rarita": [0, 1, 0.5, 0.2], "fortuna_su_rarita": 0.5,
+    "affinita_scuola": 0.22,
+    "consolazione_cura": 0.2, "consolazione_oro": 25
+  },
+  "tappe": { "mercante": [2, 4, 7, 9, 12, 14], "bivio": [3, 6, 8, 11, 13], "boss": [5, 10, 15] },
+  "mercante": {
+    "reliquie": 3, "prezzo_rarita": [0, 55, 90, 140], "prezzo_per_ondata": 3,
+    "arma": 45, "arma_per_ondata": 3,
+    "cura": 30, "cura_per_ondata": 2, "cura_quota": 0.35,
+    "rimescola": 10, "rimescola_aumento": 10
+  },
+  "bivio": {
+    "porte": 2,
+    "sfida_vita": 1.35, "sfida_quantita": 1.25, "patto_vita": 0.2,
+    "miniera_oro": 45, "miniera_per_ondata": 6, "rifugio_cura": 0.6, "rifugio_vita": 15
+  },
+  "difficolta": {
+    "vita_crescita": 1.19, "danno_crescita": 1.075, "oro_crescita": 1.0,
+    "gradi": [
+      { "nome": "Assedio I", "testo": "L'orda come la raccontano i vecchi.", "vita": 1, "danno": 1, "quantita": 1, "rune": 1 },
+      { "nome": "Assedio II", "testo": "Nemici più robusti.", "vita": 1.25, "danno": 1.1, "quantita": 1, "rune": 1.3 },
+      { "nome": "Assedio III", "testo": "Ne arrivano di più.", "vita": 1.35, "danno": 1.2, "quantita": 1.2, "rune": 1.6 },
+      { "nome": "Assedio IV", "testo": "Più robusti, più cattivi, più numerosi.", "vita": 1.6, "danno": 1.35, "quantita": 1.3, "rune": 2 },
+      { "nome": "Assedio V", "testo": "Nessuno ha mai visto l'alba.", "vita": 2, "danno": 1.6, "quantita": 1.4, "rune": 2.6 }
+    ]
+  },
+  "stati": {
+    "gelo_forza": 0.35, "gelo_forza_massima": 0.6, "congelato_s": 1.1, "congelato_boss_s": 0.35, "congelato_pausa_s": 2.5,
+    "veleno_pile": 6, "marchio_danno": 0.25, "scossa_danno": 0.2, "tacca_s": 0.5
+  },
+  "ampolle": {
+    "probabilita": 0.012, "massime": 5, "raggio_tocco": 26,
+    "tipi": {
+      "fuoco": { "nome": "Ampolla di fuoco", "testo": "Esplode dove si trova", "danno": 70, "per_ondata": 1.17, "area": 85, "peso": 3 },
+      "gelo": { "nome": "Ampolla di gelo", "testo": "Congela tutti", "durata_s": 3, "peso": 2 },
+      "furia": { "nome": "Corno di guerra", "testo": "Tutto spara molto più in fretta", "durata_s": 7, "bonus": 0.8, "peso": 2 },
+      "cura": { "nome": "Ampolla di vita", "testo": "Cura la torre", "quota": 0.15, "peso": 2 },
+      "oro": { "nome": "Borsa di monete", "testo": "Oro subito", "oro": 18, "peso": 2 }
+    }
+  },
+  "campione": { "vita": 7, "danno": 1.6, "scala": 1.45, "oro": 6, "esperienza": 6, "velocita": 0.8 },
+  "forziere": { "ritardo_s": 1.1, "reliquia": 0.45, "potenziamento": 0.3, "oro": 28, "oro_per_ondata": 3 },
+  "rune": { "per_ondata": 3, "per_boss": 6, "vittoria": 20, "per_sinergia_nuova": 2 },
+  "limiti": { "nemici": 340, "proiettili": 260, "pozze": 60, "effetti": 420, "numeri": 60 },
+  "statistiche_base": {
+    "danno": 1, "cadenza": 1, "area": 1, "gittata": 1, "stati": 1,
+    "critico": 0.05, "critico_danno": 1.8,
+    "proiettili": 0, "perforazione": 0, "rimbalzi": 0,
+    "danno_ferro": 1, "danno_fuoco": 1, "danno_gelo": 1, "danno_fulmine": 1, "danno_veleno": 1, "danno_sacro": 1,
+    "congela": 0, "danno_capi": 1,
+    "edifici_danno": 1, "edifici_cadenza": 1, "edifici_vita": 1,
+    "vita_torre": 0, "rigenera": 0, "armatura": 0,
+    "oro": 1, "tasse": 1, "esperienza": 1, "fortuna": 0,
+    "magia_danno": 1, "magia_ricarica": 1, "ampolle": 1,
+    "arma_extra": 0, "dadi": 0, "nemici_quantita": 1, "nemici_velocita": 1
+  },
+  "minimi": { "danno": 0.2, "cadenza": 0.3, "area": 0.4, "gittata": 0.5, "oro": 0.2 }
+}

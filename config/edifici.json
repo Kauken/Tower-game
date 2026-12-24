@@ -1,0 +1,45 @@
+{
+  "muro": {
+    "nome": "Muro", "icona": "stone-wall", "testo": "Devia l'orda, o la fa fermare a romperlo.", "costo": 9, "vita": 130, "tipo": "muro",
+    "miglioria": { "costo_per": 1.1, "vita_per": 0.9, "testo": "Molto più resistente" }
+  },
+  "spine": {
+    "nome": "Fossa di spine", "scuola": "ferro", "icona": "spikes", "testo": "Si cammina sopra, e fa male. Mettila dove passano.", "costo": 26, "vita": 100, "tipo": "trappola", "passabile": true,
+    "danno": 9, "ricarica": 0.5,
+    "miglioria": { "costo_per": 1, "danno_per": 0.8, "testo": "Punte più lunghe" }
+  },
+  "arcieri": {
+    "nome": "Torretta degli arcieri", "scuola": "ferro", "icona": "watchtower", "testo": "Frecce rapide a chi passa vicino.", "costo": 45, "vita": 110,
+    "tipo": "proiettile", "aspetto": "freccia", "danno": 9, "ricarica": 0.7, "gittata": 105, "velocita": 420, "colpi": 1, "perfora": 1,
+    "miglioria": { "costo_per": 1, "danno_per": 0.7, "vita_per": 0.4, "gittata_per": 0.1, "testo": "Più danno, più vista" }
+  },
+  "braciere": {
+    "nome": "Braciere", "scuola": "fuoco", "icona": "fire-bowl", "testo": "Fiammate tutt'intorno.", "costo": 55, "vita": 110,
+    "tipo": "nova", "aspetto": "fiamma", "danno": 8, "ricarica": 1.4, "raggio": 62, "colpi": 1, "stato": { "tipo": "brucia", "dps": 5, "s": 2.5 },
+    "miglioria": { "costo_per": 1, "danno_per": 0.6, "vita_per": 0.4, "area_per": 0.12, "stato_per": 0.6, "testo": "Fiamme più alte" }
+  },
+  "obelisco": {
+    "nome": "Obelisco di brina", "scuola": "gelo", "icona": "obelisk", "testo": "Rallenta chi gli passa accanto.", "costo": 50, "vita": 120,
+    "tipo": "nova", "aspetto": "gelo", "danno": 4, "ricarica": 1.1, "raggio": 72, "colpi": 1, "stato": { "tipo": "gelo", "s": 1.6 }, "congela": 0.02,
+    "miglioria": { "costo_per": 1, "danno_per": 0.8, "vita_per": 0.4, "area_per": 0.15, "congela": 0.03, "testo": "Più largo, e può congelare" }
+  },
+  "spira": {
+    "nome": "Spira del mago", "scuola": "fulmine", "icona": "wizard-staff", "testo": "Saette che saltano fra i nemici.", "costo": 62, "vita": 90,
+    "tipo": "catena", "danno": 12, "ricarica": 1.25, "gittata": 100, "salti": 2, "salto": 55, "colpi": 1, "stato": { "tipo": "scossa", "s": 1.6 },
+    "miglioria": { "costo_per": 1, "danno_per": 0.6, "vita_per": 0.4, "salti": 1, "testo": "Più danno, un salto in più" }
+  },
+  "alambicco": {
+    "nome": "Alambicco", "scuola": "veleno", "icona": "round-potion", "testo": "Versa pozze di veleno sulla strada.", "costo": 58, "vita": 90,
+    "tipo": "pozza", "aspetto": "veleno", "danno": 3, "ricarica": 2.6, "gittata": 100, "raggio": 32, "durata": 3.2, "colpi": 1, "stato": { "tipo": "veleno", "dps": 2.4, "s": 4 },
+    "miglioria": { "costo_per": 1, "stato_per": 0.6, "vita_per": 0.4, "area_per": 0.15, "testo": "Veleno più forte" }
+  },
+  "cappella": {
+    "nome": "Cappella", "scuola": "sacro", "icona": "church", "testo": "Ripara muri, case ed edifici attorno e giudica i nemici.", "costo": 65, "vita": 140,
+    "tipo": "colpo", "danno": 26, "ricarica": 2.3, "gittata": 100, "raggio": 22, "colpi": 1, "stato": { "tipo": "marchio", "s": 3 }, "ripara": 7, "raggio_ripara": 100,
+    "miglioria": { "costo_per": 1, "danno_per": 0.6, "vita_per": 0.4, "ripara": 7, "testo": "Ripara e colpisce di più" }
+  },
+  "mercato": {
+    "nome": "Mercato", "icona": "coins-pile", "testo": "Rende oro a ogni ondata, se resta in piedi.", "costo": 50, "vita": 90, "tipo": "rendita", "rendita": 13, "massimo": 2,
+    "miglioria": { "costo_per": 1, "vita_per": 0.3, "rendita": 11, "testo": "+11 oro a ondata" }
+  }
+}
