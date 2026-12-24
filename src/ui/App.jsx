@@ -79,7 +79,7 @@ function Basso({ g }) {
     <footer>
       <div className="inMano">
         {m.id && <Fig g={g} id={'edificio_' + m.id} lato={52} />}
-        <p>{m.id ? <><b>{edifici[m.id].nome}</b>Tocca dove la vuoi.</> : <><b>Riprendi</b>Tocca una costruzione: ti ridà tutto.</>}</p>
+        <p>{m.id ? <><b>{edifici[m.id].nome}</b>{edifici[m.id].dove || 'Tocca dove la vuoi.'}</> : <><b>Riprendi</b>Tocca una costruzione: ti ridà tutto.</>}</p>
         <button type="button" className="tasto chiaro" onClick={() => g.prendi(m)}>Fatto</button>
       </div>
     </footer>

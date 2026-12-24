@@ -440,6 +440,12 @@ export function creaScena(densita) {
       g.globalAlpha = 1
     }
 
+    // sotto l'ultima riga la valle finisce fra le nuvole, per sempre
+    if (r1 > ALTA - 3) for (let r = 0; r < 5; r++) for (let c = -1; c <= LARGA; c += 1.5) {
+      const k = rumore(c, r + 90)
+      copia(g, S.nuvole[Math.floor(k * 3)], (c + 0.5 + (k - 0.5) * 0.7) * C + Math.sin(t * 0.35 + k * 9) * 7, (ALTA + r * 0.9 + 0.45) * C, 0.8 + k * 0.32)
+    }
+
     if (p.folletto) folletto(g, p.folletto, t)
     farfalle(g, t, m.ora.buio)
     for (const [x, y, s, testo, spento] of sopra) fumetto(g, x, y, s, testo, spento, t)

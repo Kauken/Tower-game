@@ -2,9 +2,11 @@
 // dice dopo quanti minuti arriva ogni traguardo.
 //
 //   npm run simula              tre ritmi: svelto, normale, tranquillo
+//   npm run simula -- --salva CARTELLA   lascia li' una valle salvata dopo ogni traguardo
 //
 // Usa le regole vere del gioco. Un ritmo e' quanti secondi costa un gesto.
 
+import { writeFileSync } from 'node:fs'
 import { createServer } from 'vite'
 
 const vite = await createServer({ server: { middlewareMode: true, hmr: false, ws: false }, appType: 'custom', logLevel: 'error' })
@@ -15,6 +17,7 @@ if (errori.length) {
   console.log('CONFIGURAZIONE INCOERENTE\n- ' + errori.join('\n- '))
   process.exit(1)
 }
+const salva = process.argv.includes('--salva') && process.argv[process.argv.indexOf('--salva') + 1]
 const { natura, edifici, ricette, roba } = K
 
 function gioca(ritmo) {
@@ -25,7 +28,10 @@ function gioca(ritmo) {
   const passa = (s, che) => {
     gesti[che] = (gesti[che] || 0) + s
     for (let t = 0; t < s; t += 0.1) P.passo(p, 0.1)
-    for (const e of p.eventi) if (e.traguardo) arrivi.push([e.traguardo, p.tempo])
+    for (const e of p.eventi) if (e.traguardo) {
+      arrivi.push([e.traguardo, p.tempo])
+      if (salva) writeFileSync(salva + '/' + String(arrivi.length).padStart(2, '0') + '-' + e.traguardo.id + '.json', P.impacchetta(p))
+    }
     p.eventi.length = 0
   }
   const celle = (f) => p.celle.map((o, i) => [o, i]).filter(([o, i]) => o && P.aperta(p, i) && f(o, i)).map(([, i]) => i)
@@ -70,7 +76,7 @@ function gioca(ritmo) {
     }
     const b = daCostruire()
     if (b && !P.divieto(p, b)) {
-      const i = p.celle.findIndex((_, k) => P.siMette(p, b, k) && (b !== 'alveare' || p.celle[k + 2]?.t === 'campo' || true) && (!edifici[b].annaffia || [1, -1, K.LARGA, -K.LARGA].some((d) => p.celle[k + d]?.t === 'campo')))
+      const i = p.celle.findIndex((_, k) => P.siMette(p, b, k) && (!edifici[b].vicino || [1, -1, K.LARGA, -K.LARGA].filter((d) => p.celle[k + d]?.t === 'campo').length > 0) && (!edifici[b].annaffia || [1, -1, K.LARGA, -K.LARGA].some((d) => p.celle[k + d]?.t === 'campo')))
       if (i >= 0 && P.costruisci(p, b, i)) passa(ritmo * 6, 'costruire')
     }
     const s = serve()
@@ -89,7 +95,9 @@ function gioca(ritmo) {
       const voluti = semi.filter(manca)
       const vuoti = campi.filter((i) => !p.celle[i].seme)
       vuoti.forEach((i, k) => {
-        const id = (voluti.length ? voluti : semi)[k % (voluti.length || semi.length)]
+        // Accanto all'alveare sempre il fiore che gli serve, come farebbe chiunque.
+        const casa = celle((o) => edifici[o.id]?.vicino).find((j) => Math.hypot(P.colonna(j) - P.colonna(i), P.riga(j) - P.riga(i)) <= edifici[p.celle[j].id].vicino.raggio)
+        const id = casa !== undefined ? edifici[p.celle[casa].id].vicino.seme : (voluti.length ? voluti : semi)[k % (voluti.length || semi.length)]
         P.applica(p, 'semina', i, { id })
         passa(ritmo, 'campi')
       })
@@ -122,7 +130,7 @@ function gioca(ritmo) {
   return { p, arrivi, gesti }
 }
 
-for (const [nome, ritmo] of [['svelto', 0.16], ['normale', 0.3], ['tranquillo', 0.5]]) {
+for (const [nome, ritmo] of salva ? [['normale', 0.3]] : [['svelto', 0.16], ['normale', 0.3], ['tranquillo', 0.5]]) {
   const { p, arrivi, gesti } = gioca(ritmo)
   console.log('\n' + nome.toUpperCase() + '  (un gesto ogni ' + ritmo + ' s), fine a ' + (p.tempo / 60).toFixed(1) + ' minuti')
   let prima = 0

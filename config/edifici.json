@@ -49,7 +49,8 @@
       "pietra": 8
     },
     "forza": 4,
-    "riva": true
+    "riva": true,
+    "dove": "Tocca la riva del ruscello."
   },
   "segheria": {
     "nome": "Segheria",
@@ -82,7 +83,8 @@
       "argilla": 4
     },
     "usa": 1,
-    "annaffia": 1.6
+    "annaffia": 1.6,
+    "dove": "In mezzo ai campi: bagna quelli attorno."
   },
   "macina": {
     "nome": "Macina",
@@ -144,6 +146,7 @@
     "vicino": {
       "seme": "lavanda",
       "raggio": 2.9
-    }
+    },
+    "dove": "Accanto a un campo, poi semina lì la lavanda."
   }
 }

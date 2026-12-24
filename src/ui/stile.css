@@ -14,7 +14,7 @@ button:focus-visible { outline: 3px solid var(--cielo); outline-offset: 2px; }
 b, h1, h2, h3, .tasto { font-family: 'Baloo 2', sans-serif; font-weight: 700; line-height: 1.15; }
 i, em, u { font-style: normal; text-decoration: none; }
 img { display: block; flex: none; pointer-events: none; }
-.gioco { position: fixed; inset: 0; overflow: hidden; }
+.gioco { position: fixed; inset: 0; overflow: clip; }
 canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; display: block; }
 
 header { position: absolute; inset: 0 0 auto; padding: calc(10px + var(--su)) 10px 0; pointer-events: none; max-width: 640px; margin: auto; }
@@ -40,7 +40,7 @@ header button { pointer-events: auto; }
 .avvisi { display: grid; justify-items: center; gap: 6px; margin-top: 10px; }
 .avvisi p { background: var(--testo); color: #fff8e9; padding: 7px 14px; border-radius: 16px; display: flex; gap: 6px; align-items: center; animation: entra .2s; text-align: center; }
 
-footer { position: absolute; inset: auto 0 0; padding: 0 10px calc(10px + var(--giu)); max-width: 640px; margin: auto; pointer-events: none; display: grid; gap: 8px; }
+footer { position: absolute; inset: auto 0 0; padding: 0 10px calc(10px + var(--giu)); max-width: 640px; margin: auto; pointer-events: none; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
 footer > * { pointer-events: auto; }
 .consiglio { justify-self: center; border-radius: 18px; padding: 8px 16px; text-align: center; font-size: 16px; pointer-events: none; animation: entra .25s; }
 .barra { display: flex; border-radius: 24px; padding: 6px; gap: 6px; }
@@ -56,11 +56,11 @@ footer > * { pointer-events: auto; }
 .inMano p { flex: 1; } .inMano b { display: block; font-size: 18px; }
 .inMano .tasto { width: auto; padding: 0 18px; }
 
-.velo { position: absolute; inset: 0; background: rgba(38, 60, 52, .45); display: grid; align-items: end; animation: vela .15s; }
+.velo { grid-template: minmax(0, 1fr) / minmax(0, 1fr); position: absolute; inset: 0; background: rgba(38, 60, 52, .45); display: grid; align-items: end; animation: vela .15s; }
 .velo section { background: var(--carta); border-radius: 28px 28px 0 0; border-top: 4px solid var(--bordo); width: 100%; max-width: 640px; margin: 0 auto; max-height: calc(100% - 60px - var(--su)); display: flex; flex-direction: column; animation: sale .22s cubic-bezier(.2, .9, .3, 1.15); }
 .testa { display: flex; justify-content: space-between; gap: 10px; padding: 14px 14px 8px 20px; }
 .testa h2 { font-size: 27px; } .testa p { color: var(--piano); }
-.corpo { overflow-y: auto; padding: 4px 14px calc(18px + var(--giu)); display: grid; gap: 10px; overscroll-behavior: contain; }
+.corpo { grid-template-columns: minmax(0, 1fr); overflow-y: auto; padding: 4px 14px calc(18px + var(--giu)); display: grid; gap: 10px; overscroll-behavior: contain; }
 article { background: #fff; border-radius: 22px; padding: 14px; display: grid; gap: 9px; border: 2px solid var(--carta2); }
 article.grande { background: linear-gradient(#fff6cf, #fff); border-color: var(--sole); }
 article h3 { font-size: 22px; }
@@ -90,7 +90,7 @@ article h3 { font-size: 22px; }
 .nota { color: var(--piano); text-align: center; }
 
 .festa { align-items: center; padding: 20px; }
-.festa section { border-radius: 30px; border: 4px solid var(--sole); padding: 22px 20px; text-align: center; display: grid; gap: 10px; justify-items: center; max-width: 400px; overflow-y: auto; }
+.festa section { max-height: 100%; border-radius: 30px; border: 4px solid var(--sole); padding: 22px 20px; text-align: center; display: grid; gap: 10px; justify-items: center; max-width: 400px; overflow-y: auto; }
 .festa h1 { font-size: 33px; line-height: 1.02; font-weight: 800; }
 .festa p { color: var(--piano); font-size: 16px; }
 .festa .albero { width: 190px; height: 190px; margin: -10px 0 -8px; animation: batti 1.6s infinite; }

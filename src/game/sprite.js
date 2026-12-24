@@ -619,9 +619,12 @@ const ATTREZZI = {
     for (let r = 0; r < 3; r++) for (let k = -3; k < 3; k++) riq(g, k * 4 + (r % 2) * 1.6, 1.4 + r * 3.8, 3.6, 3, 1, (k + r) % 2 ? '#e8b27a' : '#cf9559')
   },
   zappa(g) {
-    manico(g, 9, 15, -6, -11)
-    forma(g, '#7f8cab', [[-8, -13], [-17, -5], [-13, 0], [-4, -9]], 3)
-    forma(g, '#e4ebf7', [[-14, -6], [-17, -5], [-13, 0], [-11, -2]], 1.5)
+    manico(g, 12, 16, 3, -13)
+    // la lama larga, piegata verso chi zappa
+    linea(g, '#5f6c8c', 4.5, 3, -13, -6, -14)
+    forma(g, '#7f8cab', [[-6, -17], [-4, -11], [-8, 5], [-18, 3], [-14, -12]], 3)
+    forma(g, '#b9c4da', [[-7, -15], [-6, -10], [-9, 2], [-16, 1], [-13, -11]], 2)
+    linea(g, '#f2f6fd', 3, -17, 3.4, -8.4, 5)
   },
   mano(g) {
     for (const [c, k] of [['#d98f66', 0], ['#ffc99e', -1]]) {
@@ -720,9 +723,21 @@ export function creaSprite(scala) {
 
 // Un disegno pronto per l'interfaccia, come immagine.
 export function figura(s, lato) {
+  // via il vuoto attorno, cosi' le cose piccole non restano piccole nei menu
+  const { width: w, height: h } = s.c
+  const px = s.c.getContext('2d').getImageData(0, 0, w, h).data
+  let [x0, y0, x1, y1] = [w, h, 0, 0]
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (px[(y * w + x) * 4 + 3] > 90) {
+    if (x < x0) x0 = x
+    if (x > x1) x1 = x
+    if (y < y0) y0 = y
+    if (y > y1) y1 = y
+  }
+  const l = x1 - x0 + 1
+  const a = y1 - y0 + 1
+  const k = Math.min(lato / l, lato / a)
   const c = document.createElement('canvas')
   c.width = c.height = lato
-  const k = Math.min(lato / s.c.width, lato / s.c.height)
-  c.getContext('2d').drawImage(s.c, (lato - s.c.width * k) / 2, (lato - s.c.height * k) / 2, s.c.width * k, s.c.height * k)
+  c.getContext('2d').drawImage(s.c, x0, y0, l, a, (lato - l * k) / 2, (lato - a * k) / 2, l * k, a * k)
   return c.toDataURL()
 }
