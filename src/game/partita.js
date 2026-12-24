@@ -106,8 +106,6 @@ export function avviaOndata(p) {
   p.campanaT = F.campana_ogni_s / 2
   p.albaT = F.alba_ogni_s / 2
   p.riepilogo = null
-  rimescolaStrade(p)
-  ricalcolaStrade(p)
   preparaOndata(p)
   p.eventi.push({ tipo: 'ondata', n: p.ondata })
   return true

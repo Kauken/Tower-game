@@ -85,6 +85,7 @@ export function giocaPartita(G, opzioni) {
       if (p.riepilogo) diario.push({ n: p.ondata, vita: p.vita / p.vitaMassima, livello: p.livello, s: p.tempoOndata, oro: p.riepilogo.bottino + p.riepilogo.tasse + p.riepilogo.mercati + p.riepilogo.premio, case: p.riepilogo.salve })
       costruisci()
       P.avviaOndata(p)
+      if (V.terrenoPerso(p)) throw new Error('Strade rotte: ' + V.terrenoPerso(p) + ' pezzi di terreno non portano alla torre (seme ' + p.seme + ')')
       fermo = 0
     }
     P.passo(p, dt)

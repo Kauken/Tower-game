@@ -106,7 +106,10 @@ export function creaStrade() {
   }
   return {
     torre, rumori, case: nuovo(), edifici: nuovo(), ciSonoCase: false, ciSonoEdifici: false,
-    costo: new Float32Array(TOTALE), distanza: new Float32Array(TOTALE),
+    costo: new Float64Array(TOTALE),
+    // Float64 e non Float32: con l'arrotondamento il confronto "gia' visitato"
+    // falliva a caso e mezza orda perdeva la strada, passando dentro ai muri.
+    distanza: new Float64Array(TOTALE),
     struttura: new Array(TOTALE).fill(null)
   }
 }
@@ -163,6 +166,14 @@ export function ricalcolaStrade(p) {
 
 const DX = [1, -1, 0, 0, 1, 1, -1, -1]
 const DY = [0, 0, 1, -1, 1, -1, 1, -1]
+
+// Il controllo del guasto di sopra: quanti pezzi di terreno non sanno dove
+// andare? La simulazione si ferma se non e' zero.
+export function terrenoPerso(p) {
+  let persi = 0
+  for (const campo of p.strade.torre) for (let i = 0; i < TOTALE; i++) if (campo[i] < 0 && p.strade.costo[i] !== Infinity) persi++
+  return persi
+}
 
 // Dijkstra all'indietro dalla meta: per ogni pezzetto di terreno dice qual e'
 // il prossimo. Gira solo quando il borgo cambia, non a ogni fotogramma.
