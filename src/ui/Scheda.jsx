@@ -27,7 +27,7 @@ export function Scheda({ g, onChiudi }) {
   return (
     <Pannello alto titolo="Il tuo assedio" sotto={'Livello ' + p.livello + ', ' + p.uccisi + ' nemici abbattuti'} onChiudi={onChiudi} piede={<Tasto className="primo" onClick={onChiudi}>Torna al borgo</Tasto>}>
       <h3>Scuole</h3>
-      <p className="spiega">Armi, edifici, benedizioni e reliquie contano per la loro scuola. Con {sinergie.soglia_coppia} e {sinergie.soglia_coppia} di due scuole si accende una sinergia, con {sinergie.soglia_maestria} di una sola la sua maestria.</p>
+      <p className="spiega">Armi, edifici, benedizioni e reliquie contano per la loro scuola. Con {sinergie.soglia_coppia} di una scuola e {sinergie.soglia_coppia} di un'altra si accende la loro sinergia. Con {sinergie.soglia_maestria} della stessa, la sua maestria.</p>
       <div className="conteggi">
         {p.scuoleAperte.map((id) => (
           <div key={id} className="conteggio" style={{ color: scuole[id].colore }}>

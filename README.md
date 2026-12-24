@@ -1,43 +1,24 @@
 # Torre di Guardia
 
-Tower defense roguelike per telefono: non si piazzano torri, si comprano reclute.
-Gira nel browser (Vite + React + canvas 2D nativo, nessuna libreria di gioco) e più avanti verrà impacchettato come app con Capacitor.
+Roguelike a ondate per telefono, in un borgo medievale fantasy. L'orda si infila fra le case per arrivare alla torre: si comprano muri ed edifici, si scelgono armi e reliquie, si cercano le sinergie fra sei scuole.
 
-## Pagina pubblicata
-
-https://kauken.github.io/Tower-game/
-
-Ogni modifica portata sul ramo `main` viene ripubblicata automaticamente lì (workflow `.github/workflows/deploy.yml`).
-
-## Avvio in locale
+Vite, React e canvas 2D, senza librerie di gioco.
 
 ```bash
 npm install
-npm run dev      # sviluppo, apre un indirizzo locale
-npm run build    # build di produzione: deve passare senza errori
+npm run dev      # sviluppo
+npm run build    # deve passare senza errori
+npm run simula   # il computer gioca centinaia di partite e dice come sono andate
 ```
 
-Serve Node 20 o superiore.
-
-## Dove sta cosa
+Serve Node 20 o superiore. Ogni modifica sul ramo `main` viene pubblicata su https://kauken.github.io/Tower-game/.
 
 | Cartella | Contenuto |
 | --- | --- |
-| `config/` | Tutti i numeri del gioco: percorso, nemici, reclute, ondate, economia, motore, potenziamenti, sinergie |
-| `docs/` | Documentazione di design: `docs/GDD.md` comanda, `docs/ROADMAP.md` dice cosa viene dopo |
-| `src/game/` | Motore di gioco e disegno su canvas |
-| `src/ui/` | Interfaccia React sopra al canvas |
-| `.claude/agents/` | Assistenti specializzati: bilanciamento, resa su mobile, contenuti, collaudo |
-| `.claude/skills/` | Regole di progetto: schema configurazioni, ciclo di gioco, interfaccia touch |
+| `config/` | tutti i numeri e i contenuti del gioco |
+| `src/game/` | motore e disegno |
+| `src/ui/` | interfaccia React |
+| `strumenti/` | simulatore e generatore di icone |
+| `docs/` | design, roadmap, architettura, decisioni |
 
-## Configurazione
-
-Nessun numero di bilanciamento sta nel codice: costi, danni, vite, raggi, cadenze e ricompense stanno tutti nei file JSON dentro `config/`.
-Per cambiare l'equilibrio del gioco si modificano quei file, non `src/`.
-
-> **Attenzione: tutti i numeri attualmente presenti in `config/` sono provvisori e da tarare.**
-> Sono valori di partenza plausibili messi lì solo per avere una struttura completa; non sono stati provati in partita.
-
-## Regole di lavoro
-
-Le istruzioni permanenti per chi (o cosa) modifica questo progetto stanno in `CLAUDE.md`.
+Icone di [game-icons.net](https://game-icons.net), CC BY 3.0. Caratteri Grenze Gotisch e Alegreya Sans, SIL Open Font License.

@@ -9,7 +9,7 @@ Serve a **chiudere** una decisione, non a esplorarla. Finisce sempre in una riga
 
 ## Prima di aprire bocca
 
-1. **Guarda se e' gia' deciso.** `docs/DECISIONI.md` (comprese le voci ❌ rifiutate) e il registro dei rifiuti in `isola-glossario`. Se lo e', non si chiede: si dice quando e con che parole.
+1. **Guarda se e' gia' deciso.** `docs/DECISIONI.md` (comprese le voci ❌ rifiutate) e il registro dei rifiuti in `borgo-glossario`. Se lo e', non si chiede: si dice quando e con che parole.
 2. **Guarda se e' misurabile.** `npm run progressione`, `npm run simula`, `config/*.json`, il codice. **Tutto quello che puoi scoprire da solo non e' una domanda.** In questa sessione la misura ha corretto quattro cose che sembravano ovvie: chiedile all'autore e ti avrebbe risposto sbagliato in buona fede, perche' non ha i numeri.
 3. **Scrivi la lista delle diramazioni** — le scelte che dipendono l'una dall'altra — e mettile in ordine: prima quelle che ne bloccano altre. Questa lista resta tua, non gliela mostri.
 

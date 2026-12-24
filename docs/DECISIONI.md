@@ -2,9 +2,33 @@
 
 Ogni voce ha la data e, dove si può, **le parole esatte dell'autore**. Riassumerle è il modo in cui si perde l'informazione che conta.
 
-Si legge dal basso verso l'alto per capire come ci siamo arrivati, dall'alto verso il basso per sapere dove siamo.
+---
+
+## Aperte
+
+### B1. Quanto deve fare il giocatore durante l'ondata?
+
+Oggi: una magia da lanciare e le ampolle da raccogliere. Il tower defense di agosto fu bocciato perché *"molto noioso da vedere e giocare"*, quindi è il rischio numero uno. **Si decide dopo le cinque partite di prova**, non prima: se serve di più, la prima strada è una seconda magia.
+
+### B2. Si può perdere: va bene?
+
+Il "non si può perdere" era una costante dei progetti precedenti. Un roguelike senza sconfitta non ha tensione, quindi qui la torre può cadere, ma i progressi restano sempre. È una conseguenza dedotta dalla richiesta, non una frase dell'autore: **confermare quando ha giocato**.
 
 ---
+
+## Decise
+
+- 2026-12-24: **SI TORNA ALLE ONDE, E DIVENTA UN ROGUELIKE.** Parole dell'autore: *"Ripartiamo con il progetto, vorrei tornare su un'idea di sorta di tower defence a ondate, e rogue like. Con moltissime varianti e sinergie tra le pool che si possono sbloccare. La possibilità di trovare potenziamenti durante le ondate e effettuare potenziamenti spendendo i soldi andando nel negozio in punti specifici della partita. Non vorrei un tower defence a corsie. Ma più un gioco a orde [...] Vorrei un po' di Isaac e un po' di Vampire Survivors."* Chiude il gioco dell'isola, che resta al commit `f10a275`.
+- 2026-12-24: **UN BORGO, NON UNA TORRE SOLA.** Domanda: cosa controlli? Risposta: *"Va bene la torre al centro ferma, ma non dev'essere un'unica torre, e non per forza più torri. Magari una sorta di villaggio e le orde si intrufolano in mezzo alle case per arrivare alla torre principale. Possiamo comprare edifici e muri per difendere."* Resta quindi vero il rifiuto del personaggio da muovere.
+- 2026-12-24: **Le sinergie sono fra scuole, non fra singoli oggetti.** Scelta di progetto. Con sei scuole ogni coppia ha la sua sinergia, e il giocatore può **puntarla** guardando i punti invece di doverla cercare in un elenco.
+- 2026-12-24: **I muri deviano, non bloccano.** Scelta di progetto. Un muro che ferma tutto renderebbe inutile il resto; uno che devia fa nascere la domanda *"dove li faccio passare?"*.
+- 2026-12-24: **Nessun timer in quiete.** Scelta di progetto. Si gioca dal telefono e l'interruzione è normale.
+
+---
+
+# Archivio: il gioco dell'isola (chiuso il 2026-12-24)
+
+**Niente di quello che segue vale per il gioco di adesso**, nemmeno le voci "aperte". Si tiene perché spiega cosa piace e cosa no all'autore.
 
 ## ⚠️ Aperte — vanno decise prima di costruirle
 

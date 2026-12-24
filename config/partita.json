@@ -37,7 +37,7 @@
     "miniera_oro": 45, "miniera_per_ondata": 6, "rifugio_cura": 0.6, "rifugio_vita": 15
   },
   "difficolta": {
-    "vita_crescita": 1.21, "danno_crescita": 1.075, "oro_crescita": 1.0,
+    "vita_crescita": 1.2, "danno_crescita": 1.075, "oro_crescita": 1.0,
     "gradi": [
       { "nome": "Assedio I", "testo": "L'orda come la raccontano i vecchi.", "vita": 1, "danno": 1, "quantita": 1, "rune": 1 },
       { "nome": "Assedio II", "testo": "Nemici più robusti.", "vita": 1.35, "danno": 1.15, "quantita": 1, "rune": 1.3 },

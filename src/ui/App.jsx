@@ -246,7 +246,7 @@ function Pausa() {
   const [sicuro, chiedi] = useState(false)
   const p = g.p
   return (
-    <Pannello titolo="Tregua" sotto={'Ondata ' + Math.max(1, p.ondata) + ' di ' + ONDATE + ', ' + regole.difficolta.gradi[p.grado].nome}>
+    <Pannello titolo="Tregua" sotto={'Ondata ' + Math.min(ONDATE, p.fase === 'quiete' ? p.ondata + 1 : p.ondata) + ' di ' + ONDATE + ', ' + regole.difficolta.gradi[p.grado].nome}>
       <Tasto className="primo grande" onClick={() => { g.pausa = false }}>Riprendi</Tasto>
       <Tasto className="grande" onClick={g.cambiaAudio}><Icona nome={g.progressi.audio ? 'speaker' : 'speaker-off'} lato={20} />Suoni: {g.progressi.audio ? 'accesi' : 'spenti'}</Tasto>
       <Tasto className="grande" onClick={g.esci}>Torna al titolo</Tasto>
