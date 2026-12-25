@@ -433,6 +433,12 @@ export function creaGioco() {
         g.smetti()
       }
     },
+    deciso: (e, q) => {
+      effetti.spruzzo(q.x, q.y - 8, 3, ['#ffdb5c', '#fffaf0'], 'stella', 60)
+      suono.fai('semina', 1)
+      if (passata) passata.fatto = true
+      g.avvisa('Al prossimo raccolto qui si semina: ' + roba[e.id].nome.toLowerCase(), 's_' + e.id)
+    },
     concimato: (e, q, muto) => {
       effetti.spruzzo(q.x, q.y, 5, ['#5e3f2c', '#94694a'], 'tondo', 70)
       if (muto) return
@@ -476,6 +482,7 @@ export function creaGioco() {
     fidata: (e, q) => {
       effetti.spruzzo(q.x, q.y - 20, 16, ['#ffdb5c', '#fffaf0'], 'stella', 150)
       suono.fai('traguardo')
+      g.smetti()
     },
     deposto: (e, q) => {
       scena.scuoti(e.i, 0.3)
@@ -537,7 +544,7 @@ export function creaGioco() {
     },
     ordine: (e) => {
       suono.fai('traguardo')
-      g.avvisa(e.chi + ' ringrazia: +' + e.premio + ' e ' + e.stelle + (e.stelle > 1 ? ' stelle' : ' stella'), 'stella')
+      g.avvisa(e.cliente + ' ringrazia: +' + e.premio + ' e ' + e.stelle + (e.stelle > 1 ? ' stelle' : ' stella'), 'stella')
     },
     fama: (e) => g.avvisa(roba[e.id].nome + ': la voce gira, da oggi valgono di più', e.id),
     paese: (e) => {
@@ -703,6 +710,8 @@ export function creaGioco() {
     g.guarda(...V.cella_iniziale)
   }
   g.occupate = () => dita.size > 0
+  g.ozio = 0
+  g.cartelli = () => (scena ? scena.cartelli(g.p) : [])
   g.mezzo = mezzo
   const guida = creaGuida(g)
 
@@ -713,6 +722,7 @@ export function creaGioco() {
     const dt = Math.max(0, Math.min(0.1, (ora - ultimo) / 1000 || 0))
     ultimo = ora
     g.t += dt
+    g.ozio = dita.size || g.pannello ? 0 : g.ozio + dt
     // con una carta aperta il mondo aspetta
     if (!g.carta) resto += dt
     while (resto >= PASSO) {
@@ -765,13 +775,15 @@ export function creaGioco() {
     ctx.fillText(testo, x - w / 2 + (icona ? 36 : 10), y + 1)
     ctx.textBaseline = 'alphabetic'
   }
+  const coperto = (y) => y < g.sopra + 14 || y > g.vh - g.sotto - 10
   const cartelli = () => {
     for (const l of scena.cartelli(g.p)) {
       const q = schermo(l.x, l.y)
+      if (coperto(q.y)) continue
       etichetta(q.x, q.y, g.lontano ? String(P.prezzoLotto(g.p)) : l.nome + ' · ' + P.prezzoLotto(g.p), scena.S.attrezzi.moneta)
     }
     const m = schermo(scena.monte.x, scena.monte.y)
-    if (m.y > 0) etichetta(m.x, m.y, 'La miniera · capitolo 4', scena.S.attrezzi.piccone)
+    if (!coperto(m.y)) etichetta(m.x, m.y, 'La miniera · capitolo 4', scena.S.attrezzi.piccone)
     if (g.lontano) return
     const n = Object.values(g.p.cassetta).reduce((a, b) => a + b, 0)
     if (n) {

@@ -51,7 +51,7 @@ function Alto({ g }) {
   const f = g.festa
   return (
     <header>
-      <button type="button" className="meta" onClick={() => g.apri('missioni')}>
+      <button type="button" className={'meta' + (g.suggerimento?.dove === 'mezzo' ? ' qui' : '')} onClick={() => g.apri(g.suggerimento?.dove === 'mezzo' ? 'mercato' : 'missioni')}>
         <Fig g={g} id={figuraMeta(m)} lato={42} />
         <span className="dice">
           <small>{m.nome}</small>
@@ -86,7 +86,7 @@ const Tasto = ({ g, figura, nome, scelto, segno, qui, conta, onClick }) => (
 )
 
 // In quale tasto si trova una cosa appena arrivata.
-const posto = (x) => (edifici[x] ? 'costruisci' : animali[x] || bottega[x] || x === 'sempre' ? 'bottega' : ['ordini', 'opere'].includes(x) ? 'paese' : x === 'persone' ? 'persone' : null)
+const posto = (x) => (edifici[x] && !edifici[x].fisso ? 'costruisci' : animali[x] || bottega[x] || x === 'sempre' ? 'bottega' : ['ordini', 'opere'].includes(x) ? 'paese' : x === 'persone' ? 'persone' : null)
 
 function Basso({ g }) {
   const p = g.p
@@ -98,7 +98,7 @@ function Basso({ g }) {
       <footer>
         <div className="inMano">
           <p><b>{edifici[quale].nome}</b>{g.trascina?.no || 'Trascina dove vuoi, poi conferma'}</p>
-          <button type="button" className="tasto chiaro" onClick={g.smetti}>Lascia</button>
+          <button type="button" className="tasto chiaro" onClick={g.smetti}>{tipo === 'edificio' && !g.trascina ? 'Fatto' : 'Lascia'}</button>
           {g.trascina && !g.trascina.no && <button type="button" className="tasto" onClick={g.confermaPosto}>Metti</button>}
         </div>
       </footer>
@@ -120,7 +120,7 @@ function Basso({ g }) {
       {g.sacca && <div className="semi">{g.nellaSacca().map((x) => <Tasto key={x} g={g} figura={x} nome={roba[x].corto || roba[x].nome.replace('Semi di ', '')} conta={cifra(quanti(p, x))} segno={g.novita.includes(x)} onClick={() => g.prendi({ tipo: 'sacca', id: x })} />)}</div>}
       <nav className="barra">
         <Tasto g={g} figura={inMano ? id : 'sacca'} nome={inMano ? 'Posa' : 'Sacca'} conta={inMano ? cifra(quanti(p, id)) : undefined} scelto={inMano || g.sacca} qui={s?.dove === 'sacca' && !g.sacca} onClick={g.apriSacca} />
-        {Object.keys(edifici).some((x) => ha(p, x)) && <Tasto g={g} figura="martello" nome="Costruisci" qui={s?.dove === 'costruisci'} segno={nuovo('costruisci')} onClick={apri('costruisci')} />}
+        {Object.keys(edifici).some((x) => !edifici[x].fisso && ha(p, x)) && <Tasto g={g} figura="martello" nome="Costruisci" qui={s?.dove === 'costruisci'} segno={nuovo('costruisci')} onClick={apri('costruisci')} />}
         {ha(p, 'bottega') && <Tasto g={g} figura="moneta" nome="Bottega" qui={s?.dove === 'bottega'} segno={nuovo('bottega')} onClick={apri('bottega')} />}
         {ha(p, 'ordini') && <Tasto g={g} figura="lettera" nome="Paese" qui={s?.dove === 'paese'} segno={nuovo('paese') || pieno} onClick={apri('paese')} />}
         {ha(p, 'persone') && <Tasto g={g} figura="persona_contadina" nome="Persone" qui={s?.dove === 'persone'} segno={nuovo('persone')} onClick={apri('persone')} />}

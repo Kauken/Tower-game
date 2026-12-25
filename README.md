@@ -1,6 +1,6 @@
 # Vallechiara
 
-Dal banchetto delle rape agli aerei: una valle da coltivare col dito, che poco per volta diventa una fabbrica che lavora da sola. Gioco rilassante per telefono, in italiano, in verticale.
+Da una gallina selvatica agli aerei: una fattoria da mandare avanti col dito, che poco per volta diventa una fabbrica che lavora da sola. Gioco rilassante per telefono, in italiano, in verticale.
 
 ```
 npm install
@@ -15,4 +15,4 @@ npm run pagina    tutto il gioco in un file solo
 - Dove si mettono le mani: `docs/ARCHITETTURA.md`
 - Perché è così: `docs/DECISIONI.md`
 
-I giochi precedenti sono nella storia: la Vallechiara col Grande Albero al commit `cea4709`, Torre di Guardia al commit `cebd670`, l'isola al commit `f10a275`.
+I giochi precedenti sono nella storia: la Vallechiara dei nastri e degli aerei al commit `5cd0463`, la Vallechiara col Grande Albero al commit `cea4709`, Torre di Guardia al commit `cebd670`, l'isola al commit `f10a275`.

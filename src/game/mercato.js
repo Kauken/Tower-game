@@ -136,14 +136,14 @@ export const soglia = (p) => Math.round(paese.stelle.prima * Math.pow(paese.stel
 function nuovoOrdine(p) {
   const O = paese.ordini
   const note = p.visti.filter((id) => siVende(id) && (p.conta['raccolto:' + id] || 0) > 0)
-  const gia = p.ordini.map((o) => o.chi)
+  const gia = p.ordini.map((o) => o.cliente)
   const chi = paese.clienti.filter(([n, v]) => !gia.includes(n) && v.some((id) => note.includes(id)))
   if (!chi.length) return null
   const [nome, vuole] = chi[Math.floor(Math.random() * chi.length)]
   const grande = Math.floor(Math.random() * O.stelle.length)
   const scelte = vuole.filter((id) => note.includes(id)).sort(() => Math.random() - 0.5).slice(0, p.paese > 2 && grande ? 2 : 1)
   const valore = O.valore * Math.pow(O.cresce, p.paese - 1) * (1 + grande * 0.6)
-  const o = { id: p.prossimo++, chi: nome, vuole: {}, dati: {}, stelle: O.stelle[grande] }
+  const o = { id: p.prossimo++, cliente: nome, vuole: {}, dati: {}, stelle: O.stelle[grande] }
   for (const id of scelte) {
     const n = Math.max(O.pezzi_minimi, Math.round(valore / scelte.length / roba[id].prezzo))
     o.vuole[id] = n > 20 ? Math.round(n / 5) * 5 : n
@@ -211,7 +211,7 @@ function vendi(p) {
     p.conto?.(o.premio)
     p.stelle += o.stelle
     P.conta(p, 'ordini')
-    P.racconta(p, 'ordine', { chi: o.chi, premio: o.premio, stelle: o.stelle })
+    P.racconta(p, 'ordine', { cliente: o.cliente, premio: o.premio, stelle: o.stelle })
     p.ordini.splice(p.ordini.indexOf(o), 1)
   }
   cresci(p)

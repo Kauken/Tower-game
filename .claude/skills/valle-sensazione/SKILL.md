@@ -19,15 +19,15 @@ Strisciare deve crescere: raccogliere suona una scala che sale.
 | --- | --- |
 | un gesto | granelli e un rumore corto |
 | una costruzione | rimbalzo, polvere, tre note |
-| una missione | coriandoli, monete, carta coi doni |
-| una fase | il mezzo nuovo arriva, carta grande |
+| un traguardo | coriandoli e una striscia chiara in alto, senza fermare il gioco |
+| un capitolo | carta grande |
 
-Se tutto festeggia forte, la fase non vale più niente.
+Se tutto festeggia forte, il capitolo non vale più niente.
 
 ## Vincoli
 
-- **Pixel art, sempre** (`GDD.md` §5): contorno scuro della stessa tinta, luce da sinistra, poche tinte. Niente forme morbide da app: rifiutate il 2026-12-25.
+- **Pixel art, sempre** (`GDD.md` §7): contorno scuro della stessa tinta, luce da sinistra, poche tinte. Niente forme morbide da app: rifiutate il 2026-12-25.
 - Niente scossoni dello schermo, lampi, rosso d'allarme: è un gioco per rilassarsi.
-- **Quello che si muove lavora**: merce sui nastri, pale, trattori, mezzi, fumo. Il prato resta fermo: prima c'era movimento dappertutto e mancava l'aria.
+- **Quello che si muove lavora**: bestie, persone, pale, carri, fumo. Il prato resta fermo: prima c'era movimento dappertutto e mancava l'aria.
 - Le macchine si vedono lavorare. Ferme, dicono cosa manca con un fumetto.
 - Suoni bassi e intonati fra loro. Tutto si può spegnere.

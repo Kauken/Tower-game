@@ -2,5 +2,5 @@
   {"id": "asino", "nome": "L'asino", "porta": 10, "passo": 1.7, "prezzo": 0, "testo": "Il pastore passa a prendere quello che c'è nella cassetta."},
   {"id": "bisacce", "nome": "Bisacce grandi", "porta": 24, "passo": 1.9, "prezzo": 600, "testo": "Lo stesso asino, con le bisacce doppie."},
   {"id": "carretto", "nome": "Il carretto", "porta": 60, "passo": 2.2, "prezzo": 6000, "testo": "Due ruote e un asino solo."},
-  {"id": "carro", "nome": "Il carro coi buoi", "porta": 160, "passo": 2.4, "prezzo": 50000, "testo": "Un giro del carro porta quanto sedici giri dell'asino."}
+  {"id": "carro", "nome": "Il carro coi buoi", "porta": 160, "passo": 2.4, "prezzo": 30000, "testo": "Un giro del carro porta quanto sedici giri dell'asino."}
 ]

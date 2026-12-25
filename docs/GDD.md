@@ -132,4 +132,16 @@ Personaggio da guidare. Conti alla rovescia. Perdere qualcosa: gli animali senza
 
 ## 9. Ritmo
 
-Bersaglio di tutto il gioco: **8-10 ore** per gli otto capitoli, poi senza fine. Si misura con `npm run simula`.
+Bersaglio di tutto il gioco: **8-10 ore** per gli otto capitoli, poi senza fine. Si misura con `npm run simula`: tre giocatori finti, che non leggono e non sbagliano mai. Una persona ci mette circa il doppio.
+
+| Fine di | svelto | normale | tranquillo |
+| --- | --- | --- | --- |
+| Il pollaio (cap. 1) | 3,5 min | 3,9 | 3,9 |
+| La prima persona | 14,9 | 14,5 | 12,8 |
+| Capitolo 2 | 14,9 | 14,5 | 12,8 |
+| Le pecore | 19,3 | 19,0 | 18,3 |
+| La stalla | 45,0 | 45,8 | 48,4 |
+| Capitolo 3 | 61,2 | 65,1 | 77,4 |
+| Sei livelli del paese dopo | 209 | 234 | 202 |
+
+Mani ferme, in percento del tempo (cap. 1 / 2 / 3): 75/61/7 · 62/44/0 · 39/25/0. **L'inizio è ancora il punto debole:** chi gioca molto svelto aspetta la gallina. Da rivedere dopo che l'autore ha giocato (punto 5).

@@ -12,7 +12,7 @@ La sensazione da cercare è **calma e piacere nelle mani**, con una festa vera q
 
 1. Seminare, annaffiare, raccogliere, spingere una macchina: i gesti fatti mille volte.
 2. Il mezzo che parte carico e le monete che tornano.
-3. Le macchine e i nastri che si vedono lavorare.
+3. Le macchine, le bestie e la gente che si vedono lavorare.
 4. La musica.
 
 ## Vincoli

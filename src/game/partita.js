@@ -104,7 +104,7 @@ export function metti(p, id, n, dove) {
   racconta(p, 'preso', { id, n: q, ...dove })
   return q
 }
-const pieno = (p, id, i) => no(p, 'In casa non c\'è più posto per ' + nome(id) + ': portale al mercato', i)
+const pieno = (p, id, i) => no(p, M.siVende(id) ? 'In casa non c\'è più posto per ' + nome(id) + ': serve un giro al mercato' : 'Di ' + nome(id) + ' ne hai già la casa piena', i)
 
 // ------------------------------------------------------------- il dito
 export const SI_PIANTA = ['alberello', ...Object.keys(natura.frutti).map((f) => 's_' + f)]
@@ -114,7 +114,8 @@ export function gestoPer(p, x, y, mano) {
   if (!aperta(p, i)) return null
   const o = cosaIn(p, i)
   const seme = mano.tipo === 'sacca' ? mano.id : null
-  if (seme === 'becchime') return A.siSparge(p, x, y) ? { g: 'spargi' } : o?.id === 'pollaio' ? { g: 'servi' } : null
+  // il becchime va sull'erba: su nidi, rovi e campi il dito fa il suo solito lavoro
+  if (seme === 'becchime' && !o) return { g: 'spargi' }
   if (!seme) {
     const b = A.bestiaIn(p, x, y)
     if (b?.pronto) return { g: 'mungi', b }
@@ -142,11 +143,18 @@ export function lavoraZolla(p, i, mano) {
     racconta(p, 'zappato', { i })
     return true
   }
+  // coi semi di un'altra pianta in mano si decide cosa seminare dopo
+  const nuovo = mano?.id?.startsWith('s_') && !SI_PIANTA.includes(mano.id) ? mano.id.slice(2) : null
+  const deciso = nuovo && z.seme && nuovo !== (z.poi || z.seme) && p.persone.some((w) => w.mestiere === 'campi')
+  if (deciso) {
+    z.poi = nuovo
+    racconta(p, 'deciso', { i, id: nuovo })
+  }
   if (maturo(z)) {
     const id = z.seme
     const n = natura.semi[id].resa * (z.conc ? natura.concime.moltiplica : 1)
     if (!metti(p, id, n, { i })) return pieno(p, id, i)
-    Object.assign(z, { seme: null, cresce: 0, acqua: false, conc: false, prima: id })
+    Object.assign(z, { seme: null, cresce: 0, acqua: false, conc: false, prima: z.poi || id, poi: null })
     racconta(p, 'raccolto', { i, id })
     return true
   }
@@ -158,13 +166,13 @@ export function lavoraZolla(p, i, mano) {
     return true
   }
   if (z.seme) {
-    if (!assetato(z)) return false
+    if (!assetato(z)) return deciso
     z.acqua = true
     racconta(p, 'bagnato', { i })
     return true
   }
-  const id = mano?.id?.startsWith('s_') && !SI_PIANTA.includes(mano.id) ? mano.id : null
-  if (!id) return false
+  if (!nuovo) return false
+  const id = mano.id
   if (!quanti(p, id)) return no(p, 'Hai finito i ' + nome(id) + ': li trovi alla bottega', i)
   p.roba[id]--
   Object.assign(z, { seme: id.slice(2), cresce: 0, acqua: p.bagna.has(i), conc: false })
@@ -395,6 +403,10 @@ export function fermo(p, i) {
   const o = p.celle[i]
   const d = edifici[o.id]
   const r = ricetta(o)
+  if (o.zolle) {
+    const z = p.persone.some((w) => w.mestiere === 'campi') && o.zolle.find((q) => q.zappata && !q.seme && q.prima && !quanti(p, 's_' + q.prima))
+    return z ? { id: 's_' + z.prima, testo: 'Servono ' + nome('s_' + z.prima) } : null
+  }
   if (d.tiene) {
     const n = Object.values(o.fuori).reduce((a, b) => a + b, 0)
     if (n >= d.tiene * o.liv) return { id: Object.keys(o.fuori)[0], pieno: true, testo: 'È pieno: passaci sopra il dito' }

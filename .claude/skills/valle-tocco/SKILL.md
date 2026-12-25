@@ -12,7 +12,8 @@ description: Regole di interfaccia touch e leggibilità su telefono per questo g
 - **Due dita** muovono e allontanano sempre, anche sopra ai campi.
 - **Tenere premuto** (`tieni_premuto_s`) apre la scheda di una costruzione. Un tocco la serve o la spinge.
 - **Vicino al bordo** la vista scorre da sola mentre si lavora.
-- **I modi** (nastro, costruisci, sposta) cambiano la barra in basso: dicono cosa fare e hanno sempre Fatto o Lascia.
+- **Quello che hai in mano** (semi, becchime, concime) aggiunge un gesto, non ne toglie: tutto il resto continua a funzionare.
+- **I modi** (costruisci, sposta) cambiano la barra in basso: dicono cosa fare e hanno sempre Fatto o Lascia.
 - Toccando fuori, i pannelli si chiudono.
 - Un edificio nuovo compare già in un posto buono: si trascina, e si posa solo con **Metti**.
 
@@ -22,10 +23,10 @@ Almeno 44 px, almeno 8 px fra due comandi, testo mai sotto 13 px. Si prova a **3
 
 ## Dove sta cosa
 
-In alto: una missione, due o tre scorte che servono adesso, le monete. In basso, sotto il pollice: **al massimo quattro tasti**. Tutto il resto sta nei pannelli. Quello che si sblocca ha un puntino corallo finché non lo si usa.
+In alto: un traguardo, due o tre scorte che servono adesso, le monete. In basso, sotto il pollice: **al massimo cinque tasti**, che compaiono uno alla volta. Tutto il resto sta nei pannelli. Quello che si sblocca ha un puntino corallo finché non lo si usa.
 
 ## Il gioco parla
 
 - Il consiglio in basso dice **una** cosa da fare, e la mano disegnata mostra dove. Sparisce quando non serve più.
-- Un rifiuto dice perché: *"Servono 8 monete per questo nastro"*, *"Lascia un passo libero, per i nastri"*.
+- Un rifiuto dice perché: *"Servono 20 monete, ne hai 12"*, *"Lascia un passo libero: qui si cammina"*.
 - Parole di tutti i giorni, niente sigle.

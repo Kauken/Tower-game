@@ -150,6 +150,7 @@ export function creaScena() {
 
     const cose = []
     const sopra = []
+    const detti = new Set()
     for (let r = r0; r <= r1; r++) for (let c = c0; c <= c1; c++) {
       const i = indice(c, r)
       const o = p.celle[i]
@@ -186,6 +187,11 @@ export function creaScena() {
       const o = p.celle[i]
       const x = (colonna(i) + o.w / 2) * C
       const y = (riga(i) + o.h) * C
+      if (o.zolle) {
+        const f = P.fermo(p, i)
+        // un fumetto solo per ogni seme che manca, non uno per campo
+        if (f && !M.quantiInArrivo(p, f.id) && !detti.has(f.id) && detti.add(f.id)) sopra.push(() => fumetto(g, S.oggetti[f.id], x, y - C, t, i))
+      }
       if (!o.erba && o.id !== 'campo' && vede(x, y, 5)) cose.push([y - (o.id === 'nido' ? 20 : 6), () => edificio(g, p, i, o, x, y - 6, t, sopra)])
     }
     for (const b of p.bestie) if (!A.alCoperto(p, b) || b.via) bestia(g, p, b, t, cose, sopra)

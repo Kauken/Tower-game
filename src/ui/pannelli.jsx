@@ -65,7 +65,7 @@ export function Costruisci({ g }) {
   const p = g.p
   const ordine = missioni.elenco.flatMap((m) => m.sblocca)
   // per primo quello arrivato da poco
-  const tutti = Object.keys(edifici).filter((id) => P.ha(p, id)).sort((a, b) => ordine.indexOf(b) - ordine.indexOf(a))
+  const tutti = Object.keys(edifici).filter((id) => P.ha(p, id) && !edifici[id].fisso).sort((a, b) => ordine.indexOf(b) - ordine.indexOf(a))
   return (
     <Pannello g={g} titolo="Costruisci" sotto="Smontando ti torna tutto quello che hai speso.">
       {tutti.map((id) => {
@@ -144,7 +144,7 @@ export function Merci({ g }) {
             <Fig g={g} id={id} lato={38} />
             <span>
               <b>{roba[id].nome} <small>{cifra(P.quanti(p, id))}</small></b>
-              <small>{n.toLocaleString('it-IT', { maximumFractionDigits: 1 })} monete l'una{f.n > 0 && ' · fama ' + f.n}</small>
+              <small>{n.toLocaleString('it-IT', { maximumFractionDigits: 1 })} monete al pezzo{f.n > 0 && ' · fama ' + f.n}</small>
               <Asta q={(p.venduti[id] || 0) / f.prossima} />
               <small>{cifra(f.prossima - (p.venduti[id] || 0))} da vendere per farla pagare di più</small>
             </span>
@@ -192,7 +192,7 @@ export function Paese({ g }) {
       {!p.ordini.length && <p className="nota">Per ora nessuno chiede niente: tra poco arriva un ordine.</p>}
       {p.ordini.map((o) => (
         <article key={o.id}>
-          <div className="due"><b>{o.chi}</b><span className="costi"><Prezzo g={g} n={o.premio} ho={o.premio} /><Prezzo g={g} id="stella" n={o.stelle} ho={o.stelle} /></span></div>
+          <div className="due"><b>{o.cliente}</b><span className="costi"><Prezzo g={g} n={o.premio} ho={o.premio} /><Prezzo g={g} id="stella" n={o.stelle} ho={o.stelle} /></span></div>
           {Object.entries(o.vuole).map(([id, n]) => {
             const dati = o.dati[id] || 0
             const ho = P.quanti(p, id) + (p.cassetta[id] || 0) + (p.mezzo.carico[id] || 0)

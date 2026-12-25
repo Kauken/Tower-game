@@ -10,16 +10,19 @@ description: Vocabolario condiviso fra il linguaggio comune dell'autore e le ent
 | Parola | Cosa intende | Dove vive |
 | --- | --- | --- |
 | **la valle, la mappa** | tutto il campo di gioco | `valle.json`, `p.celle` |
-| **la fase, l'era** | capitolo del gioco, cambia comprando il mezzo più grande | `p.fase`, `missioni.json` → `fasi` |
-| **la missione, il traguardo, l'obiettivo** | quello scritto in alto | `missioni.json` → `elenco`, `p.missione` |
-| **il mercato, il banchetto** | dove parte la merce; dalla fase 3 è un magazzino | la casa con `fisso` |
-| **il campo, l'orto** | terra zappata | celle `campo` |
-| **la macchina, la struttura** | un edificio che trasforma o produce | `edifici.json` |
-| **le scorte, il magazzino, l'inventario** | la merce, una sola per tutta la valle | `p.roba` |
-| **i mezzi** | carretto, furgone, camion, treno, aereo | `mezzi.json`, `p.mezzi` |
-| **il trattore, il boscaiolo** | macchine che lavorano intorno a sé | `guida` in `partita.js` |
-| **il nastro** | collega due macchine, o una macchina e il magazzino | `p.nastri`, `trasporti.js` |
-| **il livello, migliorare** | la macchina fa il doppio nello stesso posto | `o.liv`, `natura.json` → `livelli` |
+| **il capitolo, la fase, l'era** | un pezzo di storia con le sue novità | `missioni.json` → `capitoli` |
+| **il traguardo, la missione** | quello scritto in alto | `missioni.json` → `elenco`, `p.missione` |
+| **la cassetta** | dove si mette la roba da vendere, sulla strada | `p.cassetta`, `mercato.js` |
+| **il pastore, il carro, i mezzi** | chi porta la roba in paese e torna coi soldi | `mezzi.json`, `p.mezzo` |
+| **il paese, il livello** | le case sotto la strada; cresce con le stelle | `paese.json`, `p.paese`, `p.stelle` |
+| **gli ordini** | quello che chiede la gente, senza scadenza | `p.ordini` |
+| **la fama** | più ne vendi di una cosa, più te la pagano | `p.venduti`, `fama` |
+| **il campo, le zolle** | terra comprata, da zappare e seminare | `o.zolle` |
+| **la gente, gli operai** | persone con un mestiere, fanno da sole | `persone.json`, `p.persone` |
+| **la sacca** | semi e becchime da prendere in mano | `g.mano` tipo `sacca` |
+| **la bottega** | dove si compra; la roba arriva col pastore | `bottega.json`, `p.arrivi` |
+| **la scorta, vendi/tieni** | quanto resta in casa | `p.tieni` |
+| **il livello di un edificio** | fa il doppio nello stesso posto | `o.liv` |
 | **la spinta** | il dito su una macchina che lavora la fa correre | `o.spinta` |
 | **il terreno** | un pezzo di mappa da comprare | `valle.json` → `lotti` |
 
@@ -32,6 +35,8 @@ description: Vocabolario condiviso fra il linguaggio comune dell'autore e le ent
 | **L'aria infantile** (guance rosse, vocine, esclamazioni) | 2026-12-25 | *"non farlo troppo infantile"* |
 | **Il prato affollato** (erba alta, fiori, alberi fitti, sera, legno e pergamena) | 2026-12-25 | *"lo vedo molto caotico, questa grafica mi fa mancare l aria non si casci nulle e non si vede bene"* |
 | **Il caos sullo schermo** | 2026-12-25 | *"non fare un gioco caotico e noioso"* |
+| **Vendere con un clic, campi gratis, semi infiniti** | 2026-12-25 | *"la cultura iniziale non dev essere infinita ma si deve conquistare e acquistare"* |
+| **I modelli semplici, da gioco da browser** | 2026-12-25 | *"dev essere un gioco che la gente vuole giocare non un flash games"* |
 | **Un personaggio da guidare** | rifiutato **cinque volte** | *"non l'omino che si muove"* · *"non vorrei un personaggio ma più da gestionale che col dito comando"* · *"va bene la torre al centro ferma"* · *"nessun personaggio"* |
 | **Le corsie** | 2026-12-24 | *"non vorrei un tower defence a corsie, ma più un gioco a orde"* |
 | **Il tower defense a reclute** | 2026-08-11 | *"sembra molto noioso da vedere e giocare"* |
@@ -40,6 +45,10 @@ description: Vocabolario condiviso fra il linguaggio comune dell'autore e le ent
 | **Le azioni che partono da sole** | 2026-08-12 | *"quando clicco a caso pianta solo e sempre gli alberi"* |
 
 **Riproporre una di queste è l'errore più caro che puoi fare.** Due giochi di fila sono stati bocciati perché *noiosi da guardare*: se il dito non ha niente di bello da fare, il gioco è già morto.
+
+## Cosa vuole adesso
+
+Un gioco *"quasi infinito"*. Ogni mestiere parte a mano, passa per una persona e arriva all'automatico, *"ma con un intermezzo che migliora sempre"*. Tante colture e tanti minerali. Un senso per fare e migliorare le cose.
 
 ## Cosa gli è piaciuto dell'isola, e torna utile
 

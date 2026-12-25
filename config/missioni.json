@@ -33,6 +33,6 @@
     {"cap": 3, "id": "stalla", "nome": "La stalla", "testo": "Costruisci la stalla", "vuole": {"ha:stalla": 1}, "premio": 150, "sblocca": ["s_zucca", "concime"]},
     {"cap": 3, "id": "concime", "nome": "Niente si butta", "testo": "Raccogli 40 zucche", "vuole": {"raccolto:zucca": 40}, "premio": 300, "sblocca": []},
     {"cap": 3, "id": "carro", "nome": "Il carro", "testo": "Compra il carro coi buoi", "vuole": {"mezzo": 3}, "premio": 400, "sblocca": []},
-    {"cap": 3, "id": "cittadina", "nome": "Vallechiara è un paese vero", "testo": "Porta il paese al livello 12", "vuole": {"paese": 12}, "premio": 1000, "sblocca": []}
+    {"cap": 3, "id": "cittadina", "nome": "Vallechiara è un paese vero", "testo": "Porta il paese al livello 14", "vuole": {"paese": 14}, "premio": 1000, "sblocca": []}
   ]
 }
