@@ -13,5 +13,5 @@
   "lino": {"nome": "Lino", "prezzo": 4, "testo": "Una pianta dal fiore azzurro: diventa tela."},
   "tela": {"nome": "Tela", "prezzo": 14, "testo": "Lino tessuto. Riveste i mobili."},
   "mobile": {"nome": "Mobili", "prezzo": 56, "testo": "Assi e tela: poltrone comode."},
-  "motore": {"nome": "Motori", "prezzo": 150, "testo": "Il pezzo più prezioso della valle."}
+  "motore": {"nome": "Motori", "prezzo": 120, "testo": "Il pezzo più prezioso della valle."}
 }

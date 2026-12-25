@@ -19,8 +19,8 @@
     "massimo_per_fase": [1, 1, 2, 3, 4]
   },
   "scorte": {
-    "per_fase": [30, 90, 400, 2500, 12000],
-    "cicli_dentro": 4,
+    "per_fase": [30, 150, 400, 2500, 12000],
+    "in_casa": 0.25, "cicli_dentro": 4,
     "cicli_fuori": 4
   },
   "copie": {"rincaro": 1.2}

@@ -13,5 +13,5 @@
   "pasticceria": {"nome": "Pasticceria", "lato": 3, "prezzo": 1600, "dentro": {"farina": 1, "uovo": 1}, "fuori": {"torta": 1}, "ogni_s": 2.2, "testo": "Farina e uova diventano torte."},
   "tessitura": {"nome": "Tessitura", "lato": 3, "prezzo": 1200, "dentro": {"lino": 2}, "fuori": {"tela": 1}, "ogni_s": 2.2, "testo": "Dal lino fa la tela."},
   "falegnameria": {"nome": "Falegnameria", "lato": 3, "prezzo": 2200, "dentro": {"asse": 2, "tela": 1}, "fuori": {"mobile": 1}, "ogni_s": 2.8, "testo": "Assi e tela diventano mobili."},
-  "motori": {"nome": "Fabbrica di motori", "lato": 3, "prezzo": 15000, "dentro": {"ingranaggio": 2, "lingotto": 1}, "fuori": {"motore": 1}, "ogni_s": 3.2, "testo": "Ingranaggi e lingotti diventano motori."}
+  "motori": {"nome": "Fabbrica di motori", "lato": 3, "prezzo": 15000, "dentro": {"ingranaggio": 1, "lingotto": 1}, "fuori": {"motore": 1}, "ogni_s": 3.2, "testo": "Ingranaggi e lingotti diventano motori."}
 }

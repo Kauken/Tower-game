@@ -86,11 +86,12 @@ export function Merci({ g }) {
       {!p.visti.length && <p className="nota">Ancora niente: raccogli le prime rape.</p>}
       {[...p.visti].sort((a, b) => roba[b].prezzo - roba[a].prezzo).map((id) => {
         const si = M.siVende(p, id)
+        const auto = !si && p.vendi[id] === undefined
         return (
           <article className="voce" key={id}>
             <Fig g={g} id={id} lato={38} />
             <span><b>{roba[id].nome} <small>{cifra(P.quanti(p, id))}</small></b><small>{roba[id].testo}</small></span>
-            <button type="button" className={'interr' + (si ? ' si' : '')} aria-pressed={si} onClick={() => g.vendi(id)}><b>{si ? 'Vendi' : 'Tieni'}</b><small>{roba[id].prezzo} l'uno</small></button>
+            <button type="button" className={'interr' + (si ? ' si' : '')} aria-pressed={si} onClick={() => g.vendi(id)}><b>{si ? 'Vendi' : auto ? 'Scorta' : 'Tieni'}</b><small>{auto ? 'vende il resto' : roba[id].prezzo + ' l\'uno'}</small></button>
           </article>
         )
       })}
@@ -136,7 +137,7 @@ export function Scheda({ g }) {
     <Pannello g={g} titolo={d.nome} sotto={d.testo} figura={'edificio_' + o.id}>
       {d.fuori && <article>
         <div className="due"><Ricetta g={g} d={d} forza={f} /><small>ogni {String(d.ogni_s).replace('.', ',')} s</small></div>
-        <p className={manca ? 'stato' : ''}>{manca ? manca.testo : 'Sta lavorando. Passaci sopra il dito per dargli una spinta.'}</p>
+        <p className={manca ? 'stato' : ''}>{manca ? manca.testo : 'Sta lavorando. Passaci sopra il dito per darle una spinta.'}</p>
       </article>}
       {d.semi && <article>
         <p>Cosa coltiva</p>

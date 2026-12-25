@@ -109,6 +109,12 @@ const versoScorte = (i) => {
   return v.some((x) => collega(i, x))
 }
 
+const dalleScorte = (i) => {
+  const c = centroDi(i)
+  const v = p.case.filter((x) => p.celle[x].id === 'magazzino').sort((a, b) => Math.hypot(centroDi(a)[0] - c[0], centroDi(a)[1] - c[1]) - Math.hypot(centroDi(b)[0] - c[0], centroDi(b)[1] - c[1]))
+  return v.some((x) => collega(x, i))
+}
+
 // --- le mani: raccogli, semina, taglia, servi le macchine
 const RIGHE = [17, 18, 19, 20, 21]
 const orto = (n) => {
@@ -136,7 +142,7 @@ function taglia() {
   return true
 }
 const aMano = (id) => {
-  if (P.quanti(p, id) >= Math.min(P.tetto(p) * 0.8, 70)) return false
+  if (P.quanti(p, id) >= Math.min(P.tetto(p) * 0.8, 60)) return false
   return natura.semi[id] ? coltiva(id, p.fase === 1 ? 20 : 30) : id === 'legno' ? taglia() : false
 }
 function servi() {
@@ -158,10 +164,11 @@ const spingi = () => {
 
 // --- la fabbrica: una linea per ogni cosa, coi nastri
 const linee = {}
+let doppie = 0
 function linea(id, verso) {
   const k = chiFa(id)
   if (!k || !P.ha(p, k)) return false
-  const chiave = id + (verso ?? '')
+  const chiave = id + (verso ?? '#' + doppie)
   let v = linee[chiave]
   if (!v || !p.celle[v]) {
     const giusto = (i) => (k !== 'trattore' || p.celle[i].seme === id)
@@ -176,8 +183,10 @@ function linea(id, verso) {
   }
   const fuori = verso === undefined ? versoScorte(v) : collega(v, verso)
   if (!fuori) return false
-  return Object.keys(edifici[k].dentro || {}).every((x) => linea(x, v))
+  // se una linea diretta non passa, si prende dalle scorte del magazzino piu' vicino
+  return Object.keys(edifici[k].dentro || {}).every((x) => linea(x, v) || (dalleScorte(v) && linea(x)))
 }
+let raddoppio = 0
 function investi() {
   const m = M.missioneDi(p)
   const chiesti = Object.keys(m.vuole || {}).filter((id) => M.manca(p, id))
@@ -197,6 +206,11 @@ function investi() {
   const n0 = p.case.length + p.nastri.length
   for (const id of chiesti.length ? chiesti : ['mobile', 'torta', 'ingranaggio', 'lingotto', 'pane', 'asse']) if (!linea(id) && chiesti.length) break
   if (p.case.length + p.nastri.length !== n0) return true
+  // una missione che non finisce mai vuole una linea in piu'
+  if (p.tempo - Math.max(ultima, raddoppio) > 420 && p.monete > 3e5) {
+    raddoppio = p.tempo
+    doppie++
+  }
   // poi si migliora quello che c'e', partendo dal meno caro
   if (P.ha(p, 'livelli')) {
     const v = p.case.filter((i) => P.siMigliora(p.celle[i]) && p.celle[i].liv < P.livelloMassimo(p)).sort((a, b) => P.prezzoLivello(p, a) - P.prezzoLivello(p, b))[0]
@@ -213,8 +227,7 @@ while (quando.length < missioni.elenco.length && p.tempo < MAX && p.tempo - ulti
   let fatto = investi()
   const mio = p.mezzi.find((x) => !mezzi[x.id].da_solo)
   if (mio?.stato === 'fermo') {
-    const { carico, n } = M.caricoPronto(p, mezzi[mio.id].porta)
-    const finisce = m.vuole && Object.keys(m.vuole).every((id) => (carico[id] || 0) >= M.manca(p, id))
+    const { n, finisce } = M.caricoPronto(p, mio)
     if (n >= mezzi[mio.id].porta || finisce) fatto = M.manda(p) && (aspetta(g * 4), true)
   }
   fatto = servi() || fatto

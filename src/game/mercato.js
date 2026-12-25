@@ -7,13 +7,18 @@ export const missioneDi = (p) => missioni.elenco[p.missione] || p.ordine
 export const manca = (p, id) => Math.max(0, (missioneDi(p)?.vuole?.[id] || 0) - (p.fatto[id] || 0))
 export const inViaggio = (p, id) => p.mezzi.reduce((n, m) => n + (m.stato === 'va' ? m.carico[id] || 0 : 0), 0)
 
-// Una cosa si vende da sola, tranne quando serve a una macchina che hai
-// costruito. La missione passa avanti a tutto, e la scelta del giocatore pure.
+// Una cosa si vende tutta, tranne quando serve a una macchina che hai
+// costruito: allora se ne tiene una scorta e si vende il resto. Il giocatore
+// puo' decidere lui (vendi: vero tutta, falso niente).
 export const serveInCasa = (p, id) => p.case.some((i) => edifici[p.celle[i].id].dentro?.[id])
 export const siVende = (p, id) => p.vendi[id] ?? !serveInCasa(p, id)
+export const scorta = (p, id) => (siVende(p, id) ? 0 : p.vendi[id] === false ? Infinity : Math.round(P.tetto(p) * natura.scorte.in_casa))
 
 // Cosa caricherebbe un mezzo adesso: prima la missione, poi le cose piu' care.
-export function caricoPronto(p, porta) {
+// La roba della missione viaggia solo sul mezzo piu' grande che hai: gli altri
+// intanto portano via il resto.
+export function caricoPronto(p, m) {
+  const { porta } = mezzi[m.id]
   const carico = {}
   let posto = porta
   const prendi = (id, n) => {
@@ -22,10 +27,13 @@ export function caricoPronto(p, porta) {
     carico[id] = (carico[id] || 0) + q
     posto -= q
   }
-  for (const id in missioneDi(p)?.vuole) prendi(id, Math.min(P.quanti(p, id), manca(p, id) - inViaggio(p, id)))
-  const altre = p.visti.filter((id) => siVende(p, id)).sort((a, b) => roba[b].prezzo - roba[a].prezzo)
-  for (const id of altre) prendi(id, P.quanti(p, id) - (carico[id] || 0))
-  return { carico, n: porta - posto }
+  const grande = m.id === p.mezzi.at(-1).id
+  const chiesta = missioneDi(p)?.vuole || {}
+  if (grande) for (const id in chiesta) prendi(id, Math.min(P.quanti(p, id), manca(p, id) - inViaggio(p, id)))
+  const altre = p.visti.filter((id) => (grande || !manca(p, id)) && P.quanti(p, id) > scorta(p, id)).sort((a, b) => roba[b].prezzo - roba[a].prezzo)
+  for (const id of altre) prendi(id, P.quanti(p, id) - (carico[id] || 0) - scorta(p, id))
+  const finisce = grande && !!missioneDi(p)?.vuole && Object.keys(chiesta).every((id) => (carico[id] || 0) + inViaggio(p, id) >= manca(p, id)) && Object.keys(chiesta).some((id) => carico[id] && manca(p, id) > inViaggio(p, id))
+  return { carico, n: porta - posto, finisce }
 }
 
 // ------------------------------------------------------------- i mezzi
@@ -58,7 +66,7 @@ export function compraMezzo(p, id) {
   return true
 }
 function parti(p, m) {
-  const { carico, n } = caricoPronto(p, mezzi[m.id].porta)
+  const { carico, n } = caricoPronto(p, m)
   if (!n) return false
   for (const id in carico) p.roba[id] -= carico[id]
   Object.assign(m, { stato: 'va', t: 0, attesa: 0, carico, n })
@@ -91,10 +99,10 @@ export function muovi(p, dt) {
     const d = mezzi[m.id]
     if (m.stato === 'fermo') {
       if (!d.da_solo) continue
-      const { n } = caricoPronto(p, d.porta)
+      const { n, finisce } = caricoPronto(p, m)
       m.pronti = n
       m.attesa = n ? m.attesa + dt : 0
-      if (n >= d.porta || m.attesa >= d.attesa_s) parti(p, m)
+      if (n >= d.porta || finisce || m.attesa >= d.attesa_s) parti(p, m)
       // un mezzo alla volta carica: gli altri della stessa via aspettano
       if (m.stato === 'fermo') for (const x of p.mezzi) if (x !== m && x.id === m.id && x.stato === 'fermo') x.attesa = 0
       continue

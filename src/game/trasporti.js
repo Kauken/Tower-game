@@ -183,7 +183,21 @@ export function riconta(p) {
   for (const i of p.case) p.celle[i].inArrivo = {}
   for (const n of p.nastri) for (const [id, , q] of n.roba) segnaArrivo(p, n.a, id, q)
 }
-const posto = (p, a, id) => (deposito(p.celle[a]) ? P.spazio(p, id) : edifici[p.celle[a].id].dentro?.[id] ? P.entra(p, a, id) : 0)
+// Su un nastro lungo viaggia piu' roba: si manda anche quella che la macchina
+// consumera' durante il viaggio, se no un nastro lungo renderebbe meno.
+const posto = (p, n, id) => {
+  const y = p.celle[n.a]
+  if (deposito(y)) return P.spazio(p, id)
+  const d = edifici[y.id]
+  if (!d.dentro?.[id]) return 0
+  return P.entra(p, n.a, id) + Math.ceil(n.via.length / natura.nastro.celle_al_s / d.ogni_s) * d.dentro[id] * P.forza(y)
+}
+// Per quanti giri ha gia' da lavorare la macchina in fondo al nastro.
+function fame(p, n) {
+  const y = p.celle[n.a]
+  const d = edifici[y.id].dentro
+  return Math.min(...Object.keys(d).map((id) => ((y.dentro[id] || 0) + (y.inArrivo?.[id] || 0)) / d[id] / P.forza(y)))
+}
 function carica(p, n) {
   const x = p.celle[n.da]
   let scelta = null
@@ -194,12 +208,12 @@ function carica(p, n) {
     let poco = Infinity
     for (const id in edifici[y.id].dentro) {
       const quota = ((y.dentro[id] || 0) + (y.inArrivo?.[id] || 0)) / edifici[y.id].dentro[id]
-      const k = Math.min(P.quanti(p, id), posto(p, n.a, id), P.forza(y))
+      const k = Math.min(P.quanti(p, id), posto(p, n, id), P.forza(y))
       if (k > 0 && quota < poco) [poco, scelta, q] = [quota, id, k]
     }
     if (scelta) p.roba[scelta] -= q
   } else for (const id in x.fuori) {
-    const k = Math.floor(Math.min(x.fuori[id], posto(p, n.a, id), P.forza(x)))
+    const k = Math.floor(Math.min(x.fuori[id], posto(p, n, id), P.forza(x)))
     if (k <= 0) continue
     x.fuori[id] -= k
     ;[scelta, q] = [id, k]
@@ -218,6 +232,7 @@ export function muovi(p, dt) {
   const sbarre = {}
   for (const n of p.nastri) if (n.entra && n.aspetta > precedenza_s) (sbarre[n.entra] ||= []).push(n.dove)
   const cerca = {}
+  const prelievi = []
   for (const n of p.nastri) cerca[n.id] = n
   for (let k = 0; k < quanti; k++) {
     const n = p.nastri[(k + p.turno) % quanti]
@@ -255,8 +270,11 @@ export function muovi(p, dt) {
       }
     }
     const ultimo = n.roba.at(-1)
-    if (!ultimo || ultimo[1] >= s) carica(p, n)
+    if (!ultimo || ultimo[1] >= s) deposito(p.celle[n.da]) ? prelievi.push([fame(p, n), n]) : carica(p, n)
   }
+  // dal magazzino pesca per prima la macchina piu' a corto
+  prelievi.sort((x, y) => x[0] - y[0])
+  for (const [, n] of prelievi) carica(p, n)
 }
 // Dove si trova, in celle, una cosa sul nastro.
 export function dove(p, n, pos) {

@@ -18,7 +18,7 @@ img { display: block; flex: none; pointer-events: none; image-rendering: pixelat
 .gioco { position: fixed; inset: 0; overflow: clip; }
 canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; display: block; }
 
-header { position: absolute; inset: 0 0 auto; padding: calc(10px + var(--su)) 12px 0; pointer-events: none; max-width: 560px; margin: auto; display: grid; gap: 8px; }
+header { position: absolute; inset: 0 0 auto; padding: calc(10px + var(--su)) 12px 0; pointer-events: none; max-width: 560px; margin: auto; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
 header button { pointer-events: auto; }
 .meta, .pillola, .presa, .inMano, .semi, .consiglio, .avvisi p { background: var(--carta); border-radius: 14px; box-shadow: var(--ombra); }
 .meta { width: 100%; display: flex; gap: 12px; align-items: center; padding: 8px 14px 9px 10px; min-width: 0; }
@@ -50,7 +50,7 @@ footer > * { pointer-events: auto; }
 .presa { position: relative; flex: 1; min-width: 0; height: 72px; display: grid; justify-items: center; align-content: center; gap: 2px; font-size: 14px; font-weight: 800; white-space: nowrap; }
 .presa:active, .tasto:active { transform: translateY(2px); box-shadow: none; }
 .presa.scelta { box-shadow: 0 0 0 3px var(--testo); }
-.presa.spenta { opacity: .75; }
+.presa.spenta { background: #dfe3d0; } .presa.spenta img { opacity: .5; }
 .qui { animation: lampo 1s infinite; }
 .presa u { position: absolute; top: 7px; right: 7px; width: 11px; height: 11px; border-radius: 6px; background: #cf6552; }
 .semi { display: flex; padding: 4px; } .semi .presa { box-shadow: none; height: 66px; }

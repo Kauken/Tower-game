@@ -310,8 +310,8 @@ export function creaScena() {
     if (o.id === 'trivella' && gira) tinta(g, x - PX * 3, y - (30 - ((t * 24) % 18)) * PX, PX * 7, PX * 3, '#f0b07c')
     // il livello: un pallino d'oro per ogni miglioria
     for (let k = 1; k < (o.liv || 1); k++) {
-      tinta(g, x + (-19 + k * 6) * PX, y - 23 * PX, PX * 4, PX * 4, '#33413f')
-      tinta(g, x + (-18 + k * 6) * PX, y - 22 * PX, PX * 2, PX * 2, '#ffdb5c')
+      tinta(g, x + ((k - o.liv / 2) * 6 - 2) * PX, y - 26 * PX, PX * 4, PX * 4, '#33413f')
+      tinta(g, x + ((k - o.liv / 2) * 6 - 1) * PX, y - 25 * PX, PX * 2, PX * 2, '#ffdb5c')
     }
     if (gira && FUMO[o.id]) scena.fuma?.(i, FUMO[o.id].map(([a, b]) => [x + a * PX, y + b * PX]))
     const f = P.fermo(p, i)

@@ -56,7 +56,7 @@ function Alto({ g }) {
         <button type="button" className="pillola tondo" aria-label="Impostazioni" onClick={() => g.apri('altro')}><span className="tre" /></button>
         {p.visti.length > 0 && (
           <button type="button" className="pillola" aria-label="Le tue scorte" onClick={() => g.apri('merci')}>
-            {g.inVista(3).map((id) => <span key={id} className={spazio(p, id) <= 0 ? 'pieno' : ''}><Fig g={g} id={id} lato={24} />{cifra(quanti(p, id))}</span>)}
+            {g.inVista(p.monete < 1e5 && g.vw > 370 ? 3 : 2).map((id) => <span key={id} className={spazio(p, id) <= 0 ? 'pieno' : ''}><Fig g={g} id={id} lato={24} />{cifra(quanti(p, id))}</span>)}
           </button>
         )}
         <button type="button" className="pillola soldi" aria-label="Monete" onClick={() => g.apri('merci')}><Fig g={g} id="moneta" lato={24} />{cifra(p.monete)}</button>
@@ -83,7 +83,7 @@ function Basso({ g }) {
         <div className="inMano">
           <p><b>{edifici[quale].nome}</b>{g.trascina?.no || 'Trascinala dove vuoi, poi conferma'}</p>
           <button type="button" className="tasto chiaro" onClick={g.smetti}>Lascia</button>
-          {g.trascina && !g.trascina.no && <button type="button" className="tasto" onClick={g.confermaPosto}>Qui</button>}
+          {g.trascina && !g.trascina.no && <button type="button" className="tasto" onClick={g.confermaPosto}>Metti</button>}
         </div>
       </footer>
     )
@@ -93,7 +93,7 @@ function Basso({ g }) {
     return (
       <footer>
         <div className="inMano">
-          <p><b>Nastri</b>{f ? (f.no || (f.via ? 'Lascia il dito: ' + f.prezzo + ' monete' : 'Ora tira fino alla macchina d\'arrivo')) : 'Tira da una macchina all\'altra. Un tocco su un nastro lo toglie.'}</p>
+          <p><b>Nastri</b>{f ? (f.no || (f.via ? 'Lascia il dito: ' + f.prezzo + ' monete' : 'Tira, o tocca la macchina d\'arrivo')) : 'Tira da una macchina all\'altra. Un tocco su un nastro lo toglie.'}</p>
           <button type="button" className="tasto" onClick={g.smetti}>Fatto</button>
         </div>
       </footer>

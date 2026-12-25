@@ -63,7 +63,7 @@
     {"id": "campo_volo", "nome": "Il campo di volo", "da": [0, 45], "a": [21, 51], "prezzo": 0, "fase": 5}
   ],
   "vista": {
-    "cella_iniziale": [7.6, 20.3],
+    "cella_iniziale": [7.6, 21.7],
     "celle_in_larghezza": 12.2,
     "zoom_massimo": 1.6,
     "trascina_px": 9,
@@ -71,6 +71,6 @@
     "bordo_px": 44,
     "bordo_velocita": 300
   },
-  "tetto_fuori_s": 7200,
+  "tetto_fuori_s": 1200,
   "salva_ogni_s": 5
 }

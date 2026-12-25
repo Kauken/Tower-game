@@ -276,13 +276,11 @@ export function creaGioco() {
       return porta(q)
     }
     if (g.mano.tipo === 'nastro') {
-      if (g.filo) {
+      // con una partenza gia' scelta basta toccare l'arrivo, anche lontano
+      if (N.nodo(o)) {
         d.filo = true
-        d.secondo = true
-        tira(q)
-      } else if (N.nodo(o)) {
-        d.filo = true
-        iniziaFilo(a)
+        if (g.filo && a !== g.filo.da) tira(q)
+        else iniziaFilo(a)
       } else scorre = { x: g.cam.x, y: g.cam.y }
       return cambia()
     }
@@ -327,13 +325,9 @@ export function creaGioco() {
     if (dita.size < 2) pizzico = null
     premuto = null
     if (!d) return
-    if (d.posa && g.trascina) posaQui()
     if (d.filo && g.filo) {
       if (g.filo.a >= 0) chiudiFilo()
-      else if (d.mosso || d.secondo) {
-        g.filo = null
-        g.avvisa('Lascia il dito sopra la macchina d\'arrivo')
-      }
+      else Object.assign(g.filo, { a: -1, via: null, no: null })
     }
     if (d.fatto || e.type === 'pointercancel') {
       if (!dita.size) passata = scorre = null
@@ -370,7 +364,8 @@ export function creaGioco() {
     const m = suUnMezzo(q)
     if (g.mano.tipo === 'nastro') {
       const i = cellaA(q)
-      if (g.p.coperte[i]) {
+      if (g.filo) g.filo = null
+      else if (g.p.coperte[i]) {
         const n = g.p.coperte[i].at(-1)[0]
         N.togliNastri(g.p, (x) => x === n)
         suono.fai('cade')
@@ -492,7 +487,7 @@ export function creaGioco() {
         g.pannello = null
         const l = valle.lotti.find((x) => x.id === e.id)
         g.guarda((l.da[0] + l.a[0] + 1) / 2, (l.da[1] + l.a[1] + 1) / 2)
-        g.avvisa(l.nome + ': adesso è tuo')
+        g.avvisa('Terreno comprato: ' + l.nome.toLowerCase(), 'cartello')
       } else if (e.tipo === 'mezzo') suono.fai('costruito')
       else if (e.tipo === 'missione') festeggia(e)
     }
@@ -627,9 +622,8 @@ export function creaGioco() {
     if (m.compra && !M.nonSiCompra(p, m.compra)) return C_('Hai le monete: tocca la missione in alto', { dove: 'missione' })
     if (m.lotto && p.monete >= valle.lotti.find((l) => l.id === m.lotto).prezzo) return C_('Hai le monete: tocca la missione in alto', { dove: 'missione' })
     if (manuale?.stato === 'fermo') {
-      const { carico, n } = M.caricoPronto(p, mezzi[manuale.id].porta)
-      const basta = m.vuole && Object.keys(m.vuole).every((id) => (carico[id] || 0) >= M.manca(p, id))
-      if (basta || n >= mezzi[manuale.id].porta) return C_(p.missione < 3 ? 'Il carico è pronto: tocca Manda' : null, { dove: 'mezzi' })
+      const { n, finisce } = M.caricoPronto(p, manuale)
+      if (finisce || n >= mezzi[manuale.id].porta) return C_(p.missione < 3 ? 'Il carico è pronto: tocca Manda' : null, { dove: 'mezzi' })
     }
     if (p.missione < 2) {
       if (campi.some(P.maturo)) return C_('Sono mature! Striscia il dito per raccoglierle', { dito: 'maturo' })
@@ -743,7 +737,7 @@ export function creaGioco() {
       const d = scena.doveMezzo(g.p, m)
       if (!d?.fermo) continue
       const porta = mezzi[m.id].porta
-      const n = M.caricoPronto(g.p, porta).n
+      const n = M.caricoPronto(g.p, m).n
       if (!n) continue
       const q = schermo(d.x, d.y - scena.S.mezzi[m.id].h * 0.62)
       etichetta(q.x, q.y - 16, n + '/' + porta, null, n >= porta ? '#ffdb5c' : '#fffaf0')
