@@ -14,6 +14,12 @@ Ogni voce ha la data e, dove si può, **le parole esatte dell'autore**. Riassume
 
 Il sito mostra ancora il gioco dell'isola. Metterci Vallechiara vuol dire renderla visibile a tutti: serve un sì esplicito dell'autore.
 
+### C3. La fattoria vera: dalla gallina all'industria
+
+Parole dell'autore, 2026-12-25, dopo aver visto la versione pulita: *"Migliora la grafica, va bene cosi pulita ma migliora i modelli. In piu la cultura iniziale non dev essere infinita ma si deve conquistare e acquistare, che col tempo riusciamo a migliorare, magari parti con un animale, tipo una gallina selvatica o un qualcosa che mi procura pochi soldi per iniziare ad acquistare le prime risorse con cui poi inizia il farming, poi ci sarà anche la progressione per le miniere e materiali per iniziare la produzione anche di materiali . Non bisogna vendere con un click ma magari all inizio ho un pastore che porta al mercato, poi piano piano anxhe questa si migliora, piu gente che lavora, piu automazioni e piu mezzi per lavorare cosi da fare una fattoria industriale che funziona in modo piu automatica. Magari all inzio devo sprecare molto terreno poi piano piano si inizia a usare cose piu compatte e efficienti, prima vendiamo prodotti senza lavorarli, poi li miglioriamo lavorandoli, si acquistano beni e poj li riusciamo a produrre, pensa anche a farming con animali e fabbriche. Quando si costruisce si costruisce su griglie. Migliora un po il tutto e pensa meglio come dev essere il gioco, dev essere un gioco che la gente vuole giocare non un flash games ma un gioco vero e proprio"*.
+
+Proposta: `docs/bozze/fattoria-vera.md`, con le immagini `fattoria-vera.png` e `modelli.png`. **In attesa del suo sì** prima di toccare il gioco.
+
 ---
 
 ## Decise
