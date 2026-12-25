@@ -2,57 +2,8 @@
 // Luce da sinistra in alto, contorno scuro della stessa tinta, pochi colori.
 
 import { griglia, semina, rumore } from './pixel.js'
-
-const LEGNO = ['#5e2f1c', '#84451f', '#ad6529', '#cf8a3d', '#eab160']
-const ASSE = ['#7a451f', '#a2652c', '#c5873f', '#dea55a', '#f2c882']
-const PAGLIA = ['#8a5a1c', '#b98127', '#dfa935', '#f5cc55', '#ffe88a']
-const TEGOLA = ['#6d1f2a', '#9c2f2c', '#c74a30', '#e36c3c', '#f79a5c']
-const ARDESIA = ['#22365f', '#2f5485', '#417bac', '#62a4cb', '#97d0e3']
-const VERDE = ['#1d4a3a', '#2b6b43', '#3f8f4b', '#66b355', '#a0d46b']
-const SASSO = ['#474b66', '#666d88', '#8a93a8', '#b1bac6', '#dbe0e0']
-const FERRO = ['#4b5470', '#74809c', '#a5b1c6', '#d3dce6', '#ffffff']
-const COCCIO = ['#7c3126', '#a84a32', '#cc6c45', '#e69467', '#f8c093']
-const MATTONE = ['#6f2b26', '#93402f', '#b65a3c', '#d27c52', '#e9a276']
-const INTONACO = ['#b08a66', '#d3b186', '#ead0a2', '#f8e6c2', '#fff6df']
-const ORO = ['#9a5a10', '#d08a1a', '#f5b92c', '#ffdb5c', '#fff3a8']
-
-const CHIOME = {
-  quercia: ['#1c4a38', '#26683a', '#3c8b3b', '#66ae3f', '#a2d04e'],
-  pino: ['#123c43', '#1a574e', '#287657', '#44975c', '#7dbf6a'],
-  ciliegio: ['#7a2a5a', '#b0457a', '#dc6f98', '#f6a3ba', '#ffd8dd']
-}
-const TRONCO = ['#3f2322', '#64392a', '#8a5635', '#b07a48', '#d2a062']
-
-// Una chioma fatta di ciuffi: ogni ciuffo e' una palla ruvida, i dietro prima.
-function chioma(t, ciuffi, tinte, seme) {
-  ciuffi.forEach(([x, y, rx, ry], k) => {
-    const bordo = tinte[0]
-    for (let j = Math.floor(y - ry - 1); j <= y + ry + 1; j++) for (let i = Math.floor(x - rx - 1); i <= x + rx + 1; i++) {
-      const u = (i + 0.5 - x) / rx
-      const v = (j + 0.5 - y) / ry
-      const a = Math.atan2(v, u)
-      const orlo = 1 + (rumore(Math.floor(a * 3.2) + k * 40, seme) - 0.5) * 0.3
-      const q = (u * u + v * v) / (orlo * orlo)
-      if (q > 1) continue
-      // foglie: macchie di 2x1 sfalsate
-      const f = rumore(Math.floor((i + (j % 2)) / 2) + k * 91, j + seme * 7) - 0.5
-      const luce = -u * 0.42 - v * 0.8 + (1 - q) * 0.25 + f * 0.62
-      let n = luce > 0.68 ? 4 : luce > 0.24 ? 3 : luce > -0.24 ? 2 : 1
-      if (q > 0.8 && v > 0.25) n = 0
-      t.p(i, j, n ? tinte[n] : bordo)
-    }
-  })
-}
-function tronco(t, x, base, largo, alto) {
-  for (let y = base - alto; y < base; y++) {
-    const giu = Math.max(0, y - base + 3)
-    for (let i = -giu; i < largo + giu; i++) {
-      const q = (i + giu) / (largo + 2 * giu)
-      const vena = rumore(i, Math.floor(y / 3) + 9) > 0.75 ? -1 : 0
-      t.p(x + i, y, TRONCO[Math.max(0, (q < 0.25 ? 3 : q < 0.6 ? 2 : 1) + vena)])
-    }
-  }
-}
+import { LEGNO, ASSE, PAGLIA, TEGOLA, ARDESIA, VERDE, SASSO, FERRO, COCCIO, MATTONE, INTONACO, ORO, RAME, TELA, LUCE, CHIOME, TRONCO, chioma, tronco, FOGLIA, pietra, parete, pietre, tetto, finestra, porta } from './tinte.js'
+import * as V from './sprite_macchine.js'
 
 function albero(specie, v) {
   const t = griglia(34, 50, 17, 45)
@@ -103,7 +54,7 @@ function alberello(specie) {
   return t.contorno().ombra(5, 2).fine()
 }
 
-const PRATO = ['#2b6a3a', '#3c8a3c', '#5aa83d', '#8ac64a', '#bfe267']
+const PRATO = ['#2b5f3a', '#3c7c3e', '#579645', '#83b452', '#b4d46e']
 export const fiore = (t, x, y, [petalo, cuore]) => t.p(x, y - 1, petalo).p(x - 1, y, petalo).p(x + 1, y, petalo).p(x, y + 1, petalo).p(x, y, cuore)
 export const FIORI = [['#ffffff', '#f7c531'], ['#ff8fb4', '#fff0a8'], ['#ffd93d', '#d9702a'], ['#8fa8ff', '#ffffff'], ['#ff7a5c', '#ffe08a']]
 function erbaAlta(v) {
@@ -124,7 +75,7 @@ function erbaAlta(v) {
       if (q < 0.6) t.p(px + 1, base - j, PRATO[Math.max(1, Math.floor(n))])
     }
   }
-  t.contorno('#2f7440')
+  t.contorno('#2f6640')
   if (v < 4) for (const [x, y] of [[6, 6], [12, 3], [16, 7]].slice(v % 2)) fiore(t, x, y + (v % 3), FIORI[(v + x) % 5])
   return t.ombra(8, 2.2, 11.5, 18).fine()
 }
@@ -134,23 +85,6 @@ function erbaBassa(v) {
   return t.fine()
 }
 
-// Una pietra a facce: la luce va a scatti, come se fosse tagliata.
-function pietra(t, cx, cy, rx, ry, tinte, seme) {
-  for (let y = Math.floor(cy - ry); y <= cy + ry; y++) for (let x = Math.floor(cx - rx); x <= cx + rx; x++) {
-    const u = (x + 0.5 - cx) / rx
-    const v = (y + 0.5 - cy) / ry
-    const a = Math.atan2(v, u)
-    const spigolo = 0.93 + 0.07 * Math.cos(a * 5 + seme)
-    if (Math.abs(u) ** 2.5 + Math.abs(v) ** 2.5 > spigolo) continue
-    // tre facce: sopra chiara, davanti a sinistra media, destra scura
-    const taglio = -0.18 + u * 0.22 + Math.sin(u * 4 + seme) * 0.08
-    let n = v < taglio ? (u < 0.35 + v * 0.3 ? 3 : 2) : u < 0.18 + v * 0.25 ? 2 : 1
-    if (v < taglio && v > taglio - 0.2 && u < 0.3) n = 4
-    if (v > 0.68) n = Math.max(0, n - 1)
-    if (rumore(x + seme * 13, y) > 0.93) n = Math.max(0, n - 1)
-    t.p(x, y, tinte[n])
-  }
-}
 function masso(v) {
   const t = griglia(20, 18, 10, 15)
   pietra(t, 9.5, 8.5, 7.5 + (v % 2) * 0.5, 6.4, SASSO, v + 1)
@@ -172,12 +106,18 @@ function vena(id, v) {
   else t.l(8, 13, 11, 17, a).l(15, 5, 17, 9, a).p(9, 13, b).p(16, 5, b)
   return t.ombra(12, 4, 12.5, 20).fine()
 }
-function cristallo() {
+function cristallo(carico) {
   const t = griglia(20, 26, 10, 22)
   const scheggia = (x, y, l, h, p) => {
     t.poli([[x - l, y], [x - l, y - h], [x + p, y - h - l * 1.6], [x + p, y]], '#8fe6ee')
     t.poli([[x + p, y], [x + p, y - h - l * 1.6], [x + l, y - h + 1], [x + l, y]], '#4a9fd6')
     t.l(x - l, y - h, x + p, y - h - l * 1.6, '#eaffff').l(x + l - 1, y - h + 2, x + l - 1, y - 1, '#6a62c4')
+  }
+  if (!carico) {
+    scheggia(6, 20, 2, 1, 0)
+    scheggia(14, 20, 2, 2, 0)
+    scheggia(10, 21, 2, 3, 0)
+    return t.contorno('#2f3f86').ombra(7, 2.4, 10.5, 21).fine()
   }
   scheggia(5, 20, 3, 6, 0)
   scheggia(15, 20, 3, 8, 0)
@@ -213,7 +153,6 @@ function terra(m, bagnata) {
   return t.fine()
 }
 
-const FOGLIA = ['#1f5a34', '#378a3a', '#5cb544', '#92d653', '#cdf27c']
 const PIANTE = {
   rapa(t, s) {
     if (s === 3) {
@@ -280,52 +219,6 @@ function pianta(id, s) {
 // Tutti su una griglia 48x60 con i piedi a (24, 54).
 const X = 24
 const B = 54
-function parete(t, x, y, w, h, c, seme = 1) {
-  for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
-    const riga = Math.floor(j / 4)
-    let n = j % 4 === 3 ? 1 : j % 4 === 0 ? 3 : 2
-    if ((i + riga * 7 + seme) % 13 === 0) n = 1
-    if (i === 0) n = Math.min(4, n + 1)
-    if (i > w - 3) n = Math.max(0, n - 1)
-    if (rumore(i + seme * 9, j) > 0.94) n = Math.max(0, n - 1)
-    t.p(x + i, y + j, c[n])
-  }
-}
-function pietre(t, x, y, w, h) {
-  for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
-    const fila = Math.floor(j / 3)
-    const q = (i + fila * 3) % 6
-    t.p(x + i, y + j, SASSO[j % 3 === 2 || q === 5 ? 1 : j % 3 === 0 ? 4 : 3 - (Math.floor((i + fila * 3) / 6) % 2)])
-  }
-}
-// Falda di tegole vista di fronte: larga in basso, stretta in cima.
-function tetto(t, x, y, w, h, rientro, c, paglia) {
-  for (let j = 0; j < h; j++) {
-    const r = Math.round(rientro * (1 - j / (h - 1)))
-    const fila = Math.floor(j / 4)
-    for (let i = r; i < w - r; i++) {
-      const q = (i + (fila % 2) * 2) % 4
-      let n = j % 4 === 3 ? 1 : j % 4 === 0 ? 3 : 2
-      if (paglia) n = rumore(i, Math.floor(j / 3)) > 0.6 ? 3 : j % 5 === 4 ? 1 : 2
-      else if (q === 0) n = Math.max(0, n - 1)
-      if (rumore(Math.floor((i + (fila % 2) * 2) / 4) + 7, fila) > 0.72) n = Math.min(4, n + 1)
-      if (i === r) n = 4
-      if (i > w - r - 3) n = Math.max(0, n - 1)
-      t.p(x + i, y + j, c[n])
-    }
-  }
-  const r = Math.round(rientro)
-  t.r(x + r, y, w - 2 * r, 1, c[4]).r(x, y + h - 1, w, 1, c[0])
-}
-function finestra(t, x, y, w = 6, h = 7) {
-  t.r(x - 1, y - 1, w + 2, h + 2, LEGNO[1]).r(x, y, w, h, '#5d9fd0').r(x, y, w, 2, '#a9e0f0').p(x + 1, y + 3, '#d8f6fa').p(x + 2, y + 2, '#d8f6fa')
-  t.r(x + w / 2 - (w % 2 ? 0.5 : 0), y, 1, h, LEGNO[2]).r(x, y + (h >> 1), w, 1, LEGNO[2]).r(x - 1, y + h + 1, w + 2, 1, LEGNO[4])
-}
-function porta(t, x, y, w, h) {
-  t.r(x - 1, y - 1, w + 2, h + 1, LEGNO[0]).r(x, y, w, h, LEGNO[2])
-  for (let i = 0; i < w; i += 3) t.r(x + i, y, 1, h, LEGNO[1])
-  t.r(x, y, w, 1, LEGNO[3]).p(x + w - 2, y + (h >> 1), ORO[3]).r(x, y + 3, w, 1, FERRO[0])
-}
 const edificio = (f) => {
   const t = griglia(48, 60, X, B)
   const o = f(t) || [18, 5]
@@ -459,7 +352,7 @@ const EDIFICI = {
 function grande(s) {
   const t = griglia(76, 80, 38, 72)
   const legno = s ? TRONCO : ['#38354a', '#524e66', '#736f86', '#9794a6', '#b9b8c4']
-  const foglie = [['#3f4a68', '#5a6885', '#7b8aa3', '#a0aebf', '#ccd6dc'], CHIOME.quercia, ['#2a5a34', '#458239', '#79ab3b', '#b9cf46', '#f3e96e']][s]
+  const foglie = [['#3f4a68', '#5a6885', '#7b8aa3', '#a0aebf', '#ccd6dc'], CHIOME.quercia, ['#2f5a34', '#4c7f3b', '#7ea245', '#b4c257', '#e6dc86'], ['#6b3a1c', '#9c5a22', '#cc8a34', '#e8b750', '#fbe39a'], ['#22406a', '#2f688c', '#4a9aa6', '#8accb8', '#dff6d6']][s]
   for (let y = 42; y < 72; y++) {
     const giu = Math.max(0, y - 62)
     const m = 9 + giu * giu * 0.13
@@ -480,20 +373,19 @@ function grande(s) {
   t.contorno()
   // la faccia
   const [o, c] = [legno[0], legno[3]]
-  if (s) {
-    for (const x of [32, 41]) {
-      t.r(x, 55, 3, 4, '#2f1712').p(x, 55, '#ffffff').p(x + 1, 58, '#7a4a34')
-      t.r(x - 1, 52, 5, 1, foglie[3]).p(x + (x < 38 ? -2 : 4), 53, foglie[2])
-    }
-    t.r(37, 58, 3, 3, c).r(37, 61, 3, 1, legno[1])
-    t.r(35, 64, 7, 1, o).p(34, 63, o).p(42, 63, o).p(33, 62, o).p(43, 62, o).r(36, 65, 5, 1, '#c9604c')
-    t.r(30, 60, 3, 2, '#d9805a').r(44, 60, 3, 2, '#d9805a')
-  } else t.r(32, 56, 4, 1, o).p(31, 55, o).p(36, 55, o).r(41, 56, 4, 1, o).p(40, 55, o).p(45, 55, o).r(37, 58, 3, 3, c).p(39, 60, legno[1]).r(36, 64, 5, 1, o)
+  // scavata nella corteccia: arcate, naso lungo, bocca chiusa
+  t.r(30, 53, 7, 2, legno[1]).r(41, 53, 7, 2, legno[1]).r(30, 52, 7, 1, c).r(41, 52, 7, 1, c)
+  t.r(38, 55, 2, 6, c).r(40, 55, 1, 6, legno[1]).r(37, 61, 4, 1, o)
+  t.r(35, 65, 8, 1, o).p(34, 66, o).p(43, 66, o).r(36, 66, 6, 1, legno[1])
+  for (const x of [32, 43]) {
+    if (s) t.r(x - 1, 55, 4, 2, '#24120f').r(x, 55, 2, 2, ['', '#c98d3a', '#e8b34a', '#ffd76a', '#b8fff0'][s])
+    else t.r(x - 1, 56, 4, 1, o)
+  }
   const r = semina(4)
-  if (s) for (let k = 0; k < 24; k++) {
+  if (s) for (let k = 0; k < 10 + s * 9; k++) {
     const x = 6 + r() * 64
     const y = 5 + r() * 40
-    if (t.c(x | 0, y | 0) && t.c((x | 0) - 2, y | 0) && t.c((x | 0) + 2, y | 0)) fiore(t, x | 0, y | 0, s === 1 ? ['#ffd0dc', '#fff3a8'] : ['#fff6c8', '#f59a2c'])
+    if (t.c(x | 0, y | 0) && t.c((x | 0) - 2, y | 0) && t.c((x | 0) + 2, y | 0)) fiore(t, x | 0, y | 0, [0, ['#f3e4d0', '#e8c96a'], ['#fff6e0', '#e8a23c'], ['#fff2c8', '#c9502c'], ['#ffffff', '#ffe27a']][s])
   }
   return t.ombra(32, 8, 40, 69).fine()
 }
@@ -651,15 +543,17 @@ export function creaSprite() {
   S.erbaBassa = serie(2, erbaBassa)
   S.massi = serie(3, masso)
   for (const k of ['vena_pietra', 'vena_argilla', 'vena_rame']) S.vene[k] = serie(4, (v) => vena(k, v))
-  S.cristallo = cristallo()
+  S.cristallo = [cristallo(false), cristallo(true)]
   S.secca = serie(16, (m) => terra(m, false))
   S.bagnata = serie(16, (m) => terra(m, true))
+  Object.assign(PIANTE, V.PIANTE)
   for (const k of Object.keys(PIANTE)) S.piante[k] = serie(4, (s) => pianta(k, s))
-  for (const [k, f] of Object.entries(EDIFICI)) S.edifici[k] = edificio(f)
+  for (const [k, f] of Object.entries({ ...EDIFICI, ...V.EDIFICI })) S.edifici[k] = edificio(f)
+  V.altri(S, serie)
   S.casa = edificio(casa)
-  S.grande = serie(3, grande)
+  S.grande = serie(5, grande)
   S.galline = serie(2, (t) => serie(2, (p) => gallina(t, p)))
-  for (const [gruppo, dove] of [[OGGETTI, S.oggetti], [ATTREZZI, S.attrezzi]]) for (const [k, f] of Object.entries(gruppo)) {
+  for (const [gruppo, dove] of [[{ ...OGGETTI, ...V.OGGETTI }, S.oggetti], [ATTREZZI, S.attrezzi]]) for (const [k, f] of Object.entries(gruppo)) {
     const t = griglia(16, 16, 8, 8)
     f(t)
     dove[k] = (t.gia ? t : t.contorno()).fine()
@@ -704,9 +598,8 @@ export function creaSprite() {
     for (let k = 0; k <= v + 1; k++) t.p(3 + k, 3, '#fffbe0').p(3 - k, 3, '#fffbe0').p(3, 3 + k, '#fffbe0').p(3, 3 - k, '#fffbe0')
     return t.fine()
   })
-  S.folletto = serie(2, (v) => griglia(17, 15, 8, 7).testo(0, 0, [
-    '......#ggg#......', '.....#gGGGg#.....', v ? '.ww.#gGGGGGg#.ww.' : '....#gGGGGGg#....', v ? 'wwww#fffffff#wwww' : '....#fffffff#....', '.www#fkfffkf#www.', v ? '..ww#fkfffkf#ww..' : 'wwww#fkfffkf#wwww', v ? '....#rffmffr#....' : 'www.#rffmffr#.www', '.....#fffff#.....', '......#f#f#......'
-  ], { '#': '#6a3a1c', g: '#4da23f', G: '#a0d850', f: '#ffd65c', k: '#4a2412', r: '#ff9a6b', m: '#c74a30', w: '#e8fbff' }).fine())
+  // una luce del bosco: un nocciolo chiaro e due veli
+  S.folletto = serie(2, (v) => griglia(13, 15, 6, 7).palla(6.5, 8, 5 + v * 0.6, 5 + v * 0.6, ['#e8b34a55']).palla(6.5, 8, 3.6, 3.8, ['#ffd76acc']).palla(6.5, 8, 2.1, 2.3, ['#fffbe0']).p(6 + v, 2, '#ffd76a').p(7 - v, 1 + v, '#ffd76a88').p(3, 12 + v, '#ffd76a88').fine())
   // il fumetto delle macchine, col posto per un oggetto dentro
   S.fumetti = serie(2, (v) => {
     const t = griglia(22, 25, 11, 25)

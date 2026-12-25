@@ -1,7 +1,7 @@
 {
   "banco": {
     "nome": "Banco da lavoro",
-    "testo": "Qui fabbrichi a mano: tieni premuto.",
+    "testo": "Qui si fabbrica a mano, tenendo premuto.",
     "lato": 1,
     "costo": {
       "legno": 6,
@@ -31,7 +31,7 @@
   },
   "dispensa": {
     "nome": "Dispensa",
-    "testo": "+40 posti nel paniere per ogni cosa.",
+    "testo": "40 posti in più per ogni cosa. I nastri partono e arrivano qui.",
     "lato": 1,
     "costo": {
       "asse": 14,
@@ -147,6 +147,239 @@
       "seme": "lavanda",
       "raggio": 2.9
     },
-    "dove": "Accanto a un campo, poi semina lì la lavanda."
+    "dove": "Vicino a un campo di lavanda."
+  },
+  "trivella": {
+    "nome": "Trivella",
+    "testo": "Scava da sola la vena che ha accanto: rame, pietra o argilla.",
+    "lato": 1,
+    "costo": {
+      "asse": 16,
+      "ingranaggio": 6,
+      "pietra": 12
+    },
+    "usa": 2,
+    "scava_s": 3.2,
+    "capienza": 20,
+    "accanto": "vena",
+    "dove": "Attaccata a una vena di rame, di pietra o di argilla."
+  },
+  "fonderia": {
+    "nome": "Fonderia",
+    "testo": "Due pezzi di rame e un tronco: un lingotto.",
+    "lato": 2,
+    "costo": {
+      "pietra": 30,
+      "argilla": 20,
+      "ingranaggio": 4
+    },
+    "ricetta": {
+      "dentro": {
+        "rame": 2,
+        "legno": 1
+      },
+      "fuori": {
+        "lingotto": 1
+      },
+      "s": 4.5
+    },
+    "capienza": 16
+  },
+  "caldaia": {
+    "nome": "Caldaia",
+    "testo": "Dà 8 di forza. Non le serve il ruscello.",
+    "lato": 2,
+    "costo": {
+      "lingotto": 10,
+      "pietra": 24,
+      "argilla": 12
+    },
+    "forza": 8
+  },
+  "officina": {
+    "nome": "Officina",
+    "testo": "Fabbrica da sola una cosa del banco: scegli tu quale.",
+    "lato": 2,
+    "costo": {
+      "lingotto": 8,
+      "asse": 24,
+      "ingranaggio": 6
+    },
+    "usa": 2,
+    "capienza": 16,
+    "officina": 5
+  },
+  "telaio": {
+    "nome": "Telaio",
+    "testo": "Tesse il lino e ne fa tela.",
+    "lato": 2,
+    "costo": {
+      "asse": 20,
+      "corda": 10,
+      "lingotto": 4
+    },
+    "ricetta": {
+      "dentro": {
+        "lino": 2
+      },
+      "fuori": {
+        "tela": 1
+      },
+      "s": 4.5
+    },
+    "capienza": 16,
+    "usa": 1
+  },
+  "cucina": {
+    "nome": "Cucina",
+    "testo": "Farina, uova e miele: escono torte.",
+    "lato": 2,
+    "costo": {
+      "argilla": 20,
+      "pietra": 20,
+      "lingotto": 8
+    },
+    "ricetta": {
+      "dentro": {
+        "farina": 2,
+        "uovo": 2,
+        "miele": 1
+      },
+      "fuori": {
+        "torta": 1
+      },
+      "s": 7
+    },
+    "capienza": 12
+  },
+  "rimessa": {
+    "nome": "Mietitrice",
+    "testo": "Raccoglie e risemina lungo il giro che le disegni.",
+    "lato": 2,
+    "costo": {
+      "lingotto": 16,
+      "pistone": 6,
+      "tela": 6,
+      "asse": 24
+    },
+    "usa": 2,
+    "mietitrice": true,
+    "dove": "Vicino ai campi. Poi le disegni il giro col dito."
+  },
+  "cristalleria": {
+    "nome": "Cristalleria",
+    "testo": "Monta i cristalli nel rame e ne fa lumi.",
+    "lato": 2,
+    "costo": {
+      "pietra": 30,
+      "lingotto": 16,
+      "cristallo": 12
+    },
+    "ricetta": {
+      "dentro": {
+        "cristallo": 2,
+        "lingotto": 1
+      },
+      "fuori": {
+        "lume": 1
+      },
+      "s": 5
+    },
+    "capienza": 16,
+    "usa": 2
+  },
+  "distilleria": {
+    "nome": "Distilleria",
+    "testo": "Fiordiluna e miele: esce l'elisir.",
+    "lato": 2,
+    "costo": {
+      "lume": 6,
+      "lingotto": 14,
+      "argilla": 20
+    },
+    "ricetta": {
+      "dentro": {
+        "fiordiluna": 2,
+        "miele": 1
+      },
+      "fuori": {
+        "elisir": 1
+      },
+      "s": 8
+    },
+    "capienza": 12,
+    "usa": 1
+  },
+  "custode": {
+    "nome": "Custode di pietra",
+    "testo": "Falcia, abbatte, ripianta e coglie i cristalli tutto intorno.",
+    "lato": 1,
+    "costo": {
+      "lume": 4,
+      "pietra": 40,
+      "pistone": 4
+    },
+    "custode": true,
+    "dove": "In mezzo al bosco, o dove l'erba cresce sempre."
+  },
+  "attracco": {
+    "nome": "Dirigibile",
+    "testo": "Vola da una macchina all'altra: ritira il pronto e porta quel che manca.",
+    "lato": 2,
+    "costo": {
+      "tela": 20,
+      "asse": 40,
+      "lume": 8,
+      "pistone": 6
+    },
+    "dirigibile": true
+  },
+  "sentiero": {
+    "nome": "Sentiero",
+    "testo": "Terra battuta. Non ci cresce più l'erba.",
+    "lato": 1,
+    "costo": {
+      "pietra": 1
+    },
+    "decoro": 1
+  },
+  "staccionata": {
+    "nome": "Staccionata",
+    "testo": "Si unisce da sola a quella accanto.",
+    "lato": 1,
+    "costo": {
+      "legno": 1
+    },
+    "decoro": 1
+  },
+  "aiuola": {
+    "nome": "Aiuola",
+    "testo": "Fiori che non vanno annaffiati.",
+    "lato": 1,
+    "costo": {
+      "fibra": 4,
+      "ghianda": 1
+    },
+    "decoro": 1
+  },
+  "lanterna": {
+    "nome": "Lanterna",
+    "testo": "Di sera si accende.",
+    "lato": 1,
+    "costo": {
+      "asse": 2,
+      "miele": 1
+    },
+    "decoro": 2
+  },
+  "fontana": {
+    "nome": "Fontana",
+    "testo": "Acqua corrente, per il gusto di sentirla.",
+    "lato": 1,
+    "costo": {
+      "pietra": 40,
+      "lingotto": 4
+    },
+    "decoro": 3
   }
 }

@@ -26,5 +26,25 @@
       "ingranaggio": 1
     },
     "s": 0.8
+  },
+  "nastro": {
+    "dentro": {
+      "lingotto": 1,
+      "corda": 1
+    },
+    "fuori": {
+      "nastro": 4
+    },
+    "s": 0.6
+  },
+  "pistone": {
+    "dentro": {
+      "lingotto": 1,
+      "ingranaggio": 1
+    },
+    "fuori": {
+      "pistone": 1
+    },
+    "s": 0.8
   }
 }

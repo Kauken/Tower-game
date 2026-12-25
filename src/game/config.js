@@ -13,8 +13,11 @@ export { valle, roba, natura, edifici, ricette, traguardi }
 export const LARGA = valle.mappa[0].length
 export const ALTA = valle.mappa.length
 export const CELLA = valle.cella
+export const indice = (c, r) => r * LARGA + c
+export const colonna = (i) => i % LARGA
+export const riga = (i) => (i / LARGA) | 0
 
-const ALTRI_SBLOCCHI = ['zappa', 'falce2', 'acqua2', 'cesto2', 'ascia2']
+const ALTRI_SBLOCCHI = ['zappa', 'falce2', 'acqua2', 'cesto2', 'ascia2', 'sacca']
 
 export function trovaErrori() {
   const errori = []
@@ -44,7 +47,8 @@ export function trovaErrori() {
   for (const [k, e] of Object.entries(edifici)) {
     controlla(k, e.costo)
     if (e.ricetta) ricetta(k, e.ricetta)
-    if (e.ricetta && !(e.capienza > 0)) no(k, 'manca la capienza')
+    if ((e.ricetta || e.officina || e.scava_s) && !(e.capienza > 0)) no(k, 'manca la capienza')
+    if (e.usa && e.forza) no(k, 'da\' e usa forza insieme')
   }
   for (const [k, r] of Object.entries(ricette)) ricetta('ricetta ' + k, r)
 
@@ -53,7 +57,7 @@ export function trovaErrori() {
   const aperti = new Set()
   const fatti = new Set()
   const siFa = (id, era) =>
-    ['fibra', 'legno', 'pietra', 'ghianda'].includes(id) || (id === 'argilla' && era >= 2) ||
+    ['fibra', 'legno', 'pietra', 'ghianda'].includes(id) || (id === 'argilla' && era >= 2) || (id === 'rame' && era >= 3 && aperti.has('trivella')) || (id === 'cristallo' && era >= 4) ||
     (natura.semi[id] && aperti.has(id)) || (ricette[id] && aperti.has(id) && Object.keys(ricette[id].dentro).every((x) => siFa(x, era))) ||
     Object.entries(edifici).some(([k, e]) => aperti.has(k) && e.ricetta?.fuori[id] && [...Object.keys(e.costo), ...Object.keys(e.ricetta.dentro)].every((x) => siFa(x, era)))
   for (const t of traguardi.elenco) {
@@ -68,6 +72,11 @@ export function trovaErrori() {
       aperti.add(s)
     }
     fatti.add(t.id)
+  }
+  if (traguardi.ere.length !== traguardi.elenco.filter((t) => t.grande).length + 1) no('traguardi', 'le ere non sono una piu\' dei risvegli')
+  for (const giro of traguardi.fioriture.giri) {
+    controlla('fioriture', giro)
+    for (const id of Object.keys(giro)) if (roba[id] && !siFa(id, 9)) no('fioriture', 'chiedono "' + id + '", che non si puo\' fare')
   }
   return errori
 }

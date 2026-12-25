@@ -1,51 +1,111 @@
 {
   "fibra": {
-    "nome": "Fibra"
+    "nome": "Fibra",
+    "testo": "Erba falciata e seccata."
   },
   "legno": {
-    "nome": "Legno"
+    "nome": "Legno",
+    "testo": "Dai tronchi del bosco."
   },
   "pietra": {
-    "nome": "Pietra"
+    "nome": "Pietra",
+    "testo": "Dai massi e dalla roccia grigia."
   },
   "ghianda": {
     "nome": "Ghiande",
-    "senza_limite": true
+    "senza_limite": true,
+    "testo": "Cadono dagli alberi abbattuti. Si ripiantano."
   },
   "rapa": {
-    "nome": "Rape"
+    "nome": "Rape",
+    "testo": "Cresce in fretta, si accontenta di poco."
   },
   "grano": {
-    "nome": "Grano"
+    "nome": "Grano",
+    "testo": "Farina per te, mangime per le galline."
   },
   "carota": {
-    "nome": "Carote"
+    "nome": "Carote",
+    "testo": "Dolce, ma vuole tempo."
   },
   "lavanda": {
-    "nome": "Lavanda"
+    "nome": "Lavanda",
+    "testo": "Il fiore che cercano le api."
   },
   "corda": {
-    "nome": "Corda"
+    "nome": "Corda",
+    "testo": "Fibra ritorta a mano."
   },
   "asse": {
-    "nome": "Assi"
+    "nome": "Assi",
+    "testo": "Un tronco segato dritto."
   },
   "uovo": {
-    "nome": "Uova"
+    "nome": "Uova",
+    "testo": "Dal pollaio, finché c'è grano."
   },
   "ingranaggio": {
-    "nome": "Ingranaggi"
+    "nome": "Ingranaggi",
+    "testo": "Denti di legno duro, legati con la corda."
   },
   "argilla": {
-    "nome": "Argilla"
+    "nome": "Argilla",
+    "testo": "Dalle vene rosse della riva."
   },
   "farina": {
-    "nome": "Farina"
+    "nome": "Farina",
+    "testo": "Grano passato sotto la macina."
   },
   "pane": {
-    "nome": "Pane"
+    "nome": "Pane",
+    "testo": "Farina e fuoco."
   },
   "miele": {
-    "nome": "Miele"
+    "nome": "Miele",
+    "testo": "Dall'alveare, se c'è lavanda vicino."
+  },
+  "rame": {
+    "nome": "Rame",
+    "testo": "Minerale delle colline. Lo cava solo la trivella."
+  },
+  "lingotto": {
+    "nome": "Lingotti",
+    "testo": "Rame fuso e colato."
+  },
+  "nastro": {
+    "nome": "Nastri",
+    "testo": "Un pezzo per ogni cella di percorso."
+  },
+  "pistone": {
+    "nome": "Pistoni",
+    "testo": "Il cuore di ogni macchina a vapore."
+  },
+  "lino": {
+    "nome": "Lino",
+    "testo": "Fibra lunga, da tessere."
+  },
+  "tela": {
+    "nome": "Tela",
+    "testo": "Lino passato al telaio."
+  },
+  "torta": {
+    "nome": "Torte al miele",
+    "testo": "Farina, uova e miele."
+  },
+  "cristallo": {
+    "nome": "Cristalli",
+    "testo": "Ricrescono dove li hai colti."
+  },
+  "lume": {
+    "nome": "Lumi",
+    "testo": "Cristallo montato nel rame. Non si spegne."
+  },
+  "fiordiluna": {
+    "nome": "Fiordiluna",
+    "testo": "Petali che tengono la luce."
+  },
+  "elisir": {
+    "nome": "Elisir",
+    "testo": "Fiordiluna e miele, distillati piano."
   }
 }

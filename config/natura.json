@@ -40,9 +40,11 @@
     },
     "vena_rame": {
       "colpi": 4,
-      "da": {},
+      "da": {
+        "rame": 1
+      },
       "nome": "Rame",
-      "chiusa": "Il rame è troppo duro per le mani. Servirà una trivella."
+      "chiusa": "Il rame è troppo duro per il piccone. Serve una trivella."
     }
   },
   "semi": {
@@ -64,6 +66,16 @@
     "lavanda": {
       "nome": "Lavanda",
       "cresce_s": 45,
+      "resa": 1
+    },
+    "lino": {
+      "nome": "Lino",
+      "cresce_s": 38,
+      "resa": 2
+    },
+    "fiordiluna": {
+      "nome": "Fiordiluna",
+      "cresce_s": 55,
       "resa": 1
     }
   },
@@ -99,5 +111,35 @@
     ],
     "resta_s": 45,
     "regalo": 6
+  },
+  "cristallo": {
+    "da": {
+      "cristallo": 2
+    },
+    "ricresce_s": 55
+  },
+  "nastro": {
+    "celle_al_s": 2.2,
+    "distanza": 1,
+    "lungo_massimo": 18,
+    "riserva": 10,
+    "costo_acqua": 3,
+    "costo_incrocio": 4,
+    "costo_curva": 0.4
+  },
+  "mietitrice": {
+    "celle_al_s": 1.7,
+    "raggio": 1.5,
+    "giro_massimo": 44
+  },
+  "custode": {
+    "celle_al_s": 1.5,
+    "raggio": 4.2,
+    "lavoro_s": 1.1
+  },
+  "dirigibile": {
+    "celle_al_s": 3.2,
+    "sosta_s": 0.9,
+    "tappe_massime": 8
   }
 }

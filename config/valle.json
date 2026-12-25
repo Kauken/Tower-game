@@ -2,16 +2,24 @@
   "cella": 48,
   "mappa": [
     "PPPPPPPPPP~~PPPP",
-    "PPx.P..x.P~~.PPP",
-    "PP..,..,,.~~x.PP",
-    "Px.,x..,..~~..PP",
-    "PP...,,..x.~~.PP",
-    "PP.x...P..,~~x.P",
-    "PPP.P...P..~~PPP",
-    "PMM.UU..M..~~.PP",
-    "PM..UU.,,...~~MP",
-    "P.,,.UU,,.M.~~.P",
-    "PM.,.UU.M...~~MP",
+    "PPPx.P..P.~~PPPP",
+    "PP.,,..x,.~~.PPP",
+    "P.x,.,,..,~~x.PP",
+    "P.,,..P..,.~~.PP",
+    "Px..,,..x,.~~,.P",
+    "PP.,..,,...~~..P",
+    "P.,,x..,,.~~.x.P",
+    "PP..P.,,.x~~..PP",
+    "PPP..,..P.~~PPPP",
+    "PMM..P..M.~~.MPP",
+    "PM.UU,...,.~~.PP",
+    "P..UU.,,...~~.MP",
+    "P.,,..,,.M.~~,.P",
+    "PM.,....,,..~~.P",
+    "P.,..M.,....~~MP",
+    "P.,,..UU,,..~~.P",
+    "PM..,.UU.M..~~.P",
+    "P.,.....,,..~~MP",
     "P.,M..,,....~~.P",
     "PP..,,M..,,.~~PP",
     "PA.,,,..F..,~~.A",
@@ -54,33 +62,36 @@
   "regioni": [
     {
       "nome": "Il bosco di cristallo",
-      "fino_riga": 6,
+      "fino_riga": 9,
       "era": 4
     },
     {
       "nome": "Le colline di rame",
-      "fino_riga": 10,
+      "fino_riga": 18,
       "era": 3
     },
     {
       "nome": "Il prato di casa",
-      "fino_riga": 24,
+      "fino_riga": 32,
       "era": 1
     },
     {
       "nome": "La riva bassa",
-      "fino_riga": 33,
+      "fino_riga": 41,
       "era": 2
     }
   ],
   "vista": {
     "cella_iniziale": [
       8,
-      18
+      26
     ],
     "celle_in_larghezza": 9,
     "zoom_massimo": 1.9,
-    "trascina_px": 9
+    "trascina_px": 9,
+    "tieni_premuto_s": 0.45,
+    "bordo_px": 44,
+    "bordo_velocita": 300
   },
   "giorno_s": 420,
   "tetto_fuori_s": 14400,
