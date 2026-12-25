@@ -11,7 +11,7 @@
     {"id": "rape", "fase": 1, "nome": "Le prime rape", "testo": "Porta 5 rape al mercato", "vuole": {"rapa": 5}, "premio": 10, "sblocca": ["grano"]},
     {"id": "grano", "fase": 1, "nome": "Un sacco di grano", "testo": "Porta 10 fasci di grano", "vuole": {"grano": 10}, "premio": 15, "sblocca": ["alberello"]},
     {"id": "legna", "fase": 1, "nome": "Legna per l'inverno", "testo": "Porta 12 pezzi di legno", "vuole": {"legno": 12}, "premio": 20, "sblocca": []},
-    {"id": "banco", "fase": 1, "nome": "Il banco pieno", "testo": "Rape e grano per tutto il paese", "vuole": {"rapa": 25, "grano": 25}, "premio": 40, "sblocca": []},
+    {"id": "banco", "fase": 1, "nome": "Il banco pieno", "testo": "Rape e grano per il paese", "vuole": {"rapa": 25, "grano": 25}, "premio": 40, "sblocca": []},
     {"id": "furgone", "fase": 1, "nome": "Serve un furgone", "testo": "Compra il furgone", "compra": "furgone", "premio": 0, "sblocca": ["segheria"]},
     {"id": "assi", "fase": 2, "nome": "La segheria", "testo": "Porta 20 assi al mercato", "vuole": {"asse": 20}, "premio": 40, "sblocca": ["mulino"]},
     {"id": "farina", "fase": 2, "nome": "Il mulino", "testo": "Porta 30 sacchi di farina", "vuole": {"farina": 30}, "premio": 50, "sblocca": ["forno", "irrigatore"]},

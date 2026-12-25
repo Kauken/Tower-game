@@ -344,7 +344,9 @@ export function compraLotto(p, id) {
 export function fermo(p, i) {
   const o = p.celle[i]
   const d = edifici[o.id]
-  if (o.pieno) return { id: Object.keys(o.fuori).find((k) => o.fuori[k] > 0), pieno: true, muto: p.nastri.some((n) => n.da === i), testo: p.nastri.some((n) => n.da === i) ? 'Corre più della macchina dopo: migliora quella, o aggiungine un\'altra' : 'È piena: passaci sopra il dito per svuotarla' }
+  // appena svuotata a mano resta `pieno` fino al passo dopo: guarda se c'e' davvero roba
+  const colma = o.pieno && Object.keys(o.fuori).find((k) => o.fuori[k] > 0)
+  if (colma) return { id: colma, pieno: true, muto: p.nastri.some((n) => n.da === i), testo: p.nastri.some((n) => n.da === i) ? 'Corre più della macchina dopo: migliora quella, o aggiungine un\'altra' : 'È piena: passaci sopra il dito per svuotarla' }
   if (!d.fuori || lavora(o)) return null
   for (const id in d.dentro) if ((o.dentro[id] || 0) < d.dentro[id] * forza(o)) return { id, testo: 'Manca: ' + nome(id) }
   return null

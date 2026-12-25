@@ -40,6 +40,7 @@ function Alto({ g }) {
   // della roba che manca, quella gia' pronta o in viaggio si vede piu' chiara
   const pronti = ids.reduce((n, id) => n + Math.min(manca(p, id), quanti(p, id) + inViaggio(p, id)), 0)
   const figura = m.compra ? 'mezzo_' + m.compra : m.lotto ? 'cartello' : ids.find((id) => manca(p, id)) || ids[0]
+  const scorte = g.inVista(p.monete < 1e5 && g.vw > 370 ? 3 : 2)
   const qui = g.suggerimento?.dove === 'missione' ? ' qui' : ''
   return (
     <header>
@@ -54,9 +55,9 @@ function Alto({ g }) {
       </button>
       <div className="riga">
         <button type="button" className="pillola tondo" aria-label="Impostazioni" onClick={() => g.apri('altro')}><span className="tre" /></button>
-        {p.visti.length > 0 && (
+        {scorte.length > 0 && (
           <button type="button" className="pillola" aria-label="Le tue scorte" onClick={() => g.apri('merci')}>
-            {g.inVista(p.monete < 1e5 && g.vw > 370 ? 3 : 2).map((id) => <span key={id} className={spazio(p, id) <= 0 ? 'pieno' : ''}><Fig g={g} id={id} lato={24} />{cifra(quanti(p, id))}</span>)}
+            {scorte.map((id) => <span key={id} className={spazio(p, id) <= 0 ? 'pieno' : ''}><Fig g={g} id={id} lato={24} />{cifra(quanti(p, id))}</span>)}
           </button>
         )}
         <button type="button" className="pillola soldi" aria-label="Monete" onClick={() => g.apri('merci')}><Fig g={g} id="moneta" lato={24} />{cifra(p.monete)}</button>

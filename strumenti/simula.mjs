@@ -142,8 +142,8 @@ function taglia() {
   return true
 }
 const aMano = (id) => {
-  if (P.quanti(p, id) >= Math.min(P.tetto(p) * 0.8, 60)) return false
-  return natura.semi[id] ? coltiva(id, p.fase === 1 ? 20 : 30) : id === 'legno' ? taglia() : false
+  if (P.quanti(p, id) >= P.tetto(p) * 0.8) return false
+  return natura.semi[id] ? coltiva(id, p.fase === 1 ? 24 : 45) : id === 'legno' ? taglia() : false
 }
 function servi() {
   let fatto = false

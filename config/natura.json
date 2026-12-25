@@ -9,8 +9,8 @@
   "mani": {
     "colpo_ogni_s": 0.28,
     "raggio": [0, 1.15],
-    "spinta_s": 6,
-    "spinta_forza": 2
+    "spinta_s": 4,
+    "spinta_forza": 3
   },
   "nastro": {"celle_al_s": 2.6, "distanza": 0.55, "prezzo": 2, "costo_curva": 0.5, "costo_incrocio": 2.5, "costo_pianta": 2, "costo_unito": 0.35, "precedenza_s": 0.6},
   "livelli": {
