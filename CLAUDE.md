@@ -1,20 +1,20 @@
 # Istruzioni permanenti
 
-**Vallechiara: una valle fantasy da coltivare col dito, che poco per volta impara a lavorare da sola.** Gioco rilassante per telefono, in verticale. Un po' di Stardew Valley e Graveyard Keeper, un po' di Minecraft con le mod tecniche, Lightyear Frontier e Satisfactory. Web (Vite + React + canvas 2D), poi impacchettato con Capacitor.
+**Vallechiara: dal banchetto delle rape agli aerei. Una valle da coltivare col dito, che poco per volta diventa una fabbrica che lavora da sola.** Gioco rilassante per telefono, in verticale. Un po' di Stardew Valley e Graveyard Keeper, un po' di Minecraft con le mod tecniche, Lightyear Frontier e Satisfactory. Web (Vite + React + canvas 2D), poi impacchettato con Capacitor.
 
-Il documento di design è `docs/GDD.md` (v10): **leggilo prima di qualunque modifica al gioco.** Dove mettere le mani nel codice sta in `docs/ARCHITETTURA.md`.
+Il documento di design è `docs/GDD.md` (v11): **leggilo prima di qualunque modifica al gioco.** Dove mettere le mani nel codice sta in `docs/ARCHITETTURA.md`.
 
 ## La frase che decide tutto
 
-> ### Ogni era toglie un gesto che hai fatto cento volte, e te ne dà uno nuovo.
+> ### Ogni fase toglie un gesto che hai fatto cento volte, e te ne dà uno nuovo.
 
 Prima si fa a mano, e dev'essere bello farlo a mano. Poi arriva la macchina, e si sente il sollievo. Una macchina che arriva prima della fatica, o un gesto che non viene mai tolto, è fuori posto. **Dillo invece di costruirlo.**
 
 ## Cosa vale e cosa no
 
-Il 2026-12-24 l'autore ha provato Torre di Guardia (*"No, lo trovo noioso"*) e ha chiesto questo gioco. Valgono **solo** `GDD.md` v10 e `ROADMAP.md` v22. Torre di Guardia è intera al commit `cebd670`, il gioco dell'isola al commit `f10a275`. Da non riportare in vita:
+Il 2026-12-25 l'autore ha detto della prima Vallechiara *"lo vedo molto caotico"* e ha approvato questa. Valgono **solo** `GDD.md` v11 e `ROADMAP.md` v23. La Vallechiara di prima è intera al commit `cea4709`, Torre di Guardia al `cebd670`, il gioco dell'isola al `f10a275`. Da non riportare in vita:
 
-> orde · torri · sconfitta · corsie · reclute · personaggio con la levetta · operaio che porta le casse
+> orde · torri · sconfitta · corsie · reclute · personaggio con la levetta · operaio che porta le casse · Grande Albero, ere e cristalli · prato affollato
 
 ## Con chi stai lavorando
 
@@ -47,15 +47,15 @@ L'autore **non sa programmare** e lavora **dal telefono**. Quindi:
 12. **Non si perde niente, mai.** Le piante non muoiono, le macchine non esplodono, smontare ridà tutto. Nessun conto alla rovescia, nessun riflesso.
 13. **Quello che lavora si vede lavorare.** Una macchina ferma dice con un fumetto cosa le manca.
 14. **Ogni gesto risponde subito**: attrezzo sotto il dito, rumore, qualcosa che salta o vola.
-15. **Pixel art, sempre**: una cella è 16×16, un pixel è grande uguale dappertutto (`GDD.md` §7). E **quello che si legge è vero.** I numeri nelle descrizioni sono quelli applicati.
+15. **Pixel art pulita, sempre**: prato chiaro e vuoto, aria attorno a ogni macchina, un pixel grande uguale dappertutto (`GDD.md` §5). E **quello che si legge è vero.** I numeri nelle descrizioni sono quelli applicati.
 
 ### Come si aggiunge roba senza rovinare il gioco
 
 16. **Una macchina toglie un gesto preciso.** Se non sai dire quale, non serve.
 17. **L'automazione arriva a gradini piccoli**: prima una macchina che va servita a mano, poi quella che si serve da sola.
-18. **Un traguardo si vede nella valle**, non solo in un elenco. Quello grande sveglia l'albero e apre una terra.
-19. **Ogni cosa raccolta serve ad almeno due cose.**
-20. **Gli alberi non ricrescono da soli**: si ripiantano. L'erba invece ricresce.
+18. **Una missione si vede nella valle**, non solo in un elenco: la merce parte, il mezzo nuovo arriva sulla strada.
+19. **Ogni merce serve ad almeno due cose**: si vende, e quasi sempre entra in un'altra macchina.
+20. **Gli alberi non ricrescono da soli**: si ripiantano, a mano o col boscaiolo.
 21. **Se il gioco rifiuta di fare una cosa, dice perché**, con parole normali.
 22. **La durata la fanno le cose nuove, non i prezzi.** Se il gioco stanca non si alzano i costi.
 23. **Niente ricompense di accesso quotidiano.**
@@ -65,8 +65,8 @@ L'autore **non sa programmare** e lavora **dal telefono**. Quindi:
 - `npm install`: dipendenze
 - `npm run dev`: sviluppo locale
 - `npm run build`: build di produzione (**deve passare**)
-- `npm run simula`: il computer gioca a tre ritmi e dice quando arriva ogni traguardo (circa 10 secondi)
-- `npm run simula -- --salva CARTELLA`: lascia una valle salvata dopo ogni traguardo, per guardare le fasi avanzate senza rigiocare
+- `npm run simula`: il computer gioca a tre ritmi e dice quando arriva ogni missione (circa 10 secondi)
+- `npm run simula -- --salva CARTELLA`: lascia una valle salvata dopo ogni missione, per guardare le fasi avanzate senza rigiocare
 - `npm run pagina`: tutto il gioco in un file solo, `pagina/index.html`, da pubblicare come pagina di prova
 
 ## Pubblicazione
@@ -75,7 +75,7 @@ Ogni merge su `main` fa partire il workflow che pubblica su GitHub Pages.
 
 ## Strumenti disponibili
 
-**Agenti:** `bilanciatore` (solo config, usa il simulatore), `collaudo` (verifica finale), `cacciatore-bug` (diagnosi), `revisore-mobile` (prestazioni e touch), `rifinitore` (sensazione di gioco), `designer-contenuti` (piante, macchine, ricette, traguardi), `consulente-design` (decisioni aperte).
+**Agenti:** `bilanciatore` (solo config, usa il simulatore), `collaudo` (verifica finale), `cacciatore-bug` (diagnosi), `revisore-mobile` (prestazioni e touch), `rifinitore` (sensazione di gioco), `designer-contenuti` (merci, macchine, missioni), `consulente-design` (decisioni aperte).
 
 **Skill richiamabili:** `/richiesta`, `/punto N`.
 

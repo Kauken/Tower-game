@@ -1,6 +1,6 @@
 # Vallechiara
 
-Una valle fantasy da coltivare col dito, che poco per volta impara a lavorare da sola. Gioco rilassante per telefono, in italiano, in verticale.
+Dal banchetto delle rape agli aerei: una valle da coltivare col dito, che poco per volta diventa una fabbrica che lavora da sola. Gioco rilassante per telefono, in italiano, in verticale.
 
 ```
 npm install
@@ -15,4 +15,4 @@ npm run pagina    tutto il gioco in un file solo
 - Dove si mettono le mani: `docs/ARCHITETTURA.md`
 - Perché è così: `docs/DECISIONI.md`
 
-I giochi precedenti sono nella storia: Torre di Guardia al commit `cebd670`, l'isola al commit `f10a275`.
+I giochi precedenti sono nella storia: la Vallechiara col Grande Albero al commit `cea4709`, Torre di Guardia al commit `cebd670`, l'isola al commit `f10a275`.

@@ -1,6 +1,6 @@
 ---
 name: valle-config
-description: Schema e regole dei file di configurazione del gioco (valle, natura, roba, ricette, edifici, traguardi, aspetto). Consulta questa skill ogni volta che leggi, scrivi o modifichi un file dentro config/, o quando aggiungi un valore nuovo che dovrà essere configurabile.
+description: Schema e regole dei file di configurazione del gioco (valle, natura, roba, edifici, mezzi, missioni, aspetto). Consulta questa skill ogni volta che leggi, scrivi o modifichi un file dentro config/, o quando aggiungi un valore nuovo che dovrà essere configurabile.
 ---
 
 # I file di configurazione
@@ -11,12 +11,12 @@ Il codice legge questi file, non contiene mai i valori. Chiavi in italiano, `sna
 
 | Cosa | File | Non dimenticare |
 | --- | --- | --- |
-| un materiale | `roba.json` | il disegno 16×16 in `sprite.js` → `OGGETTI`, con la stessa chiave; deve distinguersi dagli altri a colpo d'occhio |
-| una pianta | `natura.json` → `semi` | è anche un materiale; 4 stadi disegnati; un traguardo che la sblocca |
-| una ricetta al banco | `ricette.json` | un traguardo che la sblocca |
-| una macchina | `edifici.json` | `ricetta` {dentro, fuori, s}, `capienza`, `usa` se vuole forza, `dove` se il posto conta, `gruppo` (lavoro, aiuti, abbellire); disegno in `sprite_macchine.js` |
-| un traguardo | `traguardi.json` | tutto quello che chiede dev'essere ottenibile **prima** di lui |
-| una terra | `valle.json` → `mappa` e `regioni` | 16 lettere per riga; ogni lettera sta nella `legenda` |
+| una merce | `roba.json` | `nome`, `prezzo`, `testo`; il disegno 16×16 in `sprite_roba.js` con la stessa chiave, che si distingua a colpo d'occhio |
+| una pianta | `natura.json` → `semi` | è anche una merce; gli stadi disegnati; va in `semi` del trattore; una missione che la sblocca |
+| una macchina | `edifici.json` | `dentro`, `fuori`, `ogni_s`, `lato` 3, `prezzo`, `testo` di una riga; disegno in `sprite.js` con un colore di tetto suo; una missione che la sblocca |
+| un mezzo | `mezzi.json` | `via` (strada, binari, pista), `porta`, `viaggio_s`, `massimo`; una missione che lo fa comprare apre la fase |
+| una missione | `missioni.json` | una cosa sola fra `vuole`, `compra`, `lotto`; il testo sta in 27 lettere, e il numero scritto è quello vero |
+| un terreno | `valle.json` → `mappa` e `lotti` | 22 lettere per riga, tutte nella `legenda` |
 
 `trovaErrori` controlla tutto questo all'avvio. Una regola nuova va aggiunta lì.
 
@@ -24,8 +24,9 @@ Il codice legge questi file, non contiene mai i valori. Chiavi in italiano, `sna
 
 | Leva | Dove |
 | --- | --- |
-| quanto dura una parte | `traguardi.json` → `vuole` |
-| quanto si aspetta | `natura.json` → `semi` → tempo di crescita, `edifici.json` → `ricetta.s` |
-| quanta fatica costa un gesto | `natura.json` → `attrezzi` |
+| quanto dura una fase | `missioni.json` → `vuole`, `mezzi.json` → `prezzo` |
+| quanto rende una macchina | `edifici.json` → `ogni_s`, `natura.json` → `livelli` |
+| quanto si aspetta a mano | `natura.json` → `semi` → `cresce_s`, `mani` |
+| quanto si accumula | `natura.json` → `scorte` |
 
 Dopo ogni numero cambiato: `npm run simula` e confronto con `GDD.md` §6.

@@ -38,7 +38,7 @@ E se non sai cosa chiedere: **"a che punto siamo?"**
 
 ## I giochi di prima
 
-Non sono persi: sono nella storia del progetto. Torre di Guardia al commit `cebd670`, l'isola al commit `f10a275`.
+Non sono persi: sono nella storia del progetto. la Vallechiara col Grande Albero al commit `cea4709`, Torre di Guardia al commit `cebd670`, l'isola al commit `f10a275`.
 
 ## Tappe future (serve un computer)
 

@@ -1,6 +1,6 @@
 {
   "carretto": {"nome": "Carretto", "via": "strada", "prezzo": 0, "fase": 1, "porta": 5, "viaggio_s": 7, "massimo": 1, "testo": "Lo mandi tu, con un tocco."},
-  "furgone": {"nome": "Furgone", "via": "strada", "prezzo": 250, "fase": 2, "porta": 25, "viaggio_s": 10, "massimo": 1, "testo": "Porta quattro volte il carretto. Lo mandi ancora tu."},
+  "furgone": {"nome": "Furgone", "via": "strada", "prezzo": 250, "fase": 2, "porta": 25, "viaggio_s": 10, "massimo": 1, "testo": "Porta cinque volte il carretto. Lo mandi ancora tu."},
   "camion": {"nome": "Camion", "via": "strada", "prezzo": 4000, "fase": 3, "porta": 80, "viaggio_s": 26, "massimo": 3, "da_solo": true, "attesa_s": 25, "testo": "Carica e parte da solo."},
   "treno": {"nome": "Treno merci", "via": "binari", "prezzo": 25000, "fase": 4, "porta": 300, "viaggio_s": 45, "massimo": 2, "da_solo": true, "attesa_s": 45, "testo": "Tre vagoni pieni a ogni viaggio."},
   "aereo": {"nome": "Aereo", "via": "pista", "prezzo": 240000, "fase": 5, "porta": 1200, "viaggio_s": 60, "massimo": 3, "da_solo": true, "attesa_s": 80, "testo": "Vola verso le città lontane."}

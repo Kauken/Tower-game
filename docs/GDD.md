@@ -1,89 +1,81 @@
 # Vallechiara: documento di design
 
-**v10, 2026-12-25.** Comanda su tutto. Se il codice dice una cosa diversa, uno dei due è sbagliato.
+**v11, 2026-12-25.** Comanda su tutto. Se il codice dice una cosa diversa, uno dei due è sbagliato.
 
 ## 1. Cos'è
 
-Una valle addormentata sotto le nuvole. La coltivi strisciando il dito, costruisci le prime macchine di legno e ottone, e a ogni grande traguardo il Grande Albero si sveglia un po', le nuvole se ne vanno e si apre una terra nuova.
+Un prato vuoto, una casa e un banchetto sulla strada. All'inizio porti al mercato cinque rape col carretto. Alla fine una fabbrica intera carica aerei da sola.
 
-> **Ogni era toglie un gesto che hai fatto cento volte, e te ne dà uno nuovo.**
+> **Ogni fase toglie un gesto che hai fatto cento volte, e te ne dà uno nuovo.**
 
-Quello che si deve provare, in ordine: **calma**, **piacere nelle mani**, **sollievo** quando una macchina prende il tuo posto, **orgoglio** guardando la valle dall'alto.
+Quello che si deve provare, in ordine: **aria**, **piacere nelle mani**, **sollievo** quando una macchina prende il tuo posto, **orgoglio** guardando le linee dall'alto.
 
-## 2. I gesti
+## 2. Le cinque fasi
 
-Nessun personaggio. Il dito capisce da solo cosa fare da quello che tocca **per primo**, e poi continua a fare quello finché non lo alzi.
+Si passa alla fase dopo **comprando il mezzo più grande**.
+
+| Fase | Mezzo | Gesto nuovo | Gesto tolto |
+| --- | --- | --- | --- |
+| **1. Il banchetto** | carretto, 5 pezzi | zappare, seminare, annaffiare, raccogliere, tagliare, mandare il carretto | niente |
+| **2. La bottega** | furgone, 25 | costruire le macchine, riempirle, svuotarle, spingerle | zappare a parte (la seminatrice), annaffiare (l'irrigatore) |
+| **3. La fabbrica** | camion, 80 | tirare i nastri, comprare terreni, migliorare | mandare il mezzo, coltivare (trattore), tagliare (boscaiolo), servire le macchine |
+| **4. L'industria** | treno, 300 | disegnare tante linee insieme, scegliere cosa vendere | rifornire a mano |
+| **5. Il campo di volo** | aereo, 1200 | la fabbrica di motori, ordini senza fine dalle città | niente resta a mano, se non lo vuoi |
+
+## 3. I gesti
+
+Nessun personaggio. Il dito decide cosa fare da quello che tocca **per primo**, e continua a fare quello finché non lo alzi.
 
 | Si striscia su | Succede |
 | --- | --- |
-| erba alta | si falcia, dà fibra, ricresce |
+| prato, con la zappa o coi semi in mano | si zappa, si semina |
 | campo assetato (goccia) | si annaffia |
-| campo maturo (brilla) | si raccoglie; ogni 8 in una passata sola, una in più in regalo |
-| albero, sasso, vena | tieni premuto: colpi uno dopo l'altro |
-| macchina | un tocco prende quello che ha fatto e la ricarica dal paniere |
-| cristallo carico (era 4) | si coglie, si ricarica da solo |
-| prato vuoto, acqua | si sposta la vista; con due dita si allontana |
+| campo maturo | si raccoglie |
+| albero, vena | tieni premuto: colpi uno dopo l'altro |
+| macchina | la riempie e la svuota; se sta già lavorando la **spinge**: tre volte più veloce per 4 secondi |
+| prato vuoto | sposta la vista; due dita avvicinano e allontanano |
 
-**Tenere premuta** una costruzione apre la sua scheda: cosa fa, cosa le manca, Ferma, Sposta, Smonta. Toccarla quando non c'è niente da servire fa lo stesso. Lavorando vicino al bordo la vista scorre da sola. **La lente** mostra la valle in tutta la sua larghezza e torna vicino, con un dito solo.
+**Tenere premuta** una macchina apre la scheda: ricetta, cosa le manca, livello, Sposta, Smonta, Stacca i nastri.
 
-In basso si prende in mano la zappa, un seme, le ghiande o i nastri. I semi sono infiniti.
+**I nastri:** si tira da una macchina all'altra, oppure si tocca la partenza e poi l'arrivo. La strada la trova il gioco. Due nastri che vanno nello stesso posto si uniscono, quelli che si incrociano fanno un ponte. Un tocco su un nastro lo toglie e ridà le monete.
 
-**L'acqua:** una pianta beve quando la semini e di nuovo a metà. Se non beve si ferma e aspetta, non muore.
+**I livelli:** ogni miglioria raddoppia quello che una macchina fa, nello stesso posto. È il modo di crescere senza affollare il prato.
 
-## 3. Il paniere
+## 4. Il mercato
 
-Uno solo, per tutta la valle: 40 posti per ogni cosa, 40 in più per ogni Dispensa. Se è pieno, quello che raccogli in più si perde, ma il campo si libera sempre.
+- **Una missione alla volta**, in alto. Chiede merce, oppure un acquisto. Le missioni sono 25, in `config/missioni.json`; dopo l'ultima arrivano ordini senza fine, ognuno un po' più grande.
+- **La merce della missione parte per prima**, sul mezzo più grande. Il resto si vende da solo, dal più caro.
+- **Quello che serve alle tue macchine non si svende**: se ne tiene un quarto del magazzino. In *Le tue merci* si può cambiare, cosa per cosa.
+- **Le scorte sono una sola**, uguali in tutti i magazzini. Il tetto cresce a ogni fase.
+- **I mezzi più piccoli continuano a lavorare** accanto a quelli grandi, su strada, binari e pista.
+- Non si perde niente: smontare ridà tutto, le piante non muoiono, nessun tempo che scade.
 
-## 4. Le ere
+A gioco chiuso la valle va avanti per al massimo 20 minuti di lavoro: basta per trovare una sorpresa, non per saltare una fase.
 
-| Era | Terra che si apre | Gesto nuovo | Gesto tolto | Stato |
-| --- | --- | --- | --- | --- |
-| **1. Delle mani** | il prato di casa | tutti: falciare, seminare, annaffiare, fabbricare al banco | niente | **fatta** |
-| **2. Dell'acqua** | la riva bassa | costruire e servire le macchine, scegliere dove metterle | annaffiare (irrigatore), segare (segheria) | **fatta** |
-| **3. Del vapore** | le colline del rame | collegare le macchine coi nastri, disegnare il giro della mietitrice | servire le macchine a mano, raccogliere campo per campo | **fatta** |
-| **4. Dei cristalli** | il bosco di cristallo | cogliere i cristalli, dare le tappe al dirigibile | abbattere e ripiantare (custode di pietra), servire le macchine lontane | **fatta** |
+## 5. L'aspetto
 
-**I nastri:** si tocca la partenza, poi l'arrivo; la strada la trova il gioco. La Dispensa vale come tutto il paniere. Passano sull'acqua e uno sopra l'altro; un campo sulla strada si raccoglie e lascia il posto, e il gioco lo dice.
+**Pixel art pulita.** Chiesta dall'autore il 2026-12-25: *"mi fa mancare l aria"* della versione affollata, dopo *"falla piu alla stardew valley"* di quella liscia. Valgono tutte e due.
 
-**I mezzi.** La *mietitrice* percorre il giro disegnato col dito: raccoglie, risemina, falcia. Il *custode di pietra* lavora attorno al suo basamento. Il *dirigibile* fa il giro delle tappe scelte, al massimo otto: ritira il pronto e porta quel che manca.
-
-**La sacca** (era 3): raccogliendo, il campo si risemina da solo.
-
-**La forza:** una ruota dà 4, una caldaia 8; segheria e macina usano 2, un irrigatore 1. Se non basta, il gioco non fa costruire e lo dice. Mai un guasto.
-
-## 5. I traguardi
-
-Ventitré, in `config/traguardi.json`. Si consegna al Grande Albero, anche poco per volta. Ognuno sblocca qualcosa che si usa subito. I quattro "risvegli" cambiano era. I testi sono pagine del quaderno di chi custodiva la valle prima: tono asciutto, niente vocine.
-
-**Dopo l'ultimo risveglio il gioco non si chiude**: cominciano le *Fioriture*, consegne senza fine; ognuna fa crescere le piante il 4% più in fretta, fino a dodici.
+- **Un prato chiaro e vuoto.** Niente erba alta, fiori, chiazze, buio della sera. Quello che c'è serve a qualcosa.
+- **Ogni macchina ha il suo spazio**: una cella libera tutto intorno, obbligatoria, e un cortiletto chiaro sotto.
+- **Un'insegna dice cosa fa**: la merce disegnata grande sulla facciata. Un colore di tetto per mestiere.
+- **Nastri chiari e stretti, merce grande sopra.** Si segue con gli occhi dove va.
+- **In alto** la missione, due o tre scorte che servono adesso, le monete. **In basso** al massimo quattro tasti.
+- Un fumetto solo quando una macchina è ferma e tocca a te.
+- Una cella è 16×16 pixel, un pixel è grande uguale dappertutto. Contorno scuro, luce da sinistra. Scritte in Nunito, schede chiare.
 
 ## 6. Quanto dura
 
-Misurato con `npm run simula` il 2026-12-25, due partite per ritmo. Il ritmo è quanti secondi costa un gesto al giocatore finto.
+Misurato con `npm run simula` il 2026-12-25. Il ritmo è quanti secondi costa un gesto al giocatore finto.
 
-| | svelto | normale | tranquillo |
+| Minuti | svelto | normale | tranquillo |
 | --- | --- | --- | --- |
-| Primo orto | 0,7 min | 0,9 | 1,3 |
-| Primo risveglio | 4,7 | 5,7 | 7,3 |
-| Il forno acceso | 10,2 | 12,3 | 16,4 |
-| Secondo risveglio | 15,6 | 18,2 | 24,0 |
-| Terzo risveglio | 41-46 | 41-45 | 54-55 |
-| Ultimo risveglio | 54-60 | 53-58 | 71-72 |
+| Il furgone | 2,8 | 3,5 | 5,1 |
+| Il camion | 9,4 | 14,7 | 23,7 |
+| Il treno | 27,1 | 33,5 | 44,1 |
+| Il primo aereo | 48,8 | 57,7 | 72,6 |
+| Il giro del mondo | 69,0 | 83,2 | 100,2 |
 
-**Bersagli:** un traguardo ogni 1-3 minuti nella prima era, mai più di 8 fra l'uno e l'altro; mai più del 10% del tempo ad aspettare. Il ritmo svelto oggi aspetta il **25-29%**: è sopra il bersaglio, gli altri due sono sotto (5% e quasi zero). Il giocatore finto non si guarda intorno e non sbaglia: una persona vera ci metterà probabilmente due o tre volte tanto, e **va confermato giocando**.
+**Bersagli:** una missione ogni 1-3 minuti nella prima fase, mai più di 10 fra una e l'altra; mani ferme sotto il 15% a ritmo tranquillo.
 
-A gioco chiuso la valle va avanti per al massimo 4 ore.
-
-## 7. L'aspetto
-
-**Pixel art alla Stardew Valley**, chiesta dall'autore il 2026-12-25. Una cella è 16×16 pixel, e un pixel è grande uguale dappertutto: niente mezze misure, niente sfumature, niente contorni sfocati.
-
-- **Contorno** di un pixel, quasi nero ma della tinta della cosa. **Luce da sinistra in alto.** Cinque tinte per materiale, dallo scuro freddo al chiaro caldo.
-- Prati a chiazze e ciuffi, ruscello con la riva di terra, terra zappata che si unisce ai campi vicini, casa di legno col tetto rosso.
-- **Interfaccia di legno e pergamena**, caselle come in uno zaino, carattere Jersey 10 (si deve leggere: ne è stato scartato uno perché la C sembrava una O).
-- Tutto si muove un poco: erba, chiome, acqua, farfalle. La luce cambia dall'alba alla sera ed è **solo bella da vedere**.
-- Quello che dorme è grigio-azzurro, quello che si sveglia prende colore.
-
-**Non infantile** (chiesto il 2026-12-25): l'Albero ha un volto scavato nella corteccia, senza guance rosse né sorrisi; verdi e rosa meno accesi; i testi parlano a un adulto.
-
-La musica è un giro lento che non si ripete mai uguale. Raccogliere suona una scala che sale.
+**Mani ferme**, per fase: svelto 41/0/67/16/2, normale 20/0/44/3/0, tranquillo 4/0/14/0/0 (per cento). Il ritmo svelto fa sette gesti al secondo e nella fabbrica resta ad aspettare: **è il punto debole da guardare giocando.** Una persona vera si guarda intorno e sbaglia: probabilmente ci metterà di più.

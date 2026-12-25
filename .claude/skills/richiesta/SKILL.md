@@ -9,7 +9,7 @@ Chi scrive non è un programmatore e lavora dal telefono: le richieste arrivano 
 
 ## Procedura
 
-1. **Traduci nel vocabolario del progetto** usando la skill `valle-glossario`. "La scuola", "la reliquia", "la quiete", "il potenziamento" hanno un significato preciso nel codice. E **controlla il registro dei rifiuti**: se quello che stai per proporre e' gia' stato rifiutato, dillo invece di costruirlo.
+1. **Traduci nel vocabolario del progetto** usando la skill `valle-glossario`. "La fase", "il mezzo", "la spinta", "il terreno" hanno un significato preciso nel codice. E **controlla il registro dei rifiuti**: se quello che stai per proporre e' gia' stato rifiutato, dillo invece di costruirlo.
 2. **Distingui il sintomo dalla richiesta.** "Il gioco è noioso all'inizio" non è una richiesta di funzionalità: è un sintomo. Risali a cosa lo causa prima di proporre soluzioni.
 3. **Riformula come specifica**, in questa forma:
 
@@ -39,4 +39,4 @@ Specifica:
 **Comportamento atteso**: sul mulino fermo si vede il grano e "2/4".
 **Cosa NON tocco**: ricette, tempi, le altre macchine.
 **File coinvolti**: `src/game/disegno.js`, funzione `edificio`.
-**Come si verifica**: costruisci un mulino con meno di 4 grano nel paniere e toccalo.
+**Come si verifica**: costruisci un mulino con meno di 4 grano nelle scorte e toccalo.

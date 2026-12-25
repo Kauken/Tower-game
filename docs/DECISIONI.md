@@ -8,22 +8,19 @@ Ogni voce ha la data e, dove si può, **le parole esatte dell'autore**. Riassume
 
 ### C1. Le mani hanno abbastanza da fare quando le macchine fanno tutto?
 
-**Costruita una risposta, da confermare giocando.** Nelle ere 3 e 4 il dito collega, disegna giri, dà rotte e coglie cristalli, invece di raccogliere. Si chiude dopo il punto 3 della roadmap.
+**Costruita una risposta, da confermare giocando.** Dalla fase 3 il dito tira nastri, sceglie dove mettere le macchine, le migliora e le spinge. Si chiude dopo il punto 5 della roadmap.
 
 ### C2. Il gioco va sul sito pubblico?
 
 Il sito mostra ancora il gioco dell'isola. Metterci Vallechiara vuol dire renderla visibile a tutti: serve un sì esplicito dell'autore.
 
-### C3. Grafica pulita e progressione dal mercato all'industria
-
-Parole dell'autore, 2026-12-25: *"La grafica e il modo di giocare lo vedo molto caotico, questa grafica mi fa mancare l'aria, non si capisce nulla e non si vede bene [...] poi dobbiamo arrivare al punto che ci saranno molti nastri e automazioni, e le missioni sono che all'inizio portiamo pochi pezzi al mercato, tutto quello che facciamo, poi iniziamo con la produzione industriale e iniziamo a mandare aerei e altri mezzi. Sempre con una progressione calcolata e fatta bene. Grafica più pulita vorrei"*.
-
-Bozza mostrata: `docs/bozze/grafica-pulita.png` (disegnata da `grafica-pulita.js`). **In attesa del suo sì** prima di toccare il gioco.
-
 ---
 
 ## Decise
 
+- 2026-12-25: **GRAFICA PULITA, E DAL BANCHETTO AGLI AEREI** (era la C3). Parole dell'autore: *"La grafica e il modo di giocare lo vedo molto caotico, questa grafica mi fa mancare l aria non si casci nulle e non si vede bene, bisogna migliorare per la gicoabilità e la progressione, considera che poi dobbiamo arrivare al punto che ci saranno molti nastri e automazioni, e le missioni sono che all inizio portiamo pochi pezzi al mercato tutto quello che facciamo, poi iniziamo con la produzione industriale e iniziamo a mandare aerei e altri mezzi. Sempre con una progressione calcolata e fatta bene. Grafica piu pulita vorrei"*. Davanti alla bozza (`docs/bozze/grafica-pulita.png`): *"sì, vai, senza fermarti fino agli aerei"*. **Cosa ne consegue:** il mercato prende il posto del Grande Albero e delle ere; via cristalli, custodi di pietra, dirigibile, erba alta e sera. **Cosa costa:** si riparte da una valle nuova. La versione di prima è intera al commit `cea4709`.
+- 2026-12-25: **Le macchine crescono di livello invece di moltiplicarsi.** Scelta di progetto: con quattro livelli bastano trenta macchine per arrivare agli aerei, e il prato resta leggibile.
+- 2026-12-25: **A gioco chiuso la valle lavora al massimo 20 minuti.** Scelta di progetto: con due ore, tornando si saltava una fase intera.
 - 2026-12-25: **Il gioco si completa senza fermarsi.** Parole dell'autore: *"Ora senza fermarti completa il gioco, migliora il tutto e gioca tu in modo che capisci cosa bisogna fare e aggiustare [...] basati su giochi già esistenti per capire la progressione e non fare un gioco caotico e noioso, non farlo troppo infantile"*. Costruite le ere 3 e 4 e un finale che non chiude il gioco. Da **Satisfactory** viene il traguardo a consegne che rende scomodo portare a mano; da **Stardew Valley** l'ordine prima gli attrezzi migliori, poi l'irrigatore; dalle critiche a **Graveyard Keeper** la regola di non nascondere l'automazione dietro ore di attesa e di non lasciare macchine inutili dopo il loro traguardo. Contro il caos: una barra sola con un posto per i semi, in alto solo quello che serve ai traguardi aperti, niente fumetti sulle macchine già servite.
 
 - 2026-12-24: **SI CAMBIA GIOCO: FATTORIA CHE SI AUTOMATIZZA.** Parole dell'autore, dopo aver provato Torre di Guardia: *"No, lo trovo noioso non so, se invece facciamo un gioco farming? Tipo uno stradew valley, graveyard keeper e giochi simili, però che si parte da cose manuali e poi si inizia ad automatizzare il tutto, prendendo spunto anche da minecraft moddato, lightyear frontier e satisfactory. Con mileston che cambiano l era del gioco e che sei soddisfatto quando raggiungi un obbiettivo. Molto cozy game ma con molta progressione. Non che raggiungo subito l automatismo massivo. Ma inizio da poco e poi inizio con struttre e mezzi avanzati. Ambientazione molto colorata e che spinge a giocare e a rilassarsi"*

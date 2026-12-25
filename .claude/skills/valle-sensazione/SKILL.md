@@ -9,9 +9,9 @@ Calma e piacere nelle mani. Il gioco precedente è morto per *"guardavo e basta"
 
 ## Ogni gesto
 
-Nello stesso fotogramma: l'**attrezzo** compare sotto il dito, la **cosa toccata** si scuote o cambia, saltano pochi **granelli** del suo colore, parte un **rumore**. Poi la roba **vola** nel paniere.
+Nello stesso fotogramma: l'**attrezzo** compare sotto il dito, la **cosa toccata** si scuote o cambia, saltano pochi **granelli** del suo colore, parte un **rumore**. Poi la roba **vola** nelle scorte in alto.
 
-Strisciare deve crescere: raccogliere suona una scala che sale, ogni 8 c'è un premio.
+Strisciare deve crescere: raccogliere suona una scala che sale.
 
 ## La scala delle feste
 
@@ -19,15 +19,15 @@ Strisciare deve crescere: raccogliere suona una scala che sale, ogni 8 c'è un p
 | --- | --- |
 | un gesto | granelli e un rumore corto |
 | una costruzione | rimbalzo, polvere, tre note |
-| un traguardo | petali, carta con i doni |
-| un'era | l'albero si sveglia, le nuvole scappano, la vista si allarga, carta grande |
+| una missione | coriandoli, monete, carta coi doni |
+| una fase | il mezzo nuovo arriva, carta grande |
 
-Se tutto festeggia forte, l'era non vale più niente.
+Se tutto festeggia forte, la fase non vale più niente.
 
 ## Vincoli
 
-- **Pixel art, sempre** (`GDD.md` §7): contorno scuro della stessa tinta, luce da sinistra, poche tinte. Niente forme morbide da app: rifiutate il 2026-12-25.
+- **Pixel art, sempre** (`GDD.md` §5): contorno scuro della stessa tinta, luce da sinistra, poche tinte. Niente forme morbide da app: rifiutate il 2026-12-25.
 - Niente scossoni dello schermo, lampi, rosso d'allarme: è un gioco per rilassarsi.
-- Niente resta fermo: erba, chiome, acqua, nuvole. Poco, ma sempre.
+- **Quello che si muove lavora**: merce sui nastri, pale, trattori, mezzi, fumo. Il prato resta fermo: prima c'era movimento dappertutto e mancava l'aria.
 - Le macchine si vedono lavorare. Ferme, dicono cosa manca con un fumetto.
 - Suoni bassi e intonati fra loro. Tutto si può spegnere.

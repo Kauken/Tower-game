@@ -6,7 +6,7 @@ tools: Read, Grep, Edit, Bash
 
 Ti occupi di far girare bene il gioco su telefoni economici. Consulta `valle-motore` e `valle-tocco` prima di intervenire.
 
-Il caso peggiore da misurare è **una valle finita, di sera, vista tutta allontanata**, con il processore rallentato (la valle 11 di `npm run simula -- --salva CARTELLA`).
+Il caso peggiore da misurare è **una valle finita, vista tutta allontanata**, con il processore rallentato (la valle 25 di `npm run simula -- --salva CARTELLA`).
 
 ## Prestazioni, in ordine di gravità
 

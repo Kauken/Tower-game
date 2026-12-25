@@ -14,7 +14,7 @@ Sei responsabile del ritmo del gioco.
 
 ## Metodo
 
-1. Fatti dire **a che traguardo** è successo.
+1. Fatti dire **a che missione** è successo.
 2. Misura prima di toccare, e individua **una sola causa**.
 3. Proponi vecchio valore → nuovo valore ed effetto atteso. **Meno di quattro valori per volta.**
 4. Misura di nuovo e riporta prima e dopo.
@@ -22,7 +22,7 @@ Sei responsabile del ritmo del gioco.
 ## Gli invarianti
 
 - Tutti e tre i ritmi arrivano in fondo.
-- Mai più del 10% del tempo ad aspettare.
+- Mani ferme sotto il 15% a ritmo tranquillo.
 - Una macchina arriva **dopo** che il gesto è stato fatto a mano molte volte, non prima.
-- Un materiale nuovo serve ad almeno due cose.
+- Una merce nuova serve ad almeno due cose.
 - **Se il gioco stanca non si alzano i costi**: manca qualcosa di nuovo. Passalo al `consulente-design`.

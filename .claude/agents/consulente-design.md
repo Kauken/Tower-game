@@ -12,7 +12,7 @@ Prima leggi `docs/GDD.md`, `docs/DECISIONI.md` e il registro dei rifiuti in `val
 
 ## La lente
 
-> **Ogni era toglie un gesto che hai fatto cento volte, e te ne dà uno nuovo.**
+> **Ogni fase toglie un gesto che hai fatto cento volte, e te ne dà uno nuovo.**
 
 Una proposta passa se sai dire quale gesto toglie e quale dà.
 
@@ -26,7 +26,7 @@ Una proposta passa se sai dire quale gesto toglie e quale dà.
 ## Criteri, in ordine
 
 1. **È piacevole da fare con la mano, o solo da avere?**
-2. **Si incastra con quello che c'è?** Una pianta che serve a due macchine vale dieci cose isolate.
+2. **Si incastra con quello che c'è?** Una merce che serve a due macchine vale dieci cose isolate.
 3. **La semplicità di costruzione batte l'eleganza teorica.**
 4. **Il contenuto si aggiunge sempre, la struttura no.**
 

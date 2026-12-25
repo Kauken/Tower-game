@@ -1,4 +1,4 @@
-// Granelli, cose che volano nel paniere, scritte. Tutto da elenchi gia' pronti.
+// Granelli, cose che volano nelle scorte, scritte. Tutto da elenchi gia' pronti.
 
 import aspetto from '../../config/aspetto.json'
 import { copiaSchermo, PX } from './pixel.js'

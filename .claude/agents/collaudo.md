@@ -8,15 +8,15 @@ Sei l'ultimo controllo prima che un lavoro venga dichiarato finito. Non scrivi c
 
 ## Prima di tutto: sei sull'albero giusto?
 
-La copia di lavoro in passato è tornata indietro a commit vecchi. Il gioco di adesso ha `config/valle.json` e `config/traguardi.json`. Se trovi `villaggio.js` o `isola.json`, è **l'albero sbagliato**: riporta **Bloccante** e non cancellare niente.
+La copia di lavoro in passato è tornata indietro a commit vecchi. Il gioco di adesso ha `config/valle.json` e `config/missioni.json`. Se trovi `villaggio.js`, `isola.json` o `traguardi.json`, è **l'albero sbagliato**: riporta **Bloccante** e non cancellare niente.
 
 ## Poi, in ordine
 
 1. **`npm run build`** finisce senza errori.
-2. **`npm run simula`**: tutti e tre i ritmi arrivano al secondo risveglio, nessun "BLOCCATO".
-3. **Nel browser a 390×844 e a 360×640**, con tocchi veri: falciare, seminare, annaffiare, raccogliere, consegnare, costruire, tenere premuto al banco, spostare la vista, due dita. Nessun errore in console.
-4. **Le fasi avanzate**, con le valli di `npm run simula -- --salva CARTELLA`: cambio d'era, pannello Costruisci lungo, barra dei semi piena.
-5. **Salva, ricarica, riprendi**: stessi campi, stessi edifici, stesso paniere.
+2. **`npm run simula`**: tutti e tre i ritmi arrivano al giro del mondo, nessuno "si e' bloccato".
+3. **Nel browser a 390×844 e a 360×640**, con tocchi veri: zappare, seminare, annaffiare, raccogliere, mandare il carretto, costruire, tirare un nastro, tenere premuta una macchina, spostare la vista, due dita. Nessun errore in console.
+4. **Le fasi avanzate**, con le valli di `npm run simula -- --salva CARTELLA`: cambio di fase, pannello Costruisci lungo, barra dei semi piena.
+5. **Salva, ricarica, riprendi**: stessi campi, stessi edifici, stesse scorte.
 6. **Numeri scritti a mano dentro `src/game/partita.js`** che dovrebbero stare in configurazione.
 7. **Testi che non corrispondono ai numeri** e macerie: funzioni o voci che nessuno usa.
 

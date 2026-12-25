@@ -32,6 +32,7 @@ export function trovaErrori() {
   })
   for (const s of ['H', 'M']) if (valle.mappa.join('').split(s).length !== 2) e.push('valle.json: sulla mappa ci deve essere un solo "' + s + '"')
   const lotti = valle.lotti.map((l) => l.id)
+  if (!(natura.scorte.in_casa >= 0 && natura.scorte.in_casa < 1)) e.push('natura.json: scorte in_casa va da 0 a meno di 1, se no il magazzino si riempie e non si vende più niente')
   if (!valle.lotti.some((l) => !l.prezzo && l.fase === 1)) e.push('valle.json: serve un terreno gratis dalla fase 1')
   const fasi = missioni.fasi.length
   for (const [dove, v] of [['natura.json, scorte per_fase', natura.scorte.per_fase], ['natura.json, livelli massimo_per_fase', natura.livelli.massimo_per_fase]]) if (v.length !== fasi) e.push(dove + ': ci vuole un numero per ognuna delle ' + fasi + ' fasi')
@@ -64,6 +65,8 @@ export function trovaErrori() {
     if (m.fase !== fase) e.push(dove + ' è della fase ' + m.fase + ' ma arriva durante la ' + fase)
     if ([m.vuole, m.compra, m.lotto].filter(Boolean).length !== 1) e.push(dove + ' deve chiedere una cosa sola fra vuole, compra e lotto')
     materiali(dove, m.vuole)
+    const scritto = m.vuole && m.testo.match(/\d+/)
+    if (scritto && !Object.values(m.vuole).includes(+scritto[0])) e.push(dove + ': il testo dice ' + scritto[0] + ', ma la missione chiede ' + Object.values(m.vuole).join(' e '))
     for (const id of Object.keys(m.vuole || {})) if (roba[id] && !siFa(id)) e.push(dove + ': chiede "' + id + '", che a quel punto non si può ancora fare')
     if (m.lotto && !lotti.includes(m.lotto)) e.push(dove + ': il terreno "' + m.lotto + '" non esiste')
     if (m.compra) {

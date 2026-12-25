@@ -19,7 +19,7 @@
     {"id": "fiera", "fase": 2, "nome": "La fiera del paese", "testo": "Pani e assi per la fiera", "vuole": {"pane": 45, "asse": 40}, "premio": 150, "sblocca": []},
     {"id": "camion", "fase": 2, "nome": "La strada grande", "testo": "Compra il camion", "compra": "camion", "premio": 0, "sblocca": ["nastro", "magazzino", "trattore"]},
     {"id": "linea", "fase": 3, "nome": "La prima linea", "testo": "Spedisci 80 pani", "vuole": {"pane": 80}, "premio": 250, "sblocca": ["taglialegna"]},
-    {"id": "cantiere", "fase": 3, "nome": "Il cantiere", "testo": "Spedisci 120 assi", "vuole": {"asse": 120}, "premio": 300, "sblocca": ["trivella", "fonderia"]},
+    {"id": "cantiere", "fase": 3, "nome": "Il cantiere", "testo": "Spedisci 90 assi", "vuole": {"asse": 90}, "premio": 300, "sblocca": ["trivella", "fonderia"]},
     {"id": "colline", "fase": 3, "nome": "Le colline di rame", "testo": "Compra le colline", "lotto": "colline", "premio": 150, "sblocca": ["livelli"]},
     {"id": "metallo", "fase": 3, "nome": "Metallo", "testo": "Spedisci 120 lingotti", "vuole": {"lingotto": 120}, "premio": 600, "sblocca": []},
     {"id": "mensa", "fase": 3, "nome": "La mensa della fabbrica", "testo": "Pani e lingotti insieme", "vuole": {"pane": 250, "lingotto": 100}, "premio": 900, "sblocca": []},
