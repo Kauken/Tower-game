@@ -1,147 +1,27 @@
 {
-  "erba": {
-    "da": {
-      "fibra": 1
-    },
-    "ricresce_s": [
-      70,
-      150
-    ]
-  },
-  "albero": {
-    "colpi": 4,
-    "da": {
-      "legno": 3,
-      "ghianda": 1
-    },
-    "ghianda_in_piu": 0.35,
-    "cresce_s": 75
-  },
-  "masso": {
-    "colpi": 5,
-    "da": {
-      "pietra": 4
-    }
-  },
-  "vene": {
-    "vena_pietra": {
-      "colpi": 3,
-      "da": {
-        "pietra": 1
-      },
-      "nome": "Roccia"
-    },
-    "vena_argilla": {
-      "colpi": 3,
-      "da": {
-        "argilla": 1
-      },
-      "nome": "Argilla"
-    },
-    "vena_rame": {
-      "colpi": 4,
-      "da": {
-        "rame": 1
-      },
-      "nome": "Rame",
-      "chiusa": "Il rame è troppo duro per il piccone. Serve una trivella."
-    }
-  },
   "semi": {
-    "rapa": {
-      "nome": "Rape",
-      "cresce_s": 16,
-      "resa": 1
-    },
-    "grano": {
-      "nome": "Grano",
-      "cresce_s": 26,
-      "resa": 2
-    },
-    "carota": {
-      "nome": "Carote",
-      "cresce_s": 34,
-      "resa": 2
-    },
-    "lavanda": {
-      "nome": "Lavanda",
-      "cresce_s": 45,
-      "resa": 1
-    },
-    "lino": {
-      "nome": "Lino",
-      "cresce_s": 38,
-      "resa": 2
-    },
-    "fiordiluna": {
-      "nome": "Fiordiluna",
-      "cresce_s": 55,
-      "resa": 1
-    }
+    "rapa": {"cresce_s": 14, "resa": 1},
+    "grano": {"cresce_s": 20, "resa": 1},
+    "lino": {"cresce_s": 24, "resa": 1}
   },
-  "sete_a": 0.5,
-  "passata": {
-    "ogni": 8,
-    "premio": 1,
-    "pausa_s": 0.9
+  "albero": {"colpi": 4, "legno": 3, "cresce_s": 30},
+  "vena": {"colpi": 3, "resa": 1},
+  "mani": {
+    "colpo_ogni_s": 0.28,
+    "raggio": [0, 1.15],
+    "spinta_s": 6,
+    "spinta_forza": 2
   },
-  "colpo_ogni_s": 0.24,
-  "attrezzi": {
-    "falce": [
-      0.45,
-      1.05
-    ],
-    "acqua": [
-      0.4,
-      1.05
-    ],
-    "cesto": [
-      0.4,
-      1.0
-    ],
-    "colpo": [
-      1,
-      2
-    ]
+  "nastro": {"celle_al_s": 2.6, "distanza": 0.55, "prezzo": 2, "costo_curva": 0.5, "costo_incrocio": 2.5, "costo_pianta": 2, "costo_unito": 0.35, "precedenza_s": 0.6},
+  "livelli": {
+    "forza": [1, 2, 4, 8],
+    "prezzo": [0, 2, 7, 24],
+    "massimo_per_fase": [1, 1, 2, 3, 4]
   },
-  "folletto": {
-    "ogni_s": [
-      70,
-      130
-    ],
-    "resta_s": 45,
-    "regalo": 6
+  "scorte": {
+    "per_fase": [30, 90, 400, 2500, 12000],
+    "cicli_dentro": 4,
+    "cicli_fuori": 4
   },
-  "cristallo": {
-    "da": {
-      "cristallo": 2
-    },
-    "ricresce_s": 55
-  },
-  "nastro": {
-    "celle_al_s": 2.2,
-    "distanza": 1,
-    "lungo_massimo": 18,
-    "riserva": 10,
-    "costo_acqua": 3,
-    "costo_incrocio": 4,
-    "costo_curva": 0.4,
-    "costo_campo": 5
-  },
-  "mietitrice": {
-    "celle_al_s": 1.7,
-    "raggio": 1.5,
-    "giro_massimo": 44,
-    "aggira": 6
-  },
-  "custode": {
-    "celle_al_s": 1.5,
-    "raggio": 4.2,
-    "lavoro_s": 1.1
-  },
-  "dirigibile": {
-    "celle_al_s": 3.2,
-    "sosta_s": 0.9,
-    "tappe_massime": 8
-  }
+  "copie": {"rincaro": 1.2}
 }

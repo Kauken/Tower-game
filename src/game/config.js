@@ -1,90 +1,82 @@
-// Tutta la configurazione passa da qui. Se e' incoerente il gioco si ferma
-// all'avvio con un errore in italiano: meglio di una valle vuota e muta.
+// Legge i file in config/ e controlla che stiano in piedi fra loro.
 
-import valle from '../../config/valle.json'
-import roba from '../../config/roba.json'
-import natura from '../../config/natura.json'
-import edifici from '../../config/edifici.json'
-import ricette from '../../config/ricette.json'
-import traguardi from '../../config/traguardi.json'
+import valle from '../../config/valle.json' with { type: 'json' }
+import natura from '../../config/natura.json' with { type: 'json' }
+import roba from '../../config/roba.json' with { type: 'json' }
+import edifici from '../../config/edifici.json' with { type: 'json' }
+import mezzi from '../../config/mezzi.json' with { type: 'json' }
+import missioni from '../../config/missioni.json' with { type: 'json' }
 
-export { valle, roba, natura, edifici, ricette, traguardi }
-
+export { valle, natura, roba, edifici, mezzi, missioni }
 export const LARGA = valle.mappa[0].length
 export const ALTA = valle.mappa.length
-export const CELLA = valle.cella
+export const CELLA = 48
 export const indice = (c, r) => r * LARGA + c
 export const colonna = (i) => i % LARGA
-export const riga = (i) => (i / LARGA) | 0
+export const riga = (i) => Math.floor(i / LARGA)
 
-const ALTRI_SBLOCCHI = ['zappa', 'falce2', 'acqua2', 'cesto2', 'ascia2', 'sacca']
+// Le cose che si sbloccano senza essere una costruzione o un seme.
+export const ATTREZZI = { zappa: 'La zappa', alberello: 'Gli alberelli da piantare', seminatrice: 'La seminatrice a mano', nastro: 'I nastri', livelli: 'Le migliorie' }
 
 export function trovaErrori() {
-  const errori = []
-  const no = (dove, cosa) => errori.push(dove + ': ' + cosa)
-  const controlla = (dove, quanti) => {
-    for (const [id, n] of Object.entries(quanti || {})) {
-      if (!roba[id]) no(dove, 'il materiale "' + id + '" non esiste')
-      if (!(n > 0)) no(dove, '"' + id + '" deve essere maggiore di zero')
+  const e = []
+  const materiali = (dove, m) => {
+    for (const [id, n] of Object.entries(m || {})) {
+      if (!roba[id]) e.push(dove + ': "' + id + '" non esiste in roba.json')
+      if (!(n > 0)) e.push(dove + ': la quantità di "' + id + '" deve essere più di zero')
     }
   }
-  const ricetta = (dove, r) => {
-    controlla(dove, r.dentro)
-    controlla(dove, r.fuori)
-    if (!(r.s > 0)) no(dove, 'manca il tempo')
-    if (Object.keys(r.dentro).length > 3) no(dove, 'piu\' di tre ingredienti')
-    for (const id of Object.keys(r.fuori)) if (r.dentro[id]) no(dove, 'produce "' + id + '", che e\' anche un suo ingrediente')
-  }
-  valle.mappa.forEach((riga, i) => {
-    if (riga.length !== LARGA) no('valle, riga ' + i, 'e\' lunga ' + riga.length + ' invece di ' + LARGA)
-    for (const s of riga) if (!valle.legenda[s]) no('valle, riga ' + i, 'il segno "' + s + '" non e\' nella legenda')
+  valle.mappa.forEach((r, k) => {
+    if (r.length !== LARGA) e.push('valle.json: la riga ' + (k + 1) + ' della mappa è lunga ' + r.length + ' invece di ' + LARGA)
+    for (const x of r) if (!valle.legenda[x]) e.push('valle.json: il segno "' + x + '" nella riga ' + (k + 1) + ' non è nella legenda')
   })
-  controlla('erba', natura.erba.da)
-  controlla('albero', natura.albero.da)
-  controlla('masso', natura.masso.da)
-  for (const [k, v] of Object.entries(natura.vene)) controlla(k, v.da)
-  // Un numero dimenticato qui ferma un mezzo senza dirlo a nessuno.
-  const NUMERI = {
-    nastro: ['celle_al_s', 'distanza', 'lungo_massimo', 'riserva', 'costo_acqua', 'costo_incrocio', 'costo_campo', 'costo_curva'],
-    mietitrice: ['giro_massimo', 'aggira'],
-    dirigibile: ['tappe_massime']
+  for (const s of ['H', 'M']) if (valle.mappa.join('').split(s).length !== 2) e.push('valle.json: sulla mappa ci deve essere un solo "' + s + '"')
+  const lotti = valle.lotti.map((l) => l.id)
+  if (!valle.lotti.some((l) => !l.prezzo && l.fase === 1)) e.push('valle.json: serve un terreno gratis dalla fase 1')
+  const fasi = missioni.fasi.length
+  for (const [dove, v] of [['natura.json, scorte per_fase', natura.scorte.per_fase], ['natura.json, livelli massimo_per_fase', natura.livelli.massimo_per_fase]]) if (v.length !== fasi) e.push(dove + ': ci vuole un numero per ognuna delle ' + fasi + ' fasi')
+  if (natura.livelli.forza.length !== natura.livelli.prezzo.length) e.push('natura.json: i livelli hanno ' + natura.livelli.forza.length + ' forze ma ' + natura.livelli.prezzo.length + ' prezzi')
+  for (const id of Object.keys(natura.semi)) if (!roba[id]) e.push('natura.json: il seme "' + id + '" non esiste in roba.json')
+  for (const [id, d] of Object.entries(edifici)) {
+    materiali('edifici.json, ' + id, d.dentro)
+    materiali('edifici.json, ' + id, d.fuori)
+    if (d.fuori && !(d.ogni_s > 0)) e.push('edifici.json: a "' + id + '" manca ogni_s')
+    for (const s of d.semi || []) if (!natura.semi[s]) e.push('edifici.json: "' + id + '" coltiva "' + s + '", che non è un seme')
   }
-  for (const [k, v] of Object.entries(NUMERI)) for (const n of v) if (!(natura[k]?.[n] > 0)) no('natura, ' + k, 'manca il numero "' + n + '"')
-  for (const [k, e] of Object.entries(edifici)) if (!['lavoro', 'aiuti', 'abbellire'].includes(e.gruppo)) no(k, 'gruppo "' + e.gruppo + '" sconosciuto: lavoro, aiuti o abbellire')
-  for (const k of Object.keys(natura.semi)) if (!roba[k]) no('semi', '"' + k + '" non e\' fra i materiali')
-  for (const [k, e] of Object.entries(edifici)) {
-    controlla(k, e.costo)
-    if (e.ricetta) ricetta(k, e.ricetta)
-    if ((e.ricetta || e.officina || e.scava_s) && !(e.capienza > 0)) no(k, 'manca la capienza')
-    if (e.usa && e.forza) no(k, 'da\' e usa forza insieme')
+  for (const [id, m] of Object.entries(mezzi)) {
+    if (!['strada', 'binari', 'pista'].includes(m.via)) e.push('mezzi.json: "' + id + '" non sa su che via andare')
+    if (!(m.porta > 0 && m.viaggio_s > 0)) e.push('mezzi.json: a "' + id + '" mancano porta o viaggio_s')
   }
-  for (const [k, r] of Object.entries(ricette)) ricetta('ricetta ' + k, r)
-
-  // Ogni traguardo si deve poter raggiungere con quello che e' gia' aperto.
-  const ids = traguardi.elenco.map((t) => t.id)
-  const aperti = new Set()
-  const fatti = new Set()
-  const siFa = (id, era) =>
-    ['fibra', 'legno', 'pietra', 'ghianda'].includes(id) || (id === 'argilla' && era >= 2) || (id === 'rame' && era >= 3 && aperti.has('trivella')) || (id === 'cristallo' && era >= 4) ||
-    (natura.semi[id] && aperti.has(id)) || (ricette[id] && aperti.has(id) && Object.keys(ricette[id].dentro).every((x) => siFa(x, era))) ||
-    Object.entries(edifici).some(([k, e]) => aperti.has(k) && e.ricetta?.fuori[id] && [...Object.keys(e.costo), ...Object.keys(e.ricetta.dentro)].every((x) => siFa(x, era)))
-  for (const t of traguardi.elenco) {
-    controlla('traguardo ' + t.id, t.vuole)
-    for (const d of t.dopo) {
-      if (!ids.includes(d)) no('traguardo ' + t.id, 'aspetta "' + d + '", che non esiste')
-      else if (!fatti.has(d)) no('traguardo ' + t.id, 'aspetta "' + d + '", che viene dopo di lui')
+  // Ogni missione deve chiedere solo cose che a quel punto si sanno gia' fare.
+  const sa = new Set(missioni.inizio)
+  const nomi = new Set()
+  const siFa = (id, giro = 0) => {
+    if (giro > 9) return false
+    if (natura.semi[id]) return sa.has(id)
+    if (id === 'legno' || id === 'rame') return true
+    return Object.entries(edifici).some(([k, d]) => d.fuori?.[id] && sa.has(k) && Object.keys(d.dentro || {}).every((x) => siFa(x, giro + 1)))
+  }
+  let fase = 1
+  for (const m of missioni.elenco) {
+    const dove = 'missioni.json, "' + m.id + '"'
+    if (nomi.has(m.id)) e.push(dove + ' è scritta due volte')
+    nomi.add(m.id)
+    if (m.fase !== fase) e.push(dove + ' è della fase ' + m.fase + ' ma arriva durante la ' + fase)
+    if ([m.vuole, m.compra, m.lotto].filter(Boolean).length !== 1) e.push(dove + ' deve chiedere una cosa sola fra vuole, compra e lotto')
+    materiali(dove, m.vuole)
+    for (const id of Object.keys(m.vuole || {})) if (roba[id] && !siFa(id)) e.push(dove + ': chiede "' + id + '", che a quel punto non si può ancora fare')
+    if (m.lotto && !lotti.includes(m.lotto)) e.push(dove + ': il terreno "' + m.lotto + '" non esiste')
+    if (m.compra) {
+      if (!mezzi[m.compra]) e.push(dove + ': il mezzo "' + m.compra + '" non esiste')
+      else if (mezzi[m.compra].fase !== ++fase) e.push(dove + ': il mezzo "' + m.compra + '" dovrebbe aprire la fase ' + fase)
     }
-    for (const id of Object.keys(t.vuole)) if (roba[id] && !siFa(id, t.era)) no('traguardo ' + t.id, 'chiede "' + id + '", che a quel punto non si puo\' ancora fare')
-    for (const s of t.sblocca) {
-      if (!edifici[s] && !ricette[s] && !natura.semi[s] && !ALTRI_SBLOCCHI.includes(s)) no('traguardo ' + t.id, 'sblocca "' + s + '", che non esiste')
-      aperti.add(s)
+    for (const s of m.sblocca) {
+      if (!edifici[s] && !natura.semi[s] && !ATTREZZI[s]) e.push(dove + ': sblocca "' + s + '", che non esiste')
+      sa.add(s)
     }
-    fatti.add(t.id)
   }
-  if (traguardi.ere.length !== traguardi.elenco.filter((t) => t.grande).length + 1) no('traguardi', 'le ere non sono una piu\' dei risvegli')
-  for (const giro of traguardi.fioriture.giri) {
-    controlla('fioriture', giro)
-    for (const id of Object.keys(giro)) if (roba[id] && !siFa(id, 9)) no('fioriture', 'chiedono "' + id + '", che non si puo\' fare')
-  }
-  return errori
+  if (fase !== fasi) e.push('missioni.json: le fasi sono ' + fasi + ' ma le missioni arrivano alla ' + fase)
+  for (const id of Object.keys(edifici)) if (!sa.has(id)) e.push('missioni.json: nessuna missione sblocca "' + id + '"')
+  for (const id of missioni.ordini.roba) if (!roba[id]) e.push('missioni.json, ordini: "' + id + '" non esiste')
+  return e
 }

@@ -117,15 +117,15 @@ export function creaEffetti() {
       copiaSchermo(g, p.sprite, x, y, (1 - 0.35 * k) * 0.9)
     }
     g.textAlign = 'center'
-    g.lineJoin = 'miter'
+    g.lineJoin = 'round'
     for (const p of scritte) {
       if (!p.vivo) continue
       const q = versoSchermo(p.x, p.y)
       const su = Math.min(1, p.t * 7)
       g.globalAlpha = Math.min(1, (1.1 - p.t) * 3)
-      g.font = '400 ' + Math.round((p.grande ? 36 : 24) * (0.6 + 0.4 * su)) + 'px "Jersey 10"'
+      g.font = '800 ' + Math.round((p.grande ? 26 : 18) * (0.6 + 0.4 * su)) + 'px Nunito'
       g.lineWidth = 5
-      g.strokeStyle = '#4a1f12'
+      g.strokeStyle = '#33413f'
       g.strokeText(p.testo, q.x, q.y - 22 * z - p.t * 26)
       g.fillStyle = p.col
       g.fillText(p.testo, q.x, q.y - 22 * z - p.t * 26)

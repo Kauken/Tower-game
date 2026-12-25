@@ -1,11 +1,9 @@
 import React from 'react'
 import { createRoot } from 'react-dom/client'
 import './ui/stile.css'
-import { mettiCornici } from './ui/cornici.js'
 import { trovaErrori } from './game/config.js'
 import App from './ui/App.jsx'
 
-mettiCornici()
 const radice = createRoot(document.getElementById('root'))
 const errori = trovaErrori()
 

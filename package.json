@@ -11,7 +11,7 @@
     "pagina": "node strumenti/pagina.mjs"
   },
   "dependencies": {
-    "@fontsource/jersey-10": "^5.3.1",
+    "@fontsource/nunito": "^5.3.1",
     "react": "^18.3.1",
     "react-dom": "^18.3.1"
   },

@@ -1,643 +1,466 @@
 // Le regole della valle. Qui non si disegna e non si tocca lo schermo: lo
 // stesso codice gira nel simulatore (strumenti/simula.mjs).
 //
-// La valle e' un elenco di celle. Una cella e' vuota (null) oppure ha dentro
-// una cosa sola: erba, albero, masso, vena, campo, edificio. Le cose larghe
-// stanno nella cella in alto a sinistra e segnano le altre come 'parte'.
-// Quello che si muove da solo sta in trasporti.js.
+// La valle e' un elenco di celle: null oppure albero, campo, vena, edificio.
+// Un edificio sta nella cella in alto a sinistra e segna le altre 'parte'.
+// I nastri stanno in trasporti.js, il mercato e i mezzi in mercato.js.
 
-import { valle, roba, natura, edifici, ricette, traguardi, LARGA, ALTA, indice, colonna, riga } from './config.js'
-import * as M from './trasporti.js'
+import { valle, natura, roba, edifici, missioni, LARGA, ALTA, indice, colonna, riga } from './config.js'
+import * as N from './trasporti.js'
+import * as M from './mercato.js'
 
-export const VERSIONE = 2
-export { indice, colonna, riga }
-const dentro = (c, r) => c >= 0 && r >= 0 && c < LARGA && r < ALTA
-const segno = (i) => valle.legenda[valle.mappa[riga(i)][colonna(i)]]
-export const acqua = (i) => segno(i) === 'acqua'
-export const regioneDi = (r) => valle.regioni.find((x) => r <= x.fino_riga)
-export const aperta = (p, i) => regioneDi(riga(i)).era <= p.era
-const fra = (a, b) => a + Math.random() * (b - a)
-export const ha = (p, id) => p.sblocchi.includes(id) || edifici[id]?.decoro <= p.era
+export const VERSIONE = 3
+const suolo = Array.from({ length: LARGA * ALTA }, (_, i) => valle.legenda[valle.mappa[riga(i)][colonna(i)]])
+const VIE = ['strada', 'binari', 'pista']
+export const via = (i) => (VIE.includes(suolo[i]) ? suolo[i] : null)
+export const lottoDi = (i) => valle.lotti.find((l) => colonna(i) >= l.da[0] && colonna(i) <= l.a[0] && riga(i) >= l.da[1] && riga(i) <= l.a[1])
+const LOTTI = suolo.map((_, i) => lottoDi(i))
+export const aperta = (p, i) => !LOTTI[i] || p.lotti.includes(LOTTI[i].id)
+export const ha = (p, id) => p.sblocchi.includes(id)
+export const quanti = (p, id) => p.roba[id] || 0
+export const forza = (o) => natura.livelli.forza[(o.liv || 1) - 1]
+export const racconta = (p, tipo, altro) => p.eventi.push({ tipo, ...altro })
+const nome = (id) => roba[id].nome.toLowerCase()
+const no = (p, testo, i) => (racconta(p, 'nota', { testo, i }), false)
 
 export function creaPartita() {
   const p = {
-    versione: VERSIONE, era: 1, tempo: 0, roba: {}, sblocchi: [], fatti: [], consegne: {}, celle: [],
-    folletto: null, prossimoFolletto: natura.folletto.ogni_s[0], visti: [], raccolti: 0, nastri: [], coperte: {}, fioriture: 0, eventi: []
+    versione: VERSIONE, fase: 1, monete: 0, tempo: 0, roba: {}, visti: [], sblocchi: [...missioni.inizio], missione: 0, fatto: {}, ordine: null, consegnati: 0,
+    lotti: valle.lotti.filter((l) => !l.prezzo && l.fase === 1).map((l) => l.id), celle: [], nastri: [], prossimo: 1, vendi: {}, mezzi: [], eventi: []
   }
-  for (let i = 0; i < LARGA * ALTA; i++) p.celle.push(nasce(i))
-  for (let i = 0; i < LARGA * ALTA; i++) {
-    const s = segno(i)
-    if ((s === 'casa' || s === 'grande') && !p.celle[i]) occupa(p, i, { t: s, lato: s === 'casa' ? 2 : 3 })
-  }
+  suolo.forEach((s, i) => {
+    p.celle[i] ??= null
+    if (s === 'tondo' || s === 'pino') p.celle[i] = { t: 'albero', specie: s, vita: natura.albero.colpi, cresce: 1 }
+    else if (s === 'vena') p.celle[i] = { t: 'vena', vita: natura.vena.colpi }
+    else if (s === 'casa') occupa(p, i, { t: 'casa', lato: 3 })
+    else if (s === 'mercato') occupa(p, i, { t: 'edificio', id: 'magazzino', lato: 3, fisso: true, liv: 1, dentro: {}, fuori: {}, speso: 0 })
+  })
+  M.arriva(p, 'carretto')
+  riordina(p)
   return p
 }
-
-function nasce(i) {
-  const s = segno(i)
-  if (s === 'erba') return { t: 'erba', alta: true, fra: 0 }
-  if (s === 'quercia' || s === 'pino' || s === 'ciliegio') return { t: 'albero', specie: s, vita: natura.albero.colpi, cresce: 1 }
-  if (s === 'masso') return { t: 'masso', vita: natura.masso.colpi }
-  if (natura.vene[s]) return { t: 'vena', id: s, vita: natura.vene[s].colpi }
-  if (s === 'cristallo') return { t: 'cristallo', carica: 1 }
-  return null
-}
-
 function occupa(p, i, cosa) {
   for (let r = 0; r < cosa.lato; r++) for (let c = 0; c < cosa.lato; c++) p.celle[i + r * LARGA + c] = { t: 'parte', di: i }
   p.celle[i] = cosa
 }
-
-// Le celle dove passa un nastro (1) o il giro della mietitrice (2).
-export function segnaCoperte(p) {
-  p.coperte = {}
-  for (const o of p.celle) if (o?.giro) for (const i of o.giro) p.coperte[i] = 2
-  for (const n of p.nastri) for (const i of n.via) p.coperte[i] = 1
+// Elenchi pronti, rifatti solo quando cambia qualcosa sulla mappa.
+export function riordina(p) {
+  p.case = []
+  p.bagna = new Set()
+  p.celle.forEach((o, i) => o?.t === 'edificio' && p.case.push(i))
+  for (const i of p.case) if (p.celle[i].id === 'irrigatore') for (const j of quadrato(i, 1, edifici.irrigatore.raggio)) p.bagna.add(j)
+  N.segna(p)
+  p.disegno = (p.disegno || 0) + 1
 }
-
+// Tutte le celle entro `r` da un edificio largo `lato`, senza le sue.
+export function quadrato(i, lato, r) {
+  const v = []
+  const c0 = colonna(i)
+  const r0 = riga(i)
+  for (let y = r0 - r; y < r0 + lato + r; y++) for (let x = c0 - r; x < c0 + lato + r; x++) {
+    if (x < 0 || y < 0 || x >= LARGA || y >= ALTA || (x >= c0 && x < c0 + lato && y >= r0 && y < r0 + lato)) continue
+    v.push(indice(x, y))
+  }
+  return v
+}
+// La strada del trattore: un giro stretto, poi uno piu' largo, e da capo.
+export function giroDi(i, lato, raggio) {
+  const v = []
+  for (let k = 1; k <= raggio; k++) {
+    const [a, b] = [colonna(i) - k, riga(i) - k]
+    const n = lato + 2 * k - 1
+    for (let q = 0; q < n; q++) v.push([a + q, b])
+    for (let q = 0; q < n; q++) v.push([a + n, b + q])
+    for (let q = 0; q < n; q++) v.push([a + n - q, b + n])
+    for (let q = 0; q < n; q++) v.push([a, b + n - q])
+  }
+  return v.filter(([x, y]) => x >= 0 && y >= 0 && x < LARGA && y < ALTA).map(([x, y]) => indice(x, y)).filter((j) => !via(j))
+}
 export const ancora = (p, i) => (p.celle[i]?.t === 'parte' ? p.celle[i].di : i)
 export const cosaIn = (p, i) => p.celle[ancora(p, i)]
-export const racconta = (p, tipo, dati) => p.eventi.push({ tipo, ...dati })
+export const libera = (p, i) => !p.celle[i] && !via(i) && aperta(p, i) && !p.coperte[i]
 
-// ---------------------------------------------------------------- il paniere
-
-// Contati una volta e tenuti da parte: li chiede ogni nastro a ogni passo.
-const contati = new WeakMap()
-export const posti = (p) => {
-  let n = contati.get(p)
-  if (n === undefined) {
-    n = traguardi.paniere
-    for (const o of p.celle) if (o?.t === 'edificio' && edifici[o.id].posti) n += edifici[o.id].posti
-    contati.set(p, n)
-  }
-  return n
-}
-export const quanti = (p, id) => p.roba[id] || 0
-export const spazio = (p, id) => (roba[id].senza_limite ? 1e9 : Math.max(0, posti(p) - quanti(p, id)))
-
-// muto: e' arrivato da solo, non serve farlo volare nel paniere.
+// ------------------------------------------------------------ le scorte
+export const tetto = (p) => natura.scorte.per_fase[p.fase - 1]
+export const spazio = (p, id) => tetto(p) - quanti(p, id) - (p.inArrivo?.[id] || 0)
 export function metti(p, id, n, i, muto) {
-  const entra = Math.min(n, spazio(p, id))
-  if (entra > 0) {
-    p.roba[id] = quanti(p, id) + entra
-    if (!p.visti.includes(id)) p.visti.push(id)
-    racconta(p, muto ? 'arrivato' : 'preso', { id, n: entra, i })
-  }
-  return entra
-}
-const pieno = (p, id, i) => {
-  if (spazio(p, id) > 0) return false
-  racconta(p, 'pieno', { id, i })
-  return true
-}
-export const bastano = (p, costo) => Object.entries(costo).every(([id, n]) => quanti(p, id) >= n)
-const paga = (p, costo) => {
-  for (const [id, n] of Object.entries(costo)) p.roba[id] -= n
+  const q = Math.min(n, Math.max(0, spazio(p, id)))
+  if (q <= 0) return 0
+  p.roba[id] = quanti(p, id) + q
+  if (!p.visti.includes(id)) p.visti.push(id)
+  if (!muto) racconta(p, 'preso', { id, n: q, i })
+  return q
 }
 
-// ------------------------------------------------------------------ il dito
-
-// Quale gesto comincia chi appoggia il dito qui? Quello che hai in mano vale
-// solo dove ha senso; altrove il dito fa quello che la cosa chiede. Se la
-// risposta e' null, il dito sposta la vista.
+// ------------------------------------------------------------- il dito
+// Che gesto comincia toccando questa cella, con questa cosa in mano.
 export function gestoPer(p, i, mano) {
   if (!aperta(p, i)) return null
   const o = cosaIn(p, i)
-  if (p.coperte[i] === 1) return null
-  if (mano.tipo === 'zappa' && !o && !acqua(i)) return 'zappa'
-  if (mano.tipo === 'zappa' && o?.t === 'erba') return 'zappa'
-  if (mano.tipo === 'zappa' && o?.t === 'campo') return 'spiana'
-  if (mano.tipo === 'seme' && o?.t === 'campo' && !o.seme) return 'semina'
-  if (mano.tipo === 'ghianda' && piantabile(p, i)) return 'pianta'
-  if (!o) return null
-  if (o.t === 'erba') return o.alta ? 'falcia' : null
-  if (o.t === 'albero') return o.cresce >= 1 ? 'colpisci' : null
-  if (o.t === 'masso' || o.t === 'vena') return 'colpisci'
-  if (o.t === 'cristallo') return 'cogli'
-  if (o.t === 'campo') return o.seme ? 'cura' : null
-  if (o.t === 'edificio') return ricettaDi(o) ? 'servi' : 'apri'
-  if (o.t === 'grande' || o.t === 'casa') return 'apri'
+  if (!o) {
+    if (!libera(p, i)) return null
+    if (mano.tipo === 'zappa') return 'zappa'
+    if (mano.tipo === 'seme' && (mano.id === 'alberello' || ha(p, 'seminatrice'))) return 'semina'
+    return null
+  }
+  if (o.t === 'campo') return o.seme ? 'cura' : mano.tipo === 'seme' && mano.id !== 'alberello' ? 'semina' : 'vuoto'
+  if (o.t === 'albero' || o.t === 'vena') return 'colpisci'
+  if (o.t === 'edificio') return o.id === 'magazzino' || o.id === 'irrigatore' ? 'apri' : 'servi'
   return null
 }
-// mia: la costruzione che si sta spostando non fa ingombro a se stessa.
-const libera = (p, i, mia) => !acqua(i) && p.coperte[i] !== 1 && (!p.celle[i] || (p.celle[i].t === 'erba' && !p.celle[i].alta) || (mia !== undefined && ancora(p, i) === mia))
-const piantabile = (p, i) => libera(p, i) && !p.coperte[i] && aperta(p, i)
-
-// La ricetta di una macchina. La trivella e l'officina ce l'hanno a seconda di
-// dove stanno o di cosa gli hai chiesto: si preparano una volta sola.
-const speciali = {}
-export function ricettaDi(o) {
-  const e = edifici[o.id]
-  if (!e) return null
-  if (e.ricetta) return e.ricetta
-  if (o.scava) return (speciali[o.scava] ||= { dentro: {}, fuori: { [o.scava]: 1 }, s: e.scava_s })
-  if (o.fa) return (speciali['banco_' + o.fa] ||= { ...ricette[o.fa], s: ricette[o.fa].s * e.officina })
-  return null
+export const maturo = (o) => o?.t === 'campo' && !!o.seme && o.cresce >= 1
+export const assetato = (o) => o?.t === 'campo' && !!o.seme && !o.acqua
+const semina = (p, i, id) => {
+  p.celle[i] = { t: 'campo', seme: id, cresce: 0, acqua: p.bagna.has(i) }
 }
-
-// Applica il gesto a una cella. Dice se ha fatto qualcosa.
+// Fa davvero la cosa. Risponde vero se e' successo qualcosa.
 export function applica(p, gesto, i, mano) {
   if (!aperta(p, i)) return false
-  const a = ancora(p, i)
-  const o = p.celle[a]
-  if (gesto === 'falcia') return o?.t === 'erba' && o.alta && falcia(p, i, o)
-  if (gesto === 'colpisci') return !!o && ((o.t === 'albero' && o.cresce >= 1) || o.t === 'masso' || o.t === 'vena') && colpisci(p, i, o)
-  if (gesto === 'cura') return o?.t === 'campo' && !!o.seme && cura(p, i, o, mano)
-  if (gesto === 'servi') return o?.t === 'edificio' && !!ricettaDi(o) && servi(p, a, o)
-  if (gesto === 'cogli') return o?.t === 'cristallo' && cogli(p, i, o)
+  const o = cosaIn(p, i)
   if (gesto === 'zappa') {
-    if (o?.t === 'erba' && o.alta) {
-      racconta(p, 'falciato', { i })
-      for (const [id, n] of Object.entries(natura.erba.da)) metti(p, id, n, i)
-    } else if (!libera(p, i)) return false
-    p.celle[i] = { t: 'campo', seme: null, cresce: 0, acqua: false, bevuto: 0 }
-    racconta(p, 'zappato', { i })
-    return true
-  }
-  if (gesto === 'spiana') {
-    if (o?.t !== 'campo') return false
-    if (o.seme && o.cresce >= 1) metti(p, o.seme, natura.semi[o.seme].resa, i)
-    p.celle[i] = null
+    if (o || !libera(p, i)) return false
+    p.celle[i] = { t: 'campo', seme: null, cresce: 0 }
     racconta(p, 'zappato', { i })
     return true
   }
   if (gesto === 'semina') {
-    if (o?.t !== 'campo' || o.seme) return false
-    semina(o, mano.id)
-    racconta(p, 'seminato', { i })
+    if (mano.tipo !== 'seme') return false
+    if (mano.id === 'alberello') {
+      if (o || !libera(p, i)) return false
+      p.celle[i] = { t: 'albero', specie: 'tondo', vita: natura.albero.colpi, cresce: 0 }
+    } else {
+      if (o ? o.t !== 'campo' || o.seme : !ha(p, 'seminatrice') || !libera(p, i)) return false
+      semina(p, i, mano.id)
+    }
+    racconta(p, 'seminato', { i, id: mano.id })
     return true
   }
-  if (gesto === 'pianta') {
-    if (!piantabile(p, i) || quanti(p, 'ghianda') < 1) return false
-    p.roba.ghianda--
-    p.piantato = true
-    const specie = ['quercia', 'quercia', 'ciliegio', 'pino'][(Math.random() * 4) | 0]
-    p.celle[i] = { t: 'albero', specie, vita: natura.albero.colpi, cresce: 0 }
-    racconta(p, 'seminato', { i })
+  if (gesto === 'cura') {
+    if (maturo(o)) {
+      const id = o.seme
+      if (!metti(p, id, natura.semi[id].resa, i)) return no(p, 'Il magazzino è pieno di ' + nome(id) + ': manda un carico', i)
+      p.celle[i] = { t: 'campo', seme: null, cresce: 0 }
+      racconta(p, 'raccolto', { i, id })
+      return true
+    }
+    if (!assetato(o)) return false
+    o.acqua = true
+    racconta(p, 'bagnato', { i })
     return true
   }
-  return false
-}
-
-export const semina = (o, id) => Object.assign(o, { seme: id, cresce: 0, acqua: false, bevuto: 0 })
-
-export function cogli(p, i, o, muto) {
-  if (!(o.carica >= 1)) return false
-  if (!muto && pieno(p, 'cristallo', i)) return false
-  o.carica = 0
-  racconta(p, 'colto', { i, muto })
-  for (const [id, n] of Object.entries(natura.cristallo.da)) metti(p, id, n, i, muto)
-  return true
-}
-
-export function falcia(p, i, o, muto) {
-  if (!muto && pieno(p, 'fibra', i)) return false
-  o.alta = false
-  o.fra = fra(...natura.erba.ricresce_s)
-  racconta(p, 'falciato', { i, muto })
-  for (const [id, n] of Object.entries(natura.erba.da)) metti(p, id, n, i, muto)
-  return true
-}
-
-function colpisci(p, i, o) {
-  const def = o.t === 'albero' ? natura.albero : o.t === 'masso' ? natura.masso : natura.vene[o.id]
-  if (def.chiusa) {
-    racconta(p, 'nota', { testo: def.chiusa, i })
+  if (gesto === 'colpisci') {
+    if (o?.t === 'albero') {
+      if (o.cresce < 1) return false
+      if (spazio(p, 'legno') <= 0) return no(p, 'Il magazzino è pieno di legno: manda un carico', i)
+      o.vita--
+      racconta(p, 'colpo', { i, su: 'albero' })
+      if (o.vita <= 0) {
+        p.celle[i] = null
+        racconta(p, 'caduto', { i, specie: o.specie })
+        metti(p, 'legno', natura.albero.legno, i)
+      }
+      return true
+    }
+    if (o?.t === 'vena') {
+      if (spazio(p, 'rame') <= 0) return no(p, 'Il magazzino è pieno di rame: manda un carico', i)
+      o.vita--
+      racconta(p, 'colpo', { i, su: 'vena' })
+      if (o.vita <= 0) {
+        o.vita = natura.vena.colpi
+        metti(p, 'rame', natura.vena.resa, i)
+      }
+      return true
+    }
     return false
   }
-  if (pieno(p, Object.keys(def.da)[0], i)) return false
-  o.vita -= natura.attrezzi.colpo[ha(p, 'ascia2') ? 1 : 0]
-  racconta(p, 'colpo', { i, su: o.t, specie: o.specie || o.id })
-  if (o.vita > 0) return true
-  for (const [id, n] of Object.entries(def.da)) metti(p, id, n, i)
-  if (o.t === 'vena') {
-    o.vita = def.colpi
-    return true
-  }
-  if (o.t === 'albero' && Math.random() < natura.albero.ghianda_in_piu) metti(p, 'ghianda', 1, i)
-  p.celle[i] = null
-  racconta(p, 'caduto', { i, su: o.t, specie: o.specie })
-  return true
+  return gesto === 'servi' && o?.t === 'edificio' ? servi(p, ancora(p, i)) : false
 }
-
-export const assetato = (o) => !o.acqua && o.cresce < 1 && (o.bevuto === 0 || o.cresce >= natura.sete_a)
-const bagna = (o) => {
-  o.acqua = true
-  o.bevuto++
-}
-
-function cura(p, i, o, mano) {
-  if (o.cresce >= 1) {
-    const id = o.seme
-    // A paniere pieno il campo si libera lo stesso: se restasse occupato, un
-    // orto tutto maturo della verdura sbagliata bloccherebbe la valle.
-    if (spazio(p, id) <= 0) racconta(p, 'avanzo', { id, i })
-    p.raccolti++
-    racconta(p, 'raccolto', { i, id })
-    metti(p, id, natura.semi[id].resa, i)
-    // Con la sacca il campo si risemina da solo: con quello che hai in mano, o con lo stesso di prima.
-    semina(o, ha(p, 'sacca') ? (mano?.tipo === 'seme' ? mano.id : id) : null)
-    return true
-  }
-  if (!assetato(o)) return false
-  bagna(o)
-  racconta(p, 'bagnato', { i })
-  return true
-}
-
-// Il premio della passata lunga: ogni tot raccolti senza staccare il dito.
-export function premioPassata(p, id, i) {
-  if (metti(p, id, natura.passata.premio, i)) racconta(p, 'passata', { id, i })
-}
-
-// Riempie una macchina e ne svuota il cassetto senza fare rumore.
-export function rifornisci(p, o, riserva) {
-  const q = ricettaDi(o)
-  if (!q) return false
+// Passare il dito su una macchina: prende il fatto, mette quello che manca,
+// e se non c'e' altro da fare le da' una spinta.
+function servi(p, i) {
+  const o = p.celle[i]
+  const d = edifici[o.id]
   let fatto = false
-  for (const id in q.fuori) {
-    const n = Math.min(o.fuori[id] || 0, spazio(p, id))
-    if (n > 0) {
-      o.fuori[id] -= n
-      metti(p, id, n, null, true)
-      fatto = true
-    }
+  for (const id in o.fuori) if (o.fuori[id] > 0 && !p.nastri.some((n) => n.da === i)) {
+    const n = metti(p, id, o.fuori[id], i)
+    o.fuori[id] -= n
+    if (n) fatto = true
   }
-  for (const id in q.dentro) {
-    const n = Math.min(edifici[o.id].capienza - (o.dentro[id] || 0), quanti(p, id) - riserva)
-    if (n > 0) {
-      p.roba[id] -= n
-      o.dentro[id] = (o.dentro[id] || 0) + n
-      fatto = true
+  for (const id in d.dentro) {
+    const n = Math.min(quanti(p, id), entra(p, i, id))
+    if (n <= 0) continue
+    p.roba[id] -= n
+    o.dentro[id] = (o.dentro[id] || 0) + n
+    fatto = true
+    racconta(p, 'versato', { i, id, n })
+  }
+  if (d.passo_s ? !o.pieno : lavora(o)) {
+    if (!(o.spinta > natura.mani.spinta_s / 2)) {
+      o.spinta = natura.mani.spinta_s
+      racconta(p, 'spinta', { i })
     }
+    return true
+  }
+  if (!fatto) {
+    const f = fermo(p, i)
+    racconta(p, 'fermo', { i, testo: f?.testo })
   }
   return fatto
 }
 
-// Cosa manca a una macchina ferma, detto con parole.
-export function perche(p, i, o) {
-  const q = ricettaDi(o)
-  if (edifici[o.id].officina && !o.fa) return 'Scegli cosa deve fabbricare'
-  if (o.ferma) return 'L\'hai fermata tu'
-  if (!q) return ''
-  if (o.stato === 'lavora') return 'Sta lavorando'
-  if (o.stato === 'piena') return 'È piena: ritira quello che ha fatto'
-  if (o.stato === 'solo') return 'Vuole lavanda qui vicino'
-  const manca = Object.keys(q.dentro).filter((id) => !(o.dentro[id] >= q.dentro[id]))
-  return manca.length ? 'Le serve: ' + manca.map((id) => roba[id].nome.toLowerCase()).join(', ') : 'Sta per partire'
+// ------------------------------------------------------------ gli edifici
+export const cicli = (o, d, quale, id) => d[quale][id] * forza(o) * natura.scorte['cicli_' + quale]
+export const entra = (p, i, id) => {
+  const o = p.celle[i]
+  return Math.floor(cicli(o, edifici[o.id], 'dentro', id) - (o.dentro[id] || 0) - (o.inArrivo?.[id] || 0))
 }
-
-// Un tocco su una macchina: prende quello che ha fatto e la riempie.
-function servi(p, i, o) {
-  const e = edifici[o.id]
-  const q = ricettaDi(o)
-  let fatto = false
-  for (const id of Object.keys(q.fuori)) {
-    const n = Math.min(o.fuori[id] || 0, spazio(p, id))
-    if (n > 0) {
-      o.fuori[id] -= n
-      metti(p, id, n, i)
-      fatto = true
-    } else if (o.fuori[id] > 0) pieno(p, id, i)
-  }
-  for (const id of Object.keys(q.dentro)) {
-    const n = Math.min(e.capienza - (o.dentro[id] || 0), quanti(p, id))
-    if (n > 0) {
-      p.roba[id] -= n
-      o.dentro[id] = (o.dentro[id] || 0) + n
-      racconta(p, 'versato', { id, n, i })
-      fatto = true
-    }
-  }
-  if (!fatto) racconta(p, 'nota', { testo: e.nome + '. ' + perche(p, i, o), i })
-  return fatto
+export const lavora = (o) => o.t !== undefined && o.gira > 0
+export const quantiEdifici = (p, id) => p.case.filter((i) => p.celle[i].id === id && !p.celle[i].fisso).length
+export const prezzoDi = (p, id) => Math.round((edifici[id].prezzo * Math.pow(natura.copie.rincaro, quantiEdifici(p, id))) / 5) * 5
+export const siMigliora = (o) => !!(edifici[o.id].fuori || edifici[o.id].passo_s)
+export const prezzoLivello = (p, i) => {
+  const o = p.celle[i]
+  return siMigliora(o) && o.liv < natura.livelli.forza.length ? edifici[o.id].prezzo * natura.livelli.prezzo[o.liv] : 0
 }
+export const livelloMassimo = (p) => natura.livelli.massimo_per_fase[p.fase - 1]
 
-// --------------------------------------------------------------- costruire
-
-export function forza(p) {
-  let data = 0
-  let usata = 0
-  for (const o of p.celle) {
-    if (o?.t !== 'edificio') continue
-    data += edifici[o.id].forza || 0
-    usata += edifici[o.id].usa || 0
+// Perche' qui non ci sta? Null se ci sta.
+export function nonCiSta(p, id, c, r, tranne = -1) {
+  const d = edifici[id]
+  const l = d.lato
+  if (c < 0 || r < 0 || c + l > LARGA || r + l > ALTA) return 'Qui finisce la valle'
+  for (let y = r; y < r + l; y++) for (let x = c; x < c + l; x++) {
+    const i = indice(x, y)
+    if (!aperta(p, i)) return 'Questo terreno non è ancora tuo'
+    if (via(i)) return 'Qui passano i mezzi'
+    const a = ancora(p, i)
+    if (a === tranne) continue
+    if (p.coperte[i]) return 'Qui passa un nastro'
+    const o = p.celle[a]
+    if (o?.t === 'vena') return 'Qui c\'è la roccia'
+    if (o?.lato) return 'Qui c\'è già qualcosa'
   }
-  return { data, usata }
-}
-
-export function divieto(p, id) {
-  const e = edifici[id]
-  if (e.massimo && p.celle.filter((o) => o?.t === 'edificio' && o.id === id).length >= e.massimo) return 'Ne basta uno'
-  if (!bastano(p, e.costo)) return 'Ti manca: ' + Object.entries(e.costo).filter(([k, n]) => quanti(p, k) < n).map(([k, n]) => n - quanti(p, k) + ' ' + roba[k].nome.toLowerCase()).join(', ')
-  if (e.usa) {
-    const f = forza(p)
-    if (f.data - f.usata < e.usa) return 'Non basta la forza: serve un\'altra ruota' + (ha(p, 'caldaia') ? ' o una caldaia' : '')
+  // un passo di respiro intorno: ci passano i nastri
+  if (l > 1) for (const i of quadrato(indice(c, r), l, 1)) {
+    const a = ancora(p, i)
+    if (a !== tranne && p.celle[a]?.lato > 1) return 'Lascia un passo libero, per i nastri'
   }
+  if (d.vena && !quadrato(indice(c, r), l, 1).some((i) => p.celle[i]?.t === 'vena')) return 'La trivella va accanto al rame'
   return null
 }
-
-// Il contorno di una costruzione, cella per cella.
-function* bordo(i, lato) {
-  const c0 = colonna(i)
-  const r0 = riga(i)
-  for (let k = 0; k < lato; k++) for (const [c, r] of [[c0 - 1, r0 + k], [c0 + lato, r0 + k], [c0 + k, r0 - 1], [c0 + k, r0 + lato]]) if (dentro(c, r)) yield indice(c, r)
-}
-const venaAccanto = (p, i, lato) => {
-  let trovata = null
-  for (const j of bordo(i, lato)) if (p.celle[j]?.t === 'vena' && (!trovata || p.celle[j].id === 'vena_rame')) trovata = p.celle[j].id
-  return trovata
-}
-export function siMette(p, id, i, mia) {
-  const { lato, riva, accanto } = edifici[id]
-  const c0 = colonna(i)
-  const r0 = riga(i)
-  if (!dentro(c0, r0) || !dentro(c0 + lato - 1, r0 + lato - 1)) return false
-  for (let r = r0; r < r0 + lato; r++) for (let c = c0; c < c0 + lato; c++) {
-    const j = indice(c, r)
-    // l'erba alta si falcia da sola quando ci si costruisce sopra
-    if ((!libera(p, j, mia) && p.celle[j]?.t !== 'erba') || p.coperte[j] || !aperta(p, j)) return false
+// Il posto buono piu' vicino al punto toccato (c, r sono il centro).
+export function postoVicino(p, id, c, r, tranne = -1, lontano = 2.6) {
+  const l = edifici[id].lato
+  let scelto = -1
+  let d0 = lontano
+  for (let y = Math.floor(r - l / 2 - lontano); y <= r - l / 2 + lontano + 1; y++) for (let x = Math.floor(c - l / 2 - lontano); x <= c - l / 2 + lontano + 1; x++) {
+    const d = Math.hypot(x + l / 2 - c, y + l / 2 - r)
+    if (d >= d0 || nonCiSta(p, id, x, y, tranne)) continue
+    d0 = d
+    scelto = indice(x, y)
   }
-  if (accanto) return !!venaAccanto(p, i, lato)
-  if (!riva) return true
-  for (const j of bordo(i, lato)) if (acqua(j)) return true
-  return false
+  return scelto
 }
-
-// Il dito non e' preciso: si prende il posto buono piu' vicino a dove tocca.
-export function postoVicino(p, id, x, y, mia) {
-  const lato = edifici[id].lato
-  let meglio = -1
-  let d0 = 1.7
-  for (let r = Math.floor(y - lato - 1); r <= y + 1; r++) for (let c = Math.floor(x - lato - 1); c <= x + 1; c++) {
-    const d = Math.hypot(c + lato / 2 - x, r + lato / 2 - y)
-    if (d < d0 && dentro(c, r) && siMette(p, id, indice(c, r), mia)) {
-      d0 = d
-      meglio = indice(c, r)
-    }
-  }
-  return meglio
+export const divieto = (p, id) => (!ha(p, id) ? 'Non sai ancora costruirlo' : p.monete < prezzoDi(p, id) ? 'Servono ' + prezzoDi(p, id) + ' monete, ne hai ' + Math.floor(p.monete) : null)
+// Quello che c'era sotto non va perso: l'albero da' legno, il campo il raccolto.
+export function sgombra(p, i) {
+  const o = p.celle[i]
+  if (o?.t === 'albero' && o.cresce >= 1) metti(p, 'legno', natura.albero.legno, i, true)
+  if (maturo(o)) metti(p, o.seme, natura.semi[o.seme].resa, i, true)
+  if (o?.t === 'albero' || o?.t === 'campo') p.celle[i] = null
 }
-
-export function costruisci(p, id, i) {
-  if (divieto(p, id) || !siMette(p, id, i)) return false
-  paga(p, edifici[id].costo)
-  const o = { t: 'edificio', id, lato: edifici[id].lato, dentro: {}, fuori: {}, fatto: 0, stato: 'vuota' }
-  if (edifici[id].accanto) o.scava = Object.keys(natura.vene[venaAccanto(p, i, o.lato)].da)[0]
+const posa = (p, i, o) => {
+  for (let y = 0; y < o.lato; y++) for (let x = 0; x < o.lato; x++) sgombra(p, i + y * LARGA + x)
   occupa(p, i, o)
-  contati.delete(p)
+  riordina(p)
+}
+export function costruisci(p, id, i) {
+  if (divieto(p, id) || nonCiSta(p, id, colonna(i), riga(i))) return false
+  const n = prezzoDi(p, id)
+  const d = edifici[id]
+  p.monete -= n
+  const o = { t: 'edificio', id, lato: d.lato, liv: 1, dentro: {}, fuori: {}, speso: n }
+  if (d.fuori) Object.assign(o, { gira: 0, fermo: 0 })
+  if (d.passo_s) Object.assign(o, { passo: 0, avanti: 0, seme: d.semi ? d.semi.find((s) => s === 'grano' && ha(p, s)) || d.semi[0] : 'alberello' })
+  posa(p, i, o)
   racconta(p, 'costruito', { i, id })
   return true
 }
-
-// Chi puntava a questa costruzione adesso punta a quella nuova, o a niente.
-function stacca(p, a, nuova) {
-  M.togliNastri(p, (n) => n.da === a || n.a === a)
-  for (const o of p.celle) if (o?.tappe) o.tappe = o.tappe.map((x) => (x === a ? nuova : x)).filter((x) => x >= 0)
-}
-
-// Spostare porta con se' tutto quello che c'e' dentro.
-export function sposta(p, a, i) {
-  const o = p.celle[a]
-  if (o?.t !== 'edificio' || !siMette(p, o.id, i, a)) return false
-  if (a === i) return true
-  for (let k = 0; k < p.celle.length; k++) if (p.celle[k]?.di === a) p.celle[k] = null
-  p.celle[a] = null
-  if (edifici[o.id].accanto) {
-    const scava = Object.keys(natura.vene[venaAccanto(p, i, o.lato)].da)[0]
-    if (scava !== o.scava) for (const [id, n] of Object.entries(o.fuori)) p.roba[id] = quanti(p, id) + n
-    if (scava !== o.scava) o.fuori = {}
-    o.scava = scava
-  }
-  delete o.g
-  delete o.d
-  occupa(p, i, o)
-  stacca(p, a, i)
-  racconta(p, 'costruito', { i, id: o.id })
-  return true
-}
-
-// Cosa fabbrica l'officina. Quello che aveva dentro torna nel paniere.
-export function scegliLavoro(p, i, id) {
+function togli(p, i) {
   const o = p.celle[i]
-  if (o.fa === id) return
-  for (const mucchio of [o.dentro, o.fuori]) for (const [k, n] of Object.entries(mucchio)) p.roba[k] = quanti(p, k) + n
-  Object.assign(o, { fa: id, dentro: {}, fuori: {}, fatto: 0 })
-  M.togliNastri(p, (n) => (n.da === i || n.a === i) && M.nonSiCollega({ ...p, nastri: [] }, n.da, n.a))
+  for (let y = 0; y < o.lato; y++) for (let x = 0; x < o.lato; x++) p.celle[i + y * LARGA + x] = null
+  return o
 }
-
-// Smontare rende tutto: spostare una cosa non deve mai costare.
+// Smontare ridà tutto: i soldi, le migliorie e quello che c'era dentro.
 export function smonta(p, i) {
-  const a = ancora(p, i)
-  const o = p.celle[a]
-  if (o?.t !== 'edificio') return false
-  const e = edifici[o.id]
-  if (e.forza) {
-    const f = forza(p)
-    if (f.data - e.forza < f.usata) {
-      racconta(p, 'nota', { testo: 'Le macchine hanno bisogno della sua forza', i: a })
-      return false
-    }
-  }
-  stacca(p, a, -1)
-  for (let k = 0; k < p.celle.length; k++) if (p.celle[k]?.di === a) p.celle[k] = null
-  p.celle[a] = null
-  contati.delete(p)
-  segnaCoperte(p)
-  for (const mucchio of [e.costo, o.dentro, o.fuori]) for (const [id, n] of Object.entries(mucchio)) p.roba[id] = quanti(p, id) + n
-  racconta(p, 'smontato', { i: a })
+  const o = p.celle[i]
+  if (o?.t !== 'edificio' || o.fisso) return false
+  N.togliNastri(p, (n) => n.da === i || n.a === i)
+  togli(p, i)
+  p.monete += o.speso
+  for (const m of [o.dentro, o.fuori]) for (const id in m) p.roba[id] = quanti(p, id) + m[id]
+  riordina(p)
+  racconta(p, 'smontato', { i, n: o.speso })
   return true
 }
-
-export function fabbrica(p, id) {
-  const r = ricette[id]
-  if (!ha(p, id) || !bastano(p, r.dentro) || spazio(p, id) < 1) return false
-  paga(p, r.dentro)
-  for (const [k, n] of Object.entries(r.fuori)) metti(p, k, n, null)
-  racconta(p, 'fabbricato', { id })
+// Spostando una macchina i suoi nastri si rifanno da soli.
+export function sposta(p, i, dove) {
+  const o = p.celle[i]
+  if (o?.t !== 'edificio' || nonCiSta(p, o.id, colonna(dove), riga(dove), i)) return false
+  const fili = p.nastri.filter((n) => n.da === i || n.a === i).map((n) => [n.da === i ? dove : n.da, n.a === i ? dove : n.a])
+  N.togliNastri(p, (n) => n.da === i || n.a === i)
+  togli(p, i)
+  posa(p, dove, o)
+  const persi = fili.filter(([da, a]) => N.posaNastro(p, da, a)).length
+  racconta(p, 'costruito', { i: dove, id: o.id })
+  if (persi) racconta(p, 'nota', { testo: persi > 1 ? persi + ' nastri non trovano più la strada: ricollegali' : 'Un nastro non trova più la strada: ricollegalo' })
   return true
 }
-
-// ---------------------------------------------------------------- traguardi
-
-// Finiti i traguardi l'Albero continua a fiorire, chiedendo ogni volta un po' di piu'.
-function fioritura(p) {
-  const F = traguardi.fioriture
-  const n = p.fioriture
-  const vuole = {}
-  for (const [id, q] of Object.entries(F.giri[n % F.giri.length])) vuole[id] = Math.round((q * (1 + F.cresce * n)) / 2) * 2
-  const premio = n < F.massimo ? 'Tutte le piante crescono il ' + Math.round(F.bonus * 100) + '% più in fretta' : 'Una fioritura in più sull\'Albero'
-  return { id: 'fioritura' + n, nome: F.nome + ' ' + (n + 1), testo: F.testo, vuole, sblocca: [], premio, dopo: [], fioritura: true }
+export function migliora(p, i) {
+  const o = p.celle[i]
+  const n = prezzoLivello(p, i)
+  if (!n || !ha(p, 'livelli')) return false
+  if (o.liv >= livelloMassimo(p)) return no(p, 'Il prossimo livello arriva con la prossima fase', i)
+  if (p.monete < n) return no(p, 'Servono ' + n + ' monete', i)
+  p.monete -= n
+  o.speso += n
+  o.liv++
+  racconta(p, 'migliorato', { i, liv: o.liv })
+  return true
 }
-export const spinta = (p) => 1 + traguardi.fioriture.bonus * Math.min(p.fioriture, traguardi.fioriture.massimo)
-export const attivi = (p) => {
-  const v = traguardi.elenco.filter((t) => !p.fatti.includes(t.id) && t.dopo.every((d) => p.fatti.includes(d)))
-  return v.length ? v : [fioritura(p)]
+export function compraLotto(p, id) {
+  const l = valle.lotti.find((x) => x.id === id)
+  if (!l || p.lotti.includes(id)) return false
+  if (l.fase > p.fase) return no(p, 'Questo terreno sarà in vendita più avanti')
+  if (p.monete < l.prezzo) return no(p, 'Servono ' + l.prezzo + ' monete, ne hai ' + Math.floor(p.monete))
+  p.monete -= l.prezzo
+  p.lotti.push(id)
+  p.disegno++
+  racconta(p, 'lotto', { id })
+  M.controlla(p)
+  return true
 }
-export const consegnato = (p, t, id) => p.consegne[t.id]?.[id] || 0
-
-export function consegna(p, idTraguardo) {
-  const t = attivi(p).find((x) => x.id === idTraguardo)
-  if (!t) return false
-  const c = (p.consegne[t.id] ||= {})
-  let dato = false
-  for (const [id, n] of Object.entries(t.vuole)) {
-    const k = Math.min(n - (c[id] || 0), quanti(p, id))
-    if (k <= 0) continue
-    p.roba[id] -= k
-    c[id] = (c[id] || 0) + k
-    dato = true
-    racconta(p, 'consegnato', { id, n: k })
-  }
-  if (Object.entries(t.vuole).every(([id, n]) => c[id] >= n)) {
-    if (t.fioritura) p.fioriture++
-    else p.fatti.push(t.id)
-    delete p.consegne[t.id]
-    for (const s of t.sblocca) if (!p.sblocchi.includes(s)) p.sblocchi.push(s)
-    if (t.grande) p.era++
-    racconta(p, t.grande ? 'era' : 'traguardo', { traguardo: t })
-  }
-  return dato
+// Che cosa manca a una macchina ferma: per il fumetto e per la scheda.
+export function fermo(p, i) {
+  const o = p.celle[i]
+  const d = edifici[o.id]
+  if (o.pieno) return { id: Object.keys(o.fuori).find((k) => o.fuori[k] > 0), pieno: true, muto: p.nastri.some((n) => n.da === i), testo: p.nastri.some((n) => n.da === i) ? 'Corre più della macchina dopo: migliora quella, o aggiungine un\'altra' : 'È piena: passaci sopra il dito per svuotarla' }
+  if (!d.fuori || lavora(o)) return null
+  for (const id in d.dentro) if ((o.dentro[id] || 0) < d.dentro[id] * forza(o)) return { id, testo: 'Manca: ' + nome(id) }
+  return null
 }
 
-// ----------------------------------------------------------- il tempo passa
-
+// --------------------------------------------------------------- il tempo
 export function passo(p, dt) {
   p.tempo += dt
-  const cresce = spinta(p)
-  for (let i = 0; i < p.celle.length; i++) {
-    const o = p.celle[i]
+  const { celle } = p
+  for (let i = 0; i < celle.length; i++) {
+    const o = celle[i]
     if (!o) continue
     if (o.t === 'campo') {
-      if (o.seme && o.cresce < 1 && o.acqua) {
-        const prima = o.cresce
-        o.cresce = Math.min(1, o.cresce + (dt * cresce) / natura.semi[o.seme].cresce_s)
-        if (o.bevuto === 1 && prima < natura.sete_a && o.cresce >= natura.sete_a) {
-          o.cresce = natura.sete_a
-          o.acqua = false
-        }
-        if (o.cresce >= 1) racconta(p, 'maturo', { i })
+      if (!o.seme || o.cresce >= 1) continue
+      if (!o.acqua) {
+        if (!p.bagna.has(i)) continue
+        o.acqua = true
+        if (p.tempo - (p.goccia || 0) > 0.4) racconta(p, 'spruzzo', { i, muto: !!(p.goccia = p.tempo) })
       }
-    } else if (o.t === 'albero') {
-      if (o.cresce < 1) o.cresce = Math.min(1, o.cresce + dt / natura.albero.cresce_s)
-    } else if (o.t === 'erba') {
-      if (!o.alta && (o.fra -= dt) <= 0) o.alta = true
-    } else if (o.t === 'cristallo') {
-      if (o.carica < 1) o.carica = Math.min(1, o.carica + dt / natura.cristallo.ricresce_s)
-    } else if (o.t === 'edificio') lavora(p, i, o, dt)
+      o.cresce = Math.min(1, o.cresce + dt / natura.semi[o.seme].cresce_s)
+    } else if (o.t === 'albero' && o.cresce < 1) o.cresce = Math.min(1, o.cresce + dt / natura.albero.cresce_s)
   }
-  M.muoviNastri(p, dt)
-  const F = natura.folletto
-  if (p.folletto) {
-    p.folletto.resta -= dt
-    if (p.folletto.resta <= 0) p.folletto = null
-  } else if ((p.prossimoFolletto -= dt) <= 0 && p.fatti.length > 1) {
-    p.prossimoFolletto = fra(...F.ogni_s)
-    p.folletto = { c: fra(2, 11), r: fra(22, 30), resta: F.resta_s }
+  for (const i of p.case) {
+    const o = celle[i]
+    const d = edifici[o.id]
+    if (o.spinta > 0) o.spinta -= dt
+    const t = dt * (o.spinta > 0 ? natura.mani.spinta_forza : 1)
+    if (d.fuori) macchina(p, i, o, d, t)
+    else if (d.passo_s) guida(p, i, o, d, t)
   }
+  N.muovi(p, dt)
+  M.muovi(p, dt)
 }
-
-function lavora(p, i, o, dt) {
-  const e = edifici[o.id]
-  if (e.annaffia) {
-    o.fatto += dt
-    if (o.fatto < 0.8) return
-    o.fatto = 0
-    const c0 = colonna(i)
-    const r0 = riga(i)
-    for (let r = r0 - 2; r <= r0 + 2; r++) for (let c = c0 - 2; c <= c0 + 2; c++) {
-      if (!dentro(c, r) || Math.hypot(c - c0, r - r0) > e.annaffia) continue
-      const x = p.celle[indice(c, r)]
-      if (x?.t === 'campo' && x.seme && assetato(x)) {
-        bagna(x)
-        racconta(p, 'spruzzo', { i, su: indice(c, r) })
-      }
-    }
+function macchina(p, i, o, d, dt) {
+  if (o.gira > 0) {
+    o.gira -= dt
+    o.fermo = 0
+    if (o.gira > 0) return
+    for (const id in d.fuori) o.fuori[id] = (o.fuori[id] || 0) + d.fuori[id] * o.lotto
+    racconta(p, 'prodotto', { i })
+  }
+  o.pieno = false
+  for (const id in d.fuori) if ((o.fuori[id] || 0) + d.fuori[id] * forza(o) > cicli(o, d, 'fuori', id)) o.pieno = true
+  for (const id in d.dentro) if ((o.dentro[id] || 0) < d.dentro[id] * forza(o)) {
+    o.fermo += dt
     return
   }
-  if (e.mietitrice) return M.muoviMietitrice(p, o, dt)
-  if (e.custode) return M.muoviCustode(p, i, o, dt)
-  if (e.dirigibile) return M.muoviDirigibile(p, i, o, dt)
-  const q = ricettaDi(o)
-  if (!q) return
-  if (o.ferma) {
-    o.stato = 'ferma'
-    return
-  }
-  const uscita = Object.keys(q.fuori)[0]
-  if ((o.fuori[uscita] || 0) + q.fuori[uscita] > e.capienza) o.stato = 'piena'
-  else if (!Object.entries(q.dentro).every(([id, n]) => o.dentro[id] >= n)) o.stato = 'vuota'
-  else if (e.vicino && !seminatoVicino(p, i, e.vicino)) o.stato = 'solo'
-  else {
-    o.stato = 'lavora'
-    o.fatto += dt / q.s
-    if (o.fatto >= 1) {
-      o.fatto = 0
-      for (const [id, n] of Object.entries(q.dentro)) o.dentro[id] -= n
-      for (const [id, n] of Object.entries(q.fuori)) o.fuori[id] = (o.fuori[id] || 0) + n
-      racconta(p, 'prodotto', { i, id: uscita })
+  if (o.pieno) return void (o.fermo += dt)
+  o.lotto = forza(o)
+  for (const id in d.dentro) o.dentro[id] -= d.dentro[id] * o.lotto
+  o.gira = d.ogni_s + Math.min(0, o.gira || 0)
+}
+// Trattore e boscaiolo: girano intorno alla rimessa e fanno quello che trovano.
+function guida(p, i, o, d, dt) {
+  const giro = (GIRI[i + o.id] ||= giroDi(i, d.lato, d.raggio))
+  o.passo %= giro.length
+  o.avanti += dt / d.passo_s
+  if (o.avanti < 1) return
+  const j = giro[(o.passo + 1) % giro.length]
+  const id = o.id === 'trattore' ? o.seme : 'legno'
+  const c = p.celle[j]
+  const pronto = o.id === 'trattore' ? maturo(c) : c?.t === 'albero' && c.cresce >= 1
+  o.pieno = false
+  if (pronto) {
+    const frutto = o.id === 'trattore' ? c.seme : 'legno'
+    const n = (o.id === 'trattore' ? natura.semi[frutto].resa : natura.albero.legno) * forza(o)
+    if ((o.fuori[frutto] || 0) + n > natura.scorte.cicli_fuori * 10 * forza(o)) {
+      o.pieno = true
+      o.avanti = 1
+      o.fermo = (o.fermo || 0) + dt
+      return
     }
+    o.fuori[frutto] = (o.fuori[frutto] || 0) + n
+    p.celle[j] = null
+    racconta(p, 'mietuto', { i: j, id: frutto })
   }
+  o.fermo = 0
+  o.avanti -= 1
+  o.passo = (o.passo + 1) % giro.length
+  const q = p.celle[j]
+  if (o.id === 'trattore') {
+    if (libera(p, j) || (q?.t === 'campo' && !q.seme)) {
+      semina(p, j, id)
+      p.celle[j].acqua = true
+    } else if (assetato(q)) q.acqua = true
+  } else if (libera(p, j) && (colonna(j) + 2 * riga(j) + colonna(i)) % 3 === 0) p.celle[j] = { t: 'albero', specie: 'pino', vita: natura.albero.colpi, cresce: 0 }
 }
-
-function seminatoVicino(p, i, { seme, raggio }) {
-  const c0 = colonna(i)
-  const r0 = riga(i)
-  for (let r = r0 - 3; r <= r0 + 3; r++) for (let c = c0 - 3; c <= c0 + 3; c++) {
-    if (dentro(c, r) && p.celle[indice(c, r)]?.seme === seme && Math.hypot(c - c0, r - r0) <= raggio) return true
-  }
-  return false
-}
-
-export function prendiFolletto(p) {
-  if (!p.folletto) return
-  const scelte = p.visti.filter((id) => id !== 'ghianda' && spazio(p, id) > 0)
-  const id = scelte[(Math.random() * scelte.length) | 0] || 'fibra'
-  p.folletto = null
-  metti(p, id, natura.folletto.regalo, null)
-  racconta(p, 'regalo', { id, n: natura.folletto.regalo })
-}
+const GIRI = {}
+export const giroDelTrattore = (p, i) => (GIRI[i + p.celle[i].id] ||= giroDi(i, p.celle[i].lato, edifici[p.celle[i].id].raggio))
 
 // ------------------------------------------------------------- salvataggio
-
-export const impacchetta = (p) => JSON.stringify({ ...p, eventi: [], folletto: null, salvatoIl: Date.now() })
-
-// La valle di prima era piu' bassa di otto righe, in cima. Le righe di casa
-// scendono di otto, quelle alte rinascono sulla mappa nuova.
-function daUno(p) {
-  const VECCHIE = 11
-  const GIU = 8
-  const celle = []
-  for (let i = 0; i < LARGA * ALTA; i++) celle.push(nasce(i))
-  p.roba ||= {}
-  p.celle.forEach((o, i) => {
-    if (riga(i) >= VECCHIE) celle[i + GIU * LARGA] = o?.di === undefined ? o : { ...o, di: o.di + GIU * LARGA }
-    else if (o?.t === 'edificio') for (const mucchio of [edifici[o.id]?.costo || {}, o.dentro, o.fuori]) for (const [id, n] of Object.entries(mucchio)) p.roba[id] = (p.roba[id] || 0) + n
-  })
-  celle.forEach((o, i) => {
-    if (o?.t === 'parte' && celle[o.di]?.lato === undefined) celle[i] = null
-  })
-  return { ...p, versione: 2, celle, nastri: [], coperte: {}, fioriture: 0 }
-}
-
+const FUORI = ['eventi', 'case', 'bagna', 'coperte', 'inArrivo', 'disegno', 'conto']
+export const impacchetta = (p) => JSON.stringify({ ...p, salvatoIl: Date.now() }, (k, v) => (FUORI.includes(k) ? undefined : v))
 export function riapri(testo) {
-  let p = JSON.parse(testo)
-  if (p.versione === 1 && p.celle.length === LARGA * 34) p = daUno(p)
+  const p = JSON.parse(testo)
   if (p.versione !== VERSIONE || p.celle.length !== LARGA * ALTA) throw new Error('salvataggio di un\'altra versione')
+  p.eventi = []
   // Una cosa tolta dalla configurazione sparisce, il resto della valle resta.
   p.celle.forEach((o, i) => {
     if ((o?.t === 'edificio' && !edifici[o.id]) || (o?.t === 'campo' && o.seme && !natura.semi[o.seme])) p.celle[i] = null
   })
-  for (const t of traguardi.elenco) if (p.fatti.includes(t.id)) for (const x of t.sblocca) if (!p.sblocchi.includes(x)) p.sblocchi.push(x)
+  p.celle.forEach((o, i) => {
+    if (o?.t === 'parte' && !p.celle[o.di]?.lato) p.celle[i] = null
+  })
   p.nastri = p.nastri.filter((n) => p.celle[n.da]?.t === 'edificio' && p.celle[n.a]?.t === 'edificio')
-  segnaCoperte(p)
-  p.eventi = []
-  // Mentre non c'eri crescono i campi e lavorano le macchine, fino a un tetto.
-  const via = Math.min(valle.tetto_fuori_s, Math.max(0, (Date.now() - p.salvatoIl) / 1000))
-  const prima = { ...p.roba }
-  for (let t = 0; t < via; t += 1) {
-    passo(p, 1)
+  p.nastri = p.nastri.filter((n) => !n.entra || p.nastri.some((x) => x.id === n.entra))
+  for (const m of missioni.elenco.slice(0, p.missione)) for (const x of m.sblocca) if (!ha(p, x)) p.sblocchi.push(x)
+  riordina(p)
+  N.riconta(p)
+  // Mentre non c'eri la valle ha continuato a lavorare, fino a un tetto.
+  const fuori = Math.min(valle.tetto_fuori_s, Math.max(0, (Date.now() - p.salvatoIl) / 1000))
+  const prima = p.monete
+  const inizio = p.consegnati
+  for (let t = 0; t < fuori; t += 0.5) {
+    passo(p, 0.5)
     p.eventi.length = 0
   }
-  const arrivati = Object.entries(p.roba).map(([id, n]) => [id, n - (prima[id] || 0)]).filter(([, n]) => n > 0)
-  return { p, via, arrivati }
+  return { p, via: fuori, monete: p.monete - prima, pezzi: p.consegnati - inizio }
 }
