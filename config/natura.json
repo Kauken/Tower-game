@@ -125,12 +125,14 @@
     "riserva": 10,
     "costo_acqua": 3,
     "costo_incrocio": 4,
-    "costo_curva": 0.4
+    "costo_curva": 0.4,
+    "costo_campo": 5
   },
   "mietitrice": {
     "celle_al_s": 1.7,
     "raggio": 1.5,
-    "giro_massimo": 44
+    "giro_massimo": 44,
+    "aggira": 6
   },
   "custode": {
     "celle_al_s": 1.5,

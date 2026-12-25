@@ -70,8 +70,8 @@ function Alto({ g }) {
 const MODI = {
   togli: () => ['Smonta', 'Tocca una costruzione: ti ridà tutto.'],
   sposta: (g, m) => ['Sposta: ' + edifici[g.p.celle[m.i].id].nome.toLowerCase(), 'Tocca il posto nuovo.'],
-  giro: () => ['Il giro della mietitrice', 'Trascina il dito sui campi. Se torni al punto di partenza, gira in tondo.'],
-  rotta: (g, m) => ['La rotta del dirigibile', 'Tocca le macchine da servire, in ordine: ' + (g.p.celle[m.i].tappe?.length || 0) + ' su ' + natura.dirigibile.tappe_massime + '.'],
+  giro: () => ['Disegna il giro', 'Striscia sui campi. Tornando all\'inizio gira in tondo.'],
+  rotta: (g, m) => ['La rotta', 'Tocca le macchine da servire, in ordine: ' + (g.p.celle[m.i].tappe?.length || 0) + ' su ' + natura.dirigibile.tappe_massime + '.'],
   nastro: (g, m) => m.da === undefined ? ['Nastri: ne hai ' + quanti(g.p, 'nastro'), 'Tocca da dove parte la roba. Tocca un nastro per toglierlo.'] : ['Parte da: ' + edifici[g.p.celle[m.da].id].nome.toLowerCase(), 'Ora tocca dove deve arrivare.']
 }
 

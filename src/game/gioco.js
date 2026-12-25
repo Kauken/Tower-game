@@ -190,8 +190,9 @@ export function creaGioco() {
     if (v.at(-2) === i) return void v.pop()
     if (v.length > 3 && v[0] === i) return
     if (v.includes(i) || v.length >= natura.mietitrice.giro_massimo) return
-    if (v.length && Math.max(Math.abs(colonna(i) - colonna(v.at(-1))), Math.abs(riga(i) - riga(v.at(-1)))) > 1) return
-    v.push(i)
+    const via = v.length ? M.aggira(g.p, v.at(-1), i, v, natura.mietitrice.aggira) : [i]
+    if (!via || v.length + via.length > natura.mietitrice.giro_massimo) return
+    v.push(...via)
     suono.fai('semina', v.length)
   }
   const lungo = (q0, q1, f) => {

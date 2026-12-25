@@ -338,7 +338,6 @@ export function creaScena() {
     nastri(g, p, t, r0, r1)
     if (mano.tipo === 'edificio') posti(g, p, mano.id, t, r0, r1)
     if (mano.tipo === 'sposta') posti(g, p, p.celle[mano.i].id, t, r0, r1, mano.i)
-    if (mano.tipo === 'giro') traccia(g, m.traccia || p.celle[mano.i].giro || [], t)
     // chi e' gia' servito da nastri o dirigibile non chiama
     prende.clear()
     da.clear()
@@ -480,6 +479,7 @@ export function creaScena() {
     g.globalCompositeOperation = 'source-over'
 
     // i fumetti sopra alla sera, o non si leggono
+    if (mano.tipo === 'giro') traccia(g, m.traccia || p.celle[mano.i].giro || [], t)
     if (mano.tipo === 'nastro' || mano.tipo === 'rotta') segnali(g, p, mano, t)
     else for (const [x, y, s, testo, spento] of sopra) fumetto(g, x, y, s, testo, spento, t)
 

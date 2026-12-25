@@ -53,9 +53,9 @@ export function percorso(p, da, a) {
     if (arrivo.has(i)) return da2
     if (!P.aperta(p, i)) return null
     const o = p.celle[i]
-    if (o && o.t !== 'erba') return null
+    if (o && o.t !== 'erba' && o.t !== 'campo') return null
     if (p.coperte[i] === 2) return null
-    spingi(i, dir, k + (P.acqua(i) ? N.costo_acqua : p.coperte[i] ? N.costo_incrocio : 1) + (vecchia !== undefined && vecchia !== dir ? N.costo_curva : 0), da2)
+    spingi(i, dir, k + (P.acqua(i) ? N.costo_acqua : p.coperte[i] ? N.costo_incrocio : o?.t === 'campo' ? N.costo_campo : 1) + (vecchia !== undefined && vecchia !== dir ? N.costo_curva : 0), da2)
     return null
   }
   for (let r = 0; r < x.lato; r++) for (let c = 0; c < x.lato; c++) for (let d = 0; d < 4; d++) {
@@ -90,12 +90,22 @@ export function posaNastro(p, da, a) {
   const no = nonSiCollega(p, da, a)
   if (no) return no
   const via = percorso(p, da, a)
-  if (!via) return 'Non c\'è un passaggio libero: spostane una o taglia qualcosa'
+  if (!via) return 'Non c\'è un passaggio libero: sposta una macchina o abbatti un albero'
   if (via.length > natura.nastro.lungo_massimo) return 'Troppo lontane: un nastro arriva a ' + natura.nastro.lungo_massimo + ' celle'
   const n = costoNastro(via)
   if (P.quanti(p, 'nastro') < n) return 'Servono ' + n + ' nastri, ne hai ' + P.quanti(p, 'nastro')
   p.roba.nastro -= n
-  for (const i of via) if (p.celle[i]?.t === 'erba') p.celle[i] = null
+  // l'erba si falcia, un campo sulla strada si raccoglie e lascia il posto
+  let campi = 0
+  for (const i of via) {
+    const o = p.celle[i]
+    if (o?.t === 'campo') {
+      campi++
+      if (o.seme && o.cresce >= 1) P.metti(p, o.seme, natura.semi[o.seme].resa, i)
+    }
+    if (o?.t === 'erba' || o?.t === 'campo') p.celle[i] = null
+  }
+  if (campi) P.racconta(p, 'nota', { testo: campi > 1 ? campi + ' campi hanno lasciato il posto al nastro' : 'Un campo ha lasciato il posto al nastro' })
   p.nastri.push({ da, a, via, roba: [] })
   P.segnaCoperte(p)
   P.racconta(p, 'nastro', { via, i: a })
@@ -183,6 +193,31 @@ export const percorribile = (p, i) => {
   if (P.acqua(i) || !P.aperta(p, i)) return false
   const t = p.celle[i]?.t
   return !t || t === 'erba' || t === 'campo'
+}
+// Da a a b passando solo dove la mietitrice passa, per aggirare un ostacolo
+// mentre si disegna. Ridà le celle da aggiungere, b compresa, o null.
+export function aggira(p, a, b, gia, massimo) {
+  const da = new Map([[a, -1]])
+  let fronte = [a]
+  for (let k = 0; k < massimo && fronte.length; k++) {
+    const poi = []
+    for (const i of fronte) for (const [x, y] of [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]]) {
+      const c = colonna(i) + x
+      const r = riga(i) + y
+      if (c < 0 || r < 0 || c >= LARGA || r >= ALTA) continue
+      const j = indice(c, r)
+      if (da.has(j) || gia.includes(j) || p.coperte[j] === 1 || !percorribile(p, j)) continue
+      da.set(j, i)
+      if (j === b) {
+        const via = []
+        for (let q = b; q !== a; q = da.get(q)) via.unshift(q)
+        return via
+      }
+      poi.push(j)
+    }
+    fronte = poi
+  }
+  return null
 }
 export const giroChiuso = (giro) => giro.length > 3 && Math.abs(colonna(giro[0]) - colonna(giro.at(-1))) + Math.abs(riga(giro[0]) - riga(giro.at(-1))) <= 1
 export function dove(giro, k) {
