@@ -1,0 +1,5 @@
+{
+  "gallina": {"nome": "Gallina", "testo": "Fa un uovo dopo l'altro, se ha da mangiare.", "prezzo": 22, "rincaro": 1.2, "cibo": "becchime", "sazia_s": 12, "digiuno": 0.3, "da": "uovo", "quanti": 1, "ogni_s": 18, "colpi": 1, "passo": 1.5, "fiducia": 4},
+  "pecora": {"nome": "Pecora", "testo": "Mangia l'erba, poi si tosa.", "prezzo": 500, "rincaro": 1.2, "cibo": "fieno", "sazia_s": 45, "digiuno": 0.15, "da": "lana", "quanti": 1, "ogni_s": 40, "colpi": 3, "passo": 0.9},
+  "mucca": {"nome": "Mucca", "testo": "Portala dove l'erba è alta, poi si munge.", "prezzo": 1800, "rincaro": 1.2, "cibo": "fieno", "sazia_s": 45, "digiuno": 0.15, "da": "latte", "quanti": 3, "ogni_s": 40, "colpi": 5, "passo": 0.8}
+}

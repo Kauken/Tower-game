@@ -1,0 +1,15 @@
+{
+  "mestieri": {
+    "campi": {"nome": "Campi", "testo": "Annaffia, raccoglie e risemina quello che c'era prima.", "figura": "contadina"},
+    "animali": {"nome": "Animali", "testo": "Li porta al pascolo, munge, tosa, raccoglie le uova e riempie le mangiatoie.", "figura": "allevatrice"},
+    "trasporti": {"nome": "Trasporti", "testo": "Serve le macchine, le svuota e riempie la cassetta.", "figura": "garzone"}
+  },
+  "nomi": ["Nina", "Piero", "Agata", "Tullio", "Berta", "Elmo", "Lisa", "Gino", "Rosa", "Dario", "Marta", "Ugo"],
+  "prezzo": 800,
+  "rincaro": 1.7,
+  "massimo": 12,
+  "passo": 2.2,
+  "lavoro_s": 0.5,
+  "svelto": [1, 1.35, 1.75, 2.2, 2.8],
+  "attrezzi": [900, 3500, 12000, 40000]
+}

@@ -1,17 +1,13 @@
 {
-  "magazzino": {"nome": "Magazzino", "lato": 3, "prezzo": 400, "testo": "I nastri ci portano la merce. Tutti i magazzini hanno le stesse scorte."},
-  "segheria": {"nome": "Segheria", "lato": 3, "prezzo": 30, "dentro": {"legno": 1}, "fuori": {"asse": 1}, "ogni_s": 1.6, "testo": "Dal legno fa le assi."},
-  "mulino": {"nome": "Mulino", "lato": 3, "prezzo": 50, "dentro": {"grano": 1}, "fuori": {"farina": 1}, "ogni_s": 1.5, "testo": "Macina il grano."},
-  "forno": {"nome": "Forno", "lato": 3, "prezzo": 90, "dentro": {"farina": 1}, "fuori": {"pane": 1}, "ogni_s": 1.8, "testo": "Cuoce il pane."},
-  "irrigatore": {"nome": "Irrigatore", "lato": 1, "prezzo": 25, "raggio": 2, "testo": "Annaffia da solo i campi intorno."},
-  "trattore": {"nome": "Trattore", "lato": 3, "prezzo": 250, "passo_s": 0.7, "raggio": 2, "semi": ["rapa", "grano", "lino"], "testo": "Ara, semina, annaffia e raccoglie tutto intorno."},
-  "taglialegna": {"nome": "Boscaiolo", "lato": 3, "prezzo": 250, "passo_s": 0.7, "raggio": 2, "testo": "Pianta gli alberi intorno, li taglia e li ripianta."},
-  "trivella": {"nome": "Trivella", "lato": 3, "prezzo": 300, "fuori": {"rame": 2}, "ogni_s": 2, "vena": true, "testo": "Va accanto a una vena di rame e scava da sola."},
-  "fonderia": {"nome": "Fonderia", "lato": 3, "prezzo": 350, "dentro": {"rame": 2}, "fuori": {"lingotto": 1}, "ogni_s": 1.8, "testo": "Fonde il rame in lingotti."},
-  "officina": {"nome": "Officina", "lato": 3, "prezzo": 1200, "dentro": {"lingotto": 2}, "fuori": {"ingranaggio": 1}, "ogni_s": 2.8, "testo": "Dai lingotti fa gli ingranaggi."},
-  "pollaio": {"nome": "Pollaio", "lato": 3, "prezzo": 800, "dentro": {"grano": 1}, "fuori": {"uovo": 1}, "ogni_s": 1.6, "testo": "Le galline mangiano grano e fanno le uova."},
-  "pasticceria": {"nome": "Pasticceria", "lato": 3, "prezzo": 1600, "dentro": {"farina": 1, "uovo": 1}, "fuori": {"torta": 1}, "ogni_s": 2.2, "testo": "Farina e uova diventano torte."},
-  "tessitura": {"nome": "Tessitura", "lato": 3, "prezzo": 1200, "dentro": {"lino": 2}, "fuori": {"tela": 1}, "ogni_s": 2.2, "testo": "Dal lino fa la tela."},
-  "falegnameria": {"nome": "Falegnameria", "lato": 3, "prezzo": 2200, "dentro": {"asse": 2, "tela": 1}, "fuori": {"mobile": 1}, "ogni_s": 2.8, "testo": "Assi e tela diventano mobili."},
-  "motori": {"nome": "Fabbrica di motori", "lato": 3, "prezzo": 15000, "dentro": {"ingranaggio": 1, "lingotto": 1}, "fuori": {"motore": 1}, "ogni_s": 3.2, "testo": "Ingranaggi e lingotti diventano motori."}
+  "casa": {"nome": "Casa tua", "testo": "Qui dentro sta tutta la tua roba.", "w": 3, "h": 3, "fisso": true},
+  "cassetta": {"nome": "La cassetta", "testo": "Quello che metti qui parte per il mercato appena passa qualcuno a prenderlo.", "w": 2, "h": 1, "fisso": true},
+  "nido": {"nome": "Nido", "testo": "Posto per due galline.", "w": 1, "h": 1, "prezzo": 5, "rincaro": 1.3, "bestie": ["gallina"], "posti": 2, "tiene": 4},
+  "campo": {"nome": "Campo", "testo": "Quattro zolle da zappare, seminare e annaffiare.", "w": 2, "h": 2, "prezzo": 20, "rincaro": 1.16},
+  "pollaio": {"nome": "Pollaio", "testo": "Otto galline con la mangiatoia.", "toglie": "Non spargi più il becchime: riempi la mangiatoia e basta.", "w": 3, "h": 3, "prezzo": 140, "legna": 12, "rincaro": 1.6, "bestie": ["gallina"], "posti": 8, "tiene": 40, "mangiatoia": 16},
+  "pozzo": {"nome": "Pozzo", "testo": "Le canalette bagnano le zolle qui intorno.", "toglie": "I campi vicini non hanno più sete.", "w": 1, "h": 1, "prezzo": 220, "rincaro": 1.45, "raggio": 2},
+  "tramoggia": {"nome": "Tramoggia", "testo": "Rompe il grano e ne fa becchime.", "toglie": "Il becchime non lo compri più.", "w": 2, "h": 2, "prezzo": 260, "legna": 9, "rincaro": 1.5, "dentro": {"grano": 1}, "fuori": {"becchime": 4}, "ogni_s": 5},
+  "pascolo": {"nome": "Pascolo", "testo": "Erba e steccato per tre bestie.", "w": 5, "h": 4, "prezzo": 350, "legna": 18, "rincaro": 1.6, "bestie": ["pecora", "mucca"], "posti": 3},
+  "mulino": {"nome": "Mulino", "testo": "Macina il grano: la farina vale molto di più.", "w": 3, "h": 3, "prezzo": 2200, "assi": 12, "rincaro": 1.6, "dentro": {"grano": 2}, "fuori": {"farina": 2}, "ogni_s": 6},
+  "setaccio": {"nome": "Setaccio", "testo": "Da un raccolto tira fuori i semi.", "toglie": "I semi non li compri più.", "w": 2, "h": 2, "prezzo": 2000, "legna": 12, "rincaro": 1.5, "semi": 3, "ogni_s": 5},
+  "stalla": {"nome": "Stalla", "testo": "Otto bestie in meno spazio di un pascolo. Vuole fieno, e dà anche concime.", "toglie": "Non le porti più al pascolo e non le mungi più una per una.", "w": 4, "h": 3, "prezzo": 12000, "assi": 30, "rincaro": 1.6, "bestie": ["pecora", "mucca"], "posti": 8, "tiene": 90, "mangiatoia": 32, "concime": 1}
 }

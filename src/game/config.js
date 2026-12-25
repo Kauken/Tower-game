@@ -3,11 +3,15 @@
 import valle from '../../config/valle.json' with { type: 'json' }
 import natura from '../../config/natura.json' with { type: 'json' }
 import roba from '../../config/roba.json' with { type: 'json' }
+import animali from '../../config/animali.json' with { type: 'json' }
 import edifici from '../../config/edifici.json' with { type: 'json' }
+import persone from '../../config/persone.json' with { type: 'json' }
 import mezzi from '../../config/mezzi.json' with { type: 'json' }
+import bottega from '../../config/bottega.json' with { type: 'json' }
+import paese from '../../config/paese.json' with { type: 'json' }
 import missioni from '../../config/missioni.json' with { type: 'json' }
 
-export { valle, natura, roba, edifici, mezzi, missioni }
+export { valle, natura, roba, animali, edifici, persone, mezzi, bottega, paese, missioni }
 export const LARGA = valle.mappa[0].length
 export const ALTA = valle.mappa.length
 export const CELLA = 48
@@ -15,71 +19,65 @@ export const indice = (c, r) => r * LARGA + c
 export const colonna = (i) => i % LARGA
 export const riga = (i) => Math.floor(i / LARGA)
 
-// Le cose che si sbloccano senza essere una costruzione o un seme.
-export const ATTREZZI = { zappa: 'La zappa', alberello: 'Gli alberelli da piantare', seminatrice: 'La seminatrice a mano', nastro: 'I nastri', livelli: 'Le migliorie' }
+// Le cose che si sbloccano senza essere una merce, un edificio o un animale.
+export const NOVITA = {
+  cassetta: ['La cassetta', 'edificio_cassetta'], bottega: ['La bottega', 'moneta'], ordini: ['Gli ordini del paese', 'lettera'], terreni: ['I terreni in vendita', 'cartello'],
+  mezzi: ['Mezzi più grandi', 'mezzo_1'], persone: ['Gente da assumere', 'persona_contadina'], sempre: ['La spesa che si ripete da sola', 'moneta'], livelli: ['Le migliorie degli edifici', 'martello'],
+  opere: ['Aiutare i lavori del paese', 'martello'], becchime_mano: ['Becchime', 'becchime'], legna: ['Tagliare gli alberi', 'ascia'], concime: ['Il concime sui campi', 'concime']
+}
 
 export function trovaErrori() {
   const e = []
-  const materiali = (dove, m) => {
-    for (const [id, n] of Object.entries(m || {})) {
-      if (!roba[id]) e.push(dove + ': "' + id + '" non esiste in roba.json')
-      if (!(n > 0)) e.push(dove + ': la quantità di "' + id + '" deve essere più di zero')
-    }
+  const c = (ok, testo) => ok || e.push(testo)
+  const pos = (n) => typeof n === 'number' && n > 0
+  valle.mappa.forEach((r, i) => c(r.length === LARGA, 'valle.json: la riga ' + (i + 1) + ' della mappa è lunga ' + r.length + ' invece di ' + LARGA))
+  valle.mappa.forEach((r) => [...r].forEach((k) => c(valle.legenda[k], 'valle.json: il segno "' + k + '" non è nella legenda')))
+  const tutta = valle.mappa.join('')
+  for (const k of 'HCN') c(tutta.split(k).length === 2, 'valle.json: il segno "' + k + '" deve esserci una volta sola')
+  c(valle.lotti.some((l) => l.id === valle.lotto_iniziale), 'valle.json: il lotto iniziale non esiste')
+  c(valle.prezzi_lotti.length >= valle.lotti.length - 1, 'valle.json: mancano i prezzi di qualche terreno')
+  for (const id in natura.semi) {
+    c(roba[id], 'natura.json: la coltura "' + id + '" non è in roba.json')
+    c(roba['s_' + id] && bottega['s_' + id], 'natura.json: i semi "s_' + id + '" devono stare in roba.json e in bottega.json')
+    c(pos(natura.semi[id].cresce_s) && pos(natura.semi[id].resa), 'natura.json: "' + id + '" ha tempi o resa non validi')
+    // un raccolto deve sempre ripagare il suo seme
+    const b = bottega['s_' + id]
+    if (b && roba[id]?.prezzo) c(roba[id].prezzo * natura.semi[id].resa > b.prezzo / b.pezzi, 'bottega.json: i semi di "' + id + '" costano più di quanto rende il raccolto')
   }
-  valle.mappa.forEach((r, k) => {
-    if (r.length !== LARGA) e.push('valle.json: la riga ' + (k + 1) + ' della mappa è lunga ' + r.length + ' invece di ' + LARGA)
-    for (const x of r) if (!valle.legenda[x]) e.push('valle.json: il segno "' + x + '" nella riga ' + (k + 1) + ' non è nella legenda')
+  for (const id in animali) {
+    const a = animali[id]
+    c(roba[a.cibo] && roba[a.da], 'animali.json: "' + id + '" mangia o produce una merce che non esiste')
+    c(pos(a.ogni_s) && pos(a.sazia_s) && pos(a.prezzo) && pos(a.quanti) && pos(a.colpi), 'animali.json: "' + id + '" ha un numero non valido')
+    c(a.digiuno > 0, 'animali.json: "' + id + '" senza cibo si fermerebbe del tutto')
+    c(Object.values(edifici).some((d) => d.bestie?.includes(id)), 'animali.json: nessun edificio ospita "' + id + '"')
+  }
+  for (const id in edifici) {
+    const d = edifici[id]
+    c(pos(d.w) && pos(d.h), 'edifici.json: "' + id + '" non dice quanto è grande')
+    c(d.fisso || pos(d.prezzo), 'edifici.json: "' + id + '" non ha un prezzo')
+    for (const x of [...Object.keys(d.dentro || {}), ...Object.keys(d.fuori || {})]) c(roba[x], 'edifici.json: "' + id + '" usa la merce "' + x + '" che non esiste')
+    c(!d.bestie || (pos(d.posti) && d.bestie.every((b) => animali[b])), 'edifici.json: "' + id + '" ospita animali che non esistono')
+  }
+  for (const id in bottega) c(roba[id] && pos(bottega[id].pezzi) && pos(bottega[id].prezzo), 'bottega.json: "' + id + '" non è valido')
+  mezzi.forEach((m, k) => c(pos(m.porta) && pos(m.passo) && (!k || m.porta > mezzi[k - 1].porta), 'mezzi.json: "' + m.id + '" deve portare più di quello prima'))
+  for (const [nome, vuole] of paese.clienti) for (const x of vuole) c(roba[x]?.prezzo > 0, 'paese.json: ' + nome + ' chiede "' + x + '", che non si vende')
+  const conosciuto = (x) => edifici[x] || animali[x] || roba[x] || NOVITA[x]
+  const visti = new Set()
+  missioni.elenco.forEach((m, k) => {
+    const chi = 'missioni.json: "' + m.nome + '"'
+    c(!visti.has(m.id), chi + ' ha un id già usato')
+    visti.add(m.id)
+    c(missioni.capitoli[m.cap - 1] && (!k || m.cap >= missioni.elenco[k - 1].cap), chi + ' sta nel capitolo sbagliato')
+    for (const x of m.sblocca) c(conosciuto(x), chi + ' sblocca "' + x + '" che non esiste')
+    for (const [q, n] of Object.entries(m.vuole)) {
+      const [tipo, che] = q.split(':')
+      c(pos(n), chi + ' non dice quanto')
+      c(['fiducia', 'scorta', 'raccolto', 'venduto', 'comprato', 'semi', 'ordini', 'ha', 'animali', 'persone', 'terreni', 'mezzo', 'paese'].includes(tipo), chi + ': "' + tipo + '" non si sa contare')
+      if (che) c(conosciuto(che), chi + ' chiede "' + che + '" che non esiste')
+      // quello che si legge deve essere vero: il numero nel testo e' quello chiesto
+      const scritto = m.testo.match(/\d+/)
+      if (scritto) c(n === +scritto[0], chi + ': nel testo c\'è scritto ' + scritto[0] + ' ma ne servono ' + n)
+    }
   })
-  for (const s of ['H', 'M']) if (valle.mappa.join('').split(s).length !== 2) e.push('valle.json: sulla mappa ci deve essere un solo "' + s + '"')
-  const lotti = valle.lotti.map((l) => l.id)
-  if (!(natura.scorte.in_casa >= 0 && natura.scorte.in_casa < 1)) e.push('natura.json: scorte in_casa va da 0 a meno di 1, se no il magazzino si riempie e non si vende più niente')
-  if (!valle.lotti.some((l) => !l.prezzo && l.fase === 1)) e.push('valle.json: serve un terreno gratis dalla fase 1')
-  const fasi = missioni.fasi.length
-  for (const [dove, v] of [['natura.json, scorte per_fase', natura.scorte.per_fase], ['natura.json, livelli massimo_per_fase', natura.livelli.massimo_per_fase]]) if (v.length !== fasi) e.push(dove + ': ci vuole un numero per ognuna delle ' + fasi + ' fasi')
-  if (natura.livelli.forza.length !== natura.livelli.prezzo.length) e.push('natura.json: i livelli hanno ' + natura.livelli.forza.length + ' forze ma ' + natura.livelli.prezzo.length + ' prezzi')
-  for (const id of Object.keys(natura.semi)) if (!roba[id]) e.push('natura.json: il seme "' + id + '" non esiste in roba.json')
-  for (const [id, d] of Object.entries(edifici)) {
-    materiali('edifici.json, ' + id, d.dentro)
-    materiali('edifici.json, ' + id, d.fuori)
-    if (d.fuori && !(d.ogni_s > 0)) e.push('edifici.json: a "' + id + '" manca ogni_s')
-    for (const s of d.semi || []) if (!natura.semi[s]) e.push('edifici.json: "' + id + '" coltiva "' + s + '", che non è un seme')
-  }
-  for (const [id, m] of Object.entries(mezzi)) {
-    if (!['strada', 'binari', 'pista'].includes(m.via)) e.push('mezzi.json: "' + id + '" non sa su che via andare')
-    if (!(m.porta > 0 && m.viaggio_s > 0)) e.push('mezzi.json: a "' + id + '" mancano porta o viaggio_s')
-  }
-  // Ogni missione deve chiedere solo cose che a quel punto si sanno gia' fare.
-  const sa = new Set(missioni.inizio)
-  const nomi = new Set()
-  const siFa = (id, giro = 0) => {
-    if (giro > 9) return false
-    if (natura.semi[id]) return sa.has(id)
-    if (id === 'legno' || id === 'rame') return true
-    return Object.entries(edifici).some(([k, d]) => d.fuori?.[id] && sa.has(k) && Object.keys(d.dentro || {}).every((x) => siFa(x, giro + 1)))
-  }
-  let fase = 1
-  for (const m of missioni.elenco) {
-    const dove = 'missioni.json, "' + m.id + '"'
-    if (nomi.has(m.id)) e.push(dove + ' è scritta due volte')
-    nomi.add(m.id)
-    if (m.fase !== fase) e.push(dove + ' è della fase ' + m.fase + ' ma arriva durante la ' + fase)
-    if ([m.vuole, m.compra, m.lotto].filter(Boolean).length !== 1) e.push(dove + ' deve chiedere una cosa sola fra vuole, compra e lotto')
-    materiali(dove, m.vuole)
-    const scritto = m.vuole && m.testo.match(/\d+/)
-    if (scritto && !Object.values(m.vuole).includes(+scritto[0])) e.push(dove + ': il testo dice ' + scritto[0] + ', ma la missione chiede ' + Object.values(m.vuole).join(' e '))
-    for (const id of Object.keys(m.vuole || {})) if (roba[id] && !siFa(id)) e.push(dove + ': chiede "' + id + '", che a quel punto non si può ancora fare')
-    if (m.lotto && !lotti.includes(m.lotto)) e.push(dove + ': il terreno "' + m.lotto + '" non esiste')
-    if (m.compra) {
-      if (!mezzi[m.compra]) e.push(dove + ': il mezzo "' + m.compra + '" non esiste')
-      else if (mezzi[m.compra].fase !== ++fase) e.push(dove + ': il mezzo "' + m.compra + '" dovrebbe aprire la fase ' + fase)
-    }
-    for (const s of m.sblocca) {
-      if (!edifici[s] && !natura.semi[s] && !ATTREZZI[s]) e.push(dove + ': sblocca "' + s + '", che non esiste')
-      sa.add(s)
-    }
-  }
-  if (fase !== fasi) e.push('missioni.json: le fasi sono ' + fasi + ' ma le missioni arrivano alla ' + fase)
-  for (const id of Object.keys(edifici)) if (!sa.has(id)) e.push('missioni.json: nessuna missione sblocca "' + id + '"')
-  for (const id of missioni.ordini.roba) if (!roba[id]) e.push('missioni.json, ordini: "' + id + '" non esiste')
   return e
 }

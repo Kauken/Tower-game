@@ -1,27 +1,22 @@
 {
   "semi": {
-    "rapa": {"cresce_s": 14, "resa": 1},
-    "grano": {"cresce_s": 20, "resa": 1},
-    "lino": {"cresce_s": 24, "resa": 1}
+    "rapa": {"cresce_s": 14, "resa": 2},
+    "grano": {"cresce_s": 20, "resa": 2},
+    "carota": {"cresce_s": 26, "resa": 2},
+    "patata": {"cresce_s": 34, "resa": 3},
+    "fieno": {"cresce_s": 22, "resa": 4},
+    "mais": {"cresce_s": 50, "resa": 3},
+    "zucca": {"cresce_s": 70, "resa": 2}
   },
-  "albero": {"colpi": 4, "legno": 3, "cresce_s": 30},
-  "vena": {"colpi": 3, "resa": 1},
-  "mani": {
-    "colpo_ogni_s": 0.28,
-    "raggio": [0, 1.15],
-    "spinta_s": 4,
-    "spinta_forza": 3
-  },
-  "nastro": {"celle_al_s": 2.6, "distanza": 0.55, "prezzo": 2, "costo_curva": 0.5, "costo_incrocio": 2.5, "costo_pianta": 2, "costo_unito": 0.35, "precedenza_s": 0.6},
-  "livelli": {
-    "forza": [1, 2, 4, 8],
-    "prezzo": [0, 2, 7, 24],
-    "massimo_per_fase": [1, 1, 2, 3, 4]
-  },
-  "scorte": {
-    "per_fase": [30, 150, 400, 2500, 12000],
-    "in_casa": 0.25, "cicli_dentro": 4,
-    "cicli_fuori": 4
-  },
-  "copie": {"rincaro": 1.2}
+  "albero": {"colpi": 4, "legna": 3, "alberelli": 1, "cresce_s": 90},
+  "frutti": {"melo": {"da": "mela", "quanti": 3, "cresce_s": 150, "frutto_s": 50}, "rovo": {"da": "more", "quanti": 3, "cresce_s": 40, "frutto_s": 14}},
+  "erba": {"cresce_s": 45},
+  "concime": {"moltiplica": 2},
+  "mani": {"colpo_ogni_s": 0.26, "raggio": 0.62, "spinta_s": 4, "spinta_forza": 3, "spargi_ogni_celle": 0.55},
+  "livelli": {"forza": [1, 2, 4], "posti": [1, 1.5, 2], "prezzo": [0, 1.5, 4]},
+  "scorte": {"per_capitolo": [60, 150, 500], "cicli_dentro": 4, "cicli_fuori": 5, "in_casa": 20},
+  "partenza": {
+    "monete": 0,
+    "roba": {"becchime": 14}
+  }
 }

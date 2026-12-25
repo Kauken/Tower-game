@@ -1,0 +1,13 @@
+{
+  "becchime": {"pezzi": 20, "prezzo": 6},
+  "s_rapa": {"pezzi": 8, "prezzo": 8},
+  "s_grano": {"pezzi": 8, "prezzo": 12},
+  "s_carota": {"pezzi": 8, "prezzo": 20},
+  "s_patata": {"pezzi": 8, "prezzo": 32},
+  "s_fieno": {"pezzi": 8, "prezzo": 10},
+  "s_mais": {"pezzi": 8, "prezzo": 48},
+  "s_zucca": {"pezzi": 8, "prezzo": 80},
+  "s_melo": {"pezzi": 1, "prezzo": 60},
+  "alberello": {"pezzi": 4, "prezzo": 12},
+  "assi": {"pezzi": 6, "prezzo": 42}
+}

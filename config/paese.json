@@ -1,0 +1,30 @@
+{
+  "stelle": {"prima": 4, "cresce": 1.13},
+  "opere": {"prezzo": 80, "cresce": 1.5, "ancora": 2},
+  "prezzi_per_livello": 0.03,
+  "fama": {"prima": 60, "cresce": 2.4, "prezzi": 0.05},
+  "ordini": {"posti": 3, "valore": 18, "cresce": 1.17, "nuovo_ogni_s": 25, "premio": 1, "pezzi_minimi": 3, "cambia_ogni_s": 45, "stelle": [1, 1, 2]},
+  "clienti": [
+    ["La locanda", ["uovo", "carota", "patata", "latte", "farina", "mela", "rapa", "more"]],
+    ["La fornaia", ["farina", "uovo", "grano", "latte", "mela"]],
+    ["Il falegname", ["legna"]],
+    ["La sarta", ["lana"]],
+    ["La scuola", ["mela", "latte", "uovo", "carota"]],
+    ["Il mugnaio", ["grano", "mais"]],
+    ["La nonna Ada", ["more", "uovo", "rapa", "zucca", "farina", "lana"]],
+    ["L'oste", ["patata", "zucca", "mais", "latte"]]
+  ],
+  "case": [
+    [2, 0, "mercato", 1],
+    [8, 2, "casa_rossa", 1],
+    [13, 3, "fontana", 2],
+    [17, 2, "casa_blu", 3],
+    [5, 4, "casa_verde", 4],
+    [21, 1, "campanile", 5],
+    [10, 5, "casa_gialla", 6],
+    [18, 5, "locanda", 7],
+    [1, 4, "casa_blu", 8],
+    [14, 5, "casa_rossa", 10],
+    [22, 5, "casa_verde", 12]
+  ]
+}

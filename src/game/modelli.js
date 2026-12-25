@@ -1,7 +1,7 @@
-// Modelli nuovi per la bozza "fattoria vera": ogni edificio ha la sua sagoma,
+// I modelli grandi: ogni edificio ha la sua sagoma,
 // materiali veri (assi, pietra, mattoni, tegole, vetro) e cinque tinte per
 // materiale. Stessa misura di oggi: una cella 16 pixel.
-import { griglia, rumore, mischia } from '../../src/game/pixel.js'
+import { griglia, rumore, mischia } from './pixel.js'
 
 export const R = {
   legno: ['#4a2a22', '#6e4128', '#935c34', '#b87d48', '#dba566'], assi: ['#7a5232', '#a3713f', '#c69254', '#e0b473', '#f5d79c'],
@@ -69,7 +69,7 @@ const balla = (t, x, y) => { t.r(x, y, 12, 8, R.paglia[2]).r(x, y, 12, 2, R.pagl
 const chiudi = (t, rx, cx, cy) => t.contorno().ombra(rx, 3.4, cx, cy)
 
 // ---------------------------------------------------------------- edifici
-export const casa = () => {
+export const casa = (tetto = R.rosso) => {
   const t = griglia(56, 66, 28, 62)
   comignolo(t, 40, 8, 22)
   intonaco(t, 7, 34, 42, 24)
@@ -77,8 +77,8 @@ export const casa = () => {
   for (const x of [7, 26, 47]) t.r(x, 34, 2, 20, R.legno[1])
   t.r(7, 44, 20, 2, R.legno[2])
   scura(t, 7, 34, 42, 4, 0.3)
-  tegole(t, [[12, 13], [44, 13], [53, 36], [3, 36]], R.rosso)
-  t.r(11, 12, 34, 2, R.rosso[4]).r(3, 35, 50, 2, R.rosso[0])
+  tegole(t, [[12, 13], [44, 13], [53, 36], [3, 36]], tetto)
+  t.r(11, 12, 34, 2, tetto[4]).r(3, 35, 50, 2, tetto[0])
   finestra(t, 13, 38, 9, 8)
   t.r(11, 48, 13, 3, R.legno[2]).r(12, 46, 2, 2, '#e86a6a').r(16, 46, 2, 2, '#f4d06a').r(20, 46, 2, 2, '#e86a6a').r(11, 47, 12, 1, R.verde[2])
   porta(t, 31, 42, 10, 19)
@@ -142,12 +142,11 @@ export const mulino = () => {
   t.r(23, 34, 28, 2, R.rosso[0])
   finestra(t, 33, 62, 8, 6)
   porta(t, 32, 74, 10, 14)
-  const v = vele(griglia(74, 92), 37, 34, 32).contorno()
   t.contorno()
-  t.incolla(v, 0, 0)
   t.palla(16, 83, 5, 5, R.crema).r(13, 78, 6, 2, R.legno[2])
   return t.ombra(24, 3.4, 37, 87)
 }
+export const veleMulino = (k) => vele(griglia(74, 74, 37, 37), 37, 37, 32, 0.35 + (k / 6) * (Math.PI / 2)).contorno()
 export const forno = () => {
   const t = griglia(60, 66, 28, 62)
   comignolo(t, 34, 4, 26, R.mattone)
@@ -265,11 +264,12 @@ export const nido = (n) => {
   for (let k = 0; k < n; k++) t.palla(12 + (k - (n - 1) / 2) * 4.4, 7 + (k % 2), 2.4, 3.1, ['#d8c4a8', '#fff6e6', '#ffffff'])
   return t.contorno().ombra(9, 1.6, 12, 14)
 }
-export const pecora = (s) => {
+export const pecora = (tosata) => {
   const t = griglia(26, 21, 13, 19)
   for (const x of [7, 10, 15, 18]) t.r(x, 14, 2, 5, '#4a3c44')
   const L = ['#b5a898', '#d9cfbf', '#f1eadb', '#fffcf2']
-  for (const [x, y, r] of [[8, 10, 5], [13, 8, 5.6], [17, 10, 4.8], [12, 12, 5], [9, 7, 4]]) t.palla(x, y, r, r, L)
+  if (tosata) t.palla(12, 11, 8.5, 4.4, ['#c4ab98', '#e2ccba', '#f2e2d2', '#fbf0e4'])
+  else for (const [x, y, r] of [[8, 10, 5], [13, 8, 5.6], [17, 10, 4.8], [12, 12, 5], [9, 7, 4]]) t.palla(x, y, r, r, L)
   t.r(20, 6, 5, 7, '#4a3c44').r(20, 6, 2, 7, '#64525a').r(18, 7, 3, 2, '#4a3c44').p(23, 8, '#ffffff').palla(20.5, 5.5, 2.6, 2, L)
   return t.contorno().ombra(10, 1.8, 13, 18)
 }
@@ -282,20 +282,22 @@ export const mucca = () => {
   t.r(25, 4, 7, 9, b).r(28, 4, 4, 4, m).r(26, 10, 7, 4, '#eba79c').p(27, 12, m).p(31, 12, m).p(27, 7, '#241c2c').p(31, 7, '#ffffff').r(24, 2, 2, 2, '#e8d8a8').r(31, 2, 2, 2, '#e8d8a8').r(23, 5, 2, 2, m)
   return t.contorno().ombra(13, 2, 16, 23)
 }
-export const asino = () => {
+export const asino = (carico = 1) => {
   const t = griglia(34, 30, 17, 28)
   const [a, b, c] = ['#5d5468', '#7f7686', '#a59ca6']
   for (const x of [7, 10, 20, 23]) t.r(x, 18, 3, 10, x % 2 ? a : b).r(x, 26, 3, 2, '#33283a')
   t.palla(15, 15, 11, 6, [a, b, b, c]).poli([[21, 11], [26, 5], [31, 8], [25, 17]], b).r(25, 4, 7, 6, b).r(29, 6, 5, 5, '#d8cfcb').p(28, 6, '#241c2c').l(26, 4, 25, 0, a, 2).l(29, 4, 30, 0, a, 2).l(4, 12, 3, 19, a, 2)
-  // le ceste
-  cassa(t, 9, 11, 11, 9)
-  t.r(8, 9, 13, 2, R.rosso[2])
-  for (const x of [11, 14, 17]) t.palla(x, 9, 1.8, 2.2, ['#e8cbaa', '#fffaf0'])
+  if (carico) {
+    const l = carico > 1 ? 14 : 11
+    cassa(t, 8, 11, l, 9)
+    t.r(7, 9, l + 2, 2, R.rosso[2])
+    if (carico > 1) for (const x of [10, 14, 18]) t.palla(x, 7, 2.6, 2.6, R.assi)
+  }
   return t.contorno().ombra(12, 2, 16, 27)
 }
 // Persone: cappello, busto, gambe. Ognuno ha un mestiere che si vede.
 export const persona = (che) => {
-  const c = { pastore: ['#7d5a34', '#a87c48', '#4a7a5c', '#2f5a48', '#e8dcc4'], contadina: ['#c89838', '#f0cc68', '#c0504a', '#8c2f33', '#fff6ea'], minatore: ['#c08a20', '#f4d06a', '#4a6a94', '#34486c', '#8a6a4a'], operaio: ['#34608a', '#5c9ec4', '#dc8a3a', '#a85c28', '#4a4a5c'] }[che]
+  const c = { pastore: ['#7d5a34', '#a87c48', '#4a7a5c', '#2f5a48', '#e8dcc4'], contadina: ['#c89838', '#f0cc68', '#c0504a', '#8c2f33', '#fff6ea'], minatore: ['#c08a20', '#f4d06a', '#4a6a94', '#34486c', '#8a6a4a'], operaio: ['#34608a', '#5c9ec4', '#dc8a3a', '#a85c28', '#4a4a5c'], allevatrice: ['#3f7a74', '#74b9a4', '#5a86b4', '#34608a', '#fff6ea'], garzone: ['#6e4128', '#a3713f', '#8a9a4a', '#66743a', '#dba566'] }[che]
   const t = griglia(24, 30, 11, 28)
   const f = '#f0bf94'
   t.r(7, 21, 3, 6, '#4a4258').r(12, 21, 3, 6, '#3a3448').r(6, 26, 4, 2, '#3a2a28').r(12, 26, 4, 2, '#3a2a28')
@@ -303,7 +305,8 @@ export const persona = (che) => {
   t.r(4, 13, 2, 6, c[2]).r(16, 13, 2, 6, c[3]).r(4, 19, 2, 2, f).r(16, 19, 2, 2, '#d49a72')
   t.r(7, 6, 8, 7, f).r(13, 7, 2, 6, '#d49a72').p(9, 9, '#33283a').p(12, 9, '#33283a')
   if (che === 'pastore') t.r(7, 10, 8, 4, c[4]).r(8, 14, 6, 2, c[4]).r(9, 10, 4, 1, '#c08a70').l(19, 5, 19, 27, R.legno[3], 1).l(20, 5, 20, 27, R.legno[1], 1).l(19, 4, 21, 2, R.legno[3]).l(22, 3, 22, 6, R.legno[3])
-  if (che === 'contadina') t.r(6, 7, 1, 7, '#8a4a2c').r(15, 7, 1, 7, '#8a4a2c').r(8, 14, 6, 8, c[4]).r(8, 14, 6, 1, '#d8cbb8')
+  if (che === 'garzone') t.r(8, 14, 6, 8, c[4]).r(8, 14, 6, 1, '#f5d79c')
+  if (che === 'contadina' || che === 'allevatrice') t.r(6, 7, 1, 7, che === 'contadina' ? '#8a4a2c' : '#d8a040').r(15, 7, 1, 7, che === 'contadina' ? '#8a4a2c' : '#d8a040').r(8, 14, 6, 8, c[4]).r(8, 14, 6, 1, '#d8cbb8')
   if (che === 'minatore') t.r(7, 11, 8, 2, c[4]).l(18, 11, 18, 22, R.legno[3], 1).l(14, 11, 22, 11, R.ferro[3]).l(13, 12, 14, 11, R.ferro[2]).l(22, 11, 23, 13, R.ferro[2])
   if (che === 'operaio') t.r(8, 13, 2, 8, '#f4e08a').r(12, 13, 2, 8, '#f4e08a')
   if (che === 'minatore' || che === 'operaio') t.r(6, 3, 10, 4, c[1]).r(7, 2, 8, 1, c[1]).r(5, 6, 12, 1, c[0]).r(13, 3, 3, 3, c[0])
@@ -323,19 +326,137 @@ export const albero = (n = 0) => {
   if (n === 2) for (const [x, y] of [[9, 17], [18, 12], [24, 19], [14, 24], [21, 6]]) t.r(x, y, 3, 3, '#d8403a').p(x, y, '#ff9a80')
   return t.contorno().ombra(12, 2.8, 17, 38)
 }
+export const rovo = (pieno) => {
+  const t = griglia(24, 22, 12, 19)
+  for (const [x, y, r] of [[16, 12, 6], [7, 12, 6], [12, 9, 6.6]]) t.palla(x, y, r, r * 0.9, R.verde, 0.2, x)
+  if (pieno) for (const [x, y] of [[6, 10], [11, 6], [16, 9], [9, 14], [15, 14], [19, 13]]) t.r(x, y, 2, 2, '#5a3a8c').p(x, y, '#a07ad0')
+  return t.contorno().ombra(10, 2, 12, 18)
+}
+export const alberello = (n, grande) => {
+  const t = griglia(18, 22, 9, 20)
+  t.r(8, 13, 2, 6, R.legno[2])
+  const c = n === 1 ? R.pino : R.verde
+  if (n === 1) for (const [y, w] of grande ? [[13, 6], [8, 4.5]] : [[14, 4]]) t.poli([[9, y - 7], [9 + w, y + 3], [9 - w, y + 3]], (x) => c[x < 9 ? 3 : 2])
+  else t.palla(9, grande ? 9 : 12, grande ? 6 : 3.4, grande ? 5.6 : 3.2, c)
+  return t.contorno().ombra(5, 1.4, 9, 19)
+}
 export const steccato = () => {
   const t = griglia(18, 16, 1, 14)
   t.r(0, 5, 18, 2, R.assi[3]).r(0, 6, 18, 1, R.assi[1]).r(0, 10, 18, 2, R.assi[3]).r(0, 11, 18, 1, R.assi[1]).r(1, 2, 3, 12, R.assi[3]).r(1, 2, 1, 12, R.assi[4]).r(3, 2, 1, 12, R.assi[1])
   return t.contorno(R.legno[0])
 }
 export const palo = () => griglia(6, 20, 3, 18).r(2, 2, 3, 16, R.assi[3]).r(2, 2, 1, 16, R.assi[4]).r(4, 2, 1, 16, R.assi[1]).contorno(R.legno[0])
-export const cassetta = (n) => {
-  const t = griglia(30, 26, 15, 24)
-  t.r(13, 1, 3, 9, R.legno[2]).r(5, 1, 20, 7, R.crema[3]).r(5, 1, 20, 1, R.crema[4]).r(8, 4, 14, 1, R.legno[2])
-  cassa(t, 4, 12, 22, 12)
-  t.r(5, 11, 20, 3, '#4a3228')
-  for (let k = 0; k < n; k++) t.palla(7.5 + k * 3.6, 11.5, 2, 2.6, ['#d8b890', '#f6e4c8', '#fffaf0'])
-  return t.contorno().ombra(12, 2, 15, 23)
+// La cassetta sulla strada, in due pezzi: la roba si vede in mezzo.
+export const cassettaDietro = () => {
+  const t = griglia(34, 32, 17, 29)
+  t.r(15, 3, 3, 14, R.legno[2]).r(15, 3, 1, 14, R.legno[4]).r(6, 2, 22, 8, R.crema[3]).r(6, 2, 22, 1, R.crema[4]).r(6, 9, 22, 1, R.crema[1]).r(9, 5, 13, 1, R.legno[2]).r(9, 7, 8, 1, R.legno[2])
+  return t.r(3, 15, 28, 5, '#4a3228').contorno()
+}
+export const cassettaDavanti = () => {
+  const t = griglia(34, 32, 17, 29)
+  cassa(t, 3, 18, 28, 10)
+  return t.contorno().ombra(15, 2.2, 17, 28)
+}
+export const pozzo = () => {
+  const t = griglia(26, 32, 13, 29)
+  t.r(4, 9, 2, 14, R.legno[2]).r(20, 9, 2, 14, R.legno[1])
+  tegole(t, [[8, 2], [18, 2], [24, 11], [2, 11]], R.blu)
+  t.r(8, 1, 10, 1, R.blu[4]).r(6, 14, 14, 2, R.legno[3]).r(12, 15, 1, 5, R.assi[3]).r(11, 19, 4, 3, R.ferro[2])
+  t.palla(13, 22, 9, 3.4, [R.pietra[4]]).palla(13, 22, 6.6, 2, ['#2d6796', '#4a9fd8'])
+  blocchi(t, 4, 23, 18, 6, R.pietra, 3, 5)
+  return chiudi(t, 11, 13, 28)
+}
+export const tramoggia = () => {
+  const t = griglia(40, 46, 19, 42)
+  for (const x of [6, 29]) t.r(x, 20, 3, 21, R.legno[1]).r(x, 20, 1, 21, R.legno[3])
+  // l'imbuto di assi
+  t.poli([[4, 6], [34, 6], [24, 25], [14, 25]], (x) => R.assi[x % 5 === 0 ? 1 : x > 25 ? 2 : 3]).r(3, 4, 32, 3, R.assi[4]).r(3, 7, 32, 1, R.assi[0])
+  t.palla(19, 5, 13, 3, R.paglia, 0.4)
+  t.r(15, 25, 8, 4, R.ferro[2]).r(15, 25, 8, 1, R.ferro[4])
+  t.palla(30, 27, 5, 5, R.ferro).palla(30, 27, 1.6, 1.6, [R.ferro[0]]).l(30, 27, 35, 31, R.legno[3], 2)
+  // il sacco sotto, pieno
+  t.palla(19, 37, 8, 6, R.crema).r(13, 31, 12, 3, R.paglia[2]).r(13, 31, 12, 1, R.paglia[4]).r(16, 36, 6, 3, R.crema[1])
+  return chiudi(t, 17, 20, 41)
+}
+export const setaccio = () => {
+  const t = griglia(40, 42, 20, 38)
+  for (const x of [5, 32]) t.r(x, 8, 3, 29, R.legno[2]).r(x, 8, 1, 29, R.legno[4])
+  t.r(3, 6, 34, 3, R.legno[3]).r(3, 6, 34, 1, R.legno[4])
+  for (const x of [11, 28]) t.l(x, 9, x - 1, 17, R.assi[4])
+  // il vaglio appeso
+  t.poli([[6, 17], [34, 17], [32, 23], [8, 23]], R.legno[2]).r(6, 16, 28, 2, R.assi[4]).palla(20, 16, 11, 3, R.paglia, 0.5)
+  for (let x = 12; x < 30; x += 4) t.p(x, 25 + (x % 3), R.paglia[4]).p(x + 1, 28 + (x % 2), R.paglia[3])
+  // tre sacchetti di semi, ognuno del suo colore
+  for (const [x, c] of [[7, R.verde], [17, R.rosso], [27, R.blu]]) t.palla(x + 3, 33, 4.4, 4.4, R.crema).r(x, 32, 7, 3, c[3]).r(x + 1, 28, 5, 1, c[1])
+  return chiudi(t, 17, 20, 37)
+}
+export const carretto = () => {
+  const t = griglia(40, 30, 20, 27)
+  doghe(t, 4, 9, 28, 10, R.assi, 4)
+  t.r(4, 8, 28, 1, R.assi[4]).r(4, 18, 28, 2, R.legno[1]).l(31, 15, 39, 13, R.legno[2], 2)
+  for (const x of [8, 15, 22, 28]) t.palla(x, 7, 3.6, 3.4, x % 2 ? R.crema : R.assi)
+  t.palla(17, 20, 6.5, 6.5, [R.legno[1], R.legno[2], R.legno[3]]).palla(17, 20, 4.4, 4.4, ['#5a3a2c']).l(12, 20, 22, 20, R.legno[3]).l(17, 15, 17, 25, R.legno[3]).palla(17, 20, 1.6, 1.6, [R.assi[4]])
+  return t.contorno().ombra(16, 2, 19, 26)
+}
+export const bue = () => {
+  const t = griglia(34, 26, 17, 24)
+  const [b, o, m] = ['#b8784c', '#8f5638', '#5e3828']
+  for (const x of [6, 10, 20, 23]) t.r(x, 16, 3, 8, x % 2 ? o : b).r(x, 22, 3, 2, m)
+  t.r(4, 6, 22, 12, b).r(5, 5, 20, 1, '#d69a68').r(4, 15, 22, 3, o).r(19, 4, 5, 13, R.legno[1]).r(19, 4, 2, 13, R.legno[3])
+  t.r(25, 5, 8, 9, b).r(26, 10, 7, 4, '#e8c8a8').p(27, 12, m).p(31, 12, m).p(27, 8, '#241c2c').p(31, 8, '#241c2c').l(24, 5, 22, 1, '#f0e4c8', 2).l(32, 5, 33, 1, '#f0e4c8', 2)
+  return t.contorno().ombra(13, 2, 16, 23)
+}
+export const carro = () => {
+  const t = griglia(56, 38, 28, 35)
+  doghe(t, 3, 12, 46, 14, R.teal, 5)
+  t.r(3, 11, 46, 2, R.teal[4]).r(3, 25, 46, 2, R.legno[0]).l(48, 22, 55, 20, R.legno[2], 2)
+  for (const [x, y, c] of [[9, 9, R.paglia], [19, 8, R.crema], [29, 9, R.assi], [39, 8, R.paglia], [14, 4, R.crema], [25, 3, R.assi], [35, 4, R.crema]]) t.palla(x, y, 5.6, 4.6, c)
+  for (const x of [13, 39]) t.palla(x, 27, 7, 7, [R.legno[1], R.legno[2], R.legno[3]]).palla(x, 27, 4.8, 4.8, ['#5a3a2c']).l(x - 5, 27, x + 5, 27, R.legno[3]).l(x, 22, x, 32, R.legno[3]).palla(x, 27, 1.8, 1.8, [R.assi[4]])
+  return t.contorno().ombra(24, 2.4, 27, 34)
+}
+// --------------------------------------------------------------- il paese
+export const mercato = () => {
+  const t = griglia(56, 48, 28, 44)
+  t.r(6, 16, 3, 28, R.legno[2]).r(46, 16, 3, 28, R.legno[1])
+  cassa(t, 5, 31, 46, 12)
+  for (const [x, c] of [[12, ['#9a3574', '#cf5a98', '#ef8dbb']], [18, ['#cf5a98', '#ef8dbb', '#ffc4dc']], [27, R.paglia], [33, R.paglia], [42, ['#e8cbaa', '#fff7e8']], [47, ['#e8cbaa', '#fff7e8']]]) t.palla(x, 29, 3.4, 3.4, c)
+  for (let k = 0; k < 8; k++) t.r(2 + k * 6.5, 5, 7, 12, k % 2 ? R.crema[4] : R.rosso[2]).r(3 + k * 6.5, 17, 5, 2, k % 2 ? R.crema[2] : R.rosso[1])
+  t.r(2, 4, 52, 2, R.rosso[4])
+  return chiudi(t, 25, 28, 43)
+}
+export const fontana = () => {
+  const t = griglia(38, 34, 19, 31)
+  t.palla(19, 23, 17, 7, R.pietra).palla(19, 21, 14, 5, ['#2d6796', '#4a9fd8', '#7cc4e8'])
+  t.r(17, 9, 4, 13, R.pietra[3]).r(17, 9, 1, 13, R.pietra[4]).palla(19, 9, 7, 2.6, R.pietra).palla(19, 5, 2.4, 2.6, R.pietra)
+  for (const d of [-1, 1]) t.l(19 + d * 5, 9, 19 + d * 7, 19, '#c8f2fa')
+  return chiudi(t, 17, 19, 29)
+}
+export const campanile = () => {
+  const t = griglia(36, 88, 18, 84)
+  blocchi(t, 8, 26, 20, 58, R.crema, 5, 7)
+  scura(t, 23, 26, 5, 58, 0.16)
+  t.r(6, 38, 24, 2, R.pietra[3]).r(6, 24, 24, 3, R.pietra[3]).r(8, 79, 20, 5, R.pietra[2])
+  t.r(13, 28, 10, 10, '#33283a').palla(18, 32, 3.4, 4, R.paglia).r(15, 35, 7, 1, R.paglia[1])
+  tegole(t, [[18, 3], [20, 3], [31, 25], [5, 25]], R.rosso)
+  t.r(18, 0, 1, 4, R.ferro[1]).palla(18, 50, 5, 5, [R.crema[4]]).l(18, 50, 18, 47, '#33283a').l(18, 50, 20, 51, '#33283a')
+  porta(t, 14, 69, 9, 15)
+  return chiudi(t, 14, 19, 83)
+}
+export const locanda = () => {
+  const t = griglia(78, 76, 38, 72)
+  comignolo(t, 56, 6, 22)
+  intonaco(t, 8, 34, 60, 37)
+  blocchi(t, 8, 65, 60, 6, R.pietra, 3, 7)
+  for (const x of [8, 27, 46, 66]) t.r(x, 34, 2, 31, R.legno[1])
+  t.r(8, 48, 60, 2, R.legno[1])
+  scura(t, 8, 34, 60, 4, 0.3)
+  tegole(t, [[15, 12], [61, 12], [73, 36], [3, 36]], R.teal)
+  t.r(14, 11, 48, 2, R.teal[4]).r(3, 35, 70, 2, R.teal[0])
+  for (const x of [13, 32, 51]) finestra(t, x, 39, 9, 7)
+  finestra(t, 13, 53, 9, 7); finestra(t, 51, 53, 9, 7)
+  porta(t, 32, 52, 12, 19)
+  t.r(66, 44, 9, 1, R.ferro[1]).r(68, 46, 8, 7, R.legno[3]).r(69, 47, 6, 5, R.paglia[3])
+  return chiudi(t, 34, 39, 71)
 }
 export const camion = () => {
   const t = griglia(58, 36, 29, 33)

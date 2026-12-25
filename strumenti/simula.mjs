@@ -1,16 +1,16 @@
-// Fa giocare al computer la valle dall'inizio all'ultima missione e dice dopo
-// quanti minuti arriva ognuna.
+// Fa giocare al computer la valle e dice dopo quanti minuti arriva ogni traguardo.
 //
 //   npm run simula                       tre ritmi: svelto, normale, tranquillo
-//   npm run simula -- --salva CARTELLA   lascia li' una valle salvata dopo ogni missione
+//   npm run simula -- --salva CARTELLA   lascia li' una valle salvata dopo ogni traguardo
 //
 // Usa le regole vere del gioco. Un ritmo e' quanti secondi costa un gesto.
 
-import { writeFileSync } from 'node:fs'
+import { writeFileSync, mkdirSync } from 'node:fs'
 import { spawn } from 'node:child_process'
-import { valle, natura, edifici, mezzi, missioni, LARGA, indice, colonna, riga, trovaErrori } from '../src/game/config.js'
+import { natura, animali, edifici, mezzi, bottega, missioni, valle, roba, LARGA, indice, colonna, riga, trovaErrori } from '../src/game/config.js'
 import * as P from '../src/game/partita.js'
-import * as N from '../src/game/trasporti.js'
+import * as A from '../src/game/animali.js'
+import * as G from '../src/game/persone.js'
 import * as M from '../src/game/mercato.js'
 
 const errori = trovaErrori()
@@ -18,10 +18,12 @@ if (errori.length) {
   console.log(errori.join('\n'))
   process.exit(1)
 }
-const RITMI = { svelto: 0.14, normale: 0.26, tranquillo: 0.45 }
+const RITMI = { svelto: 0.22, normale: 0.4, tranquillo: 0.7 }
 const dopo = (che) => process.argv.includes(che) && process.argv[process.argv.indexOf(che) + 1]
-const MAX = 60 * 60 * 8
-const min = (s) => (s / 60).toFixed(1).padStart(6)
+const EXTRA = 6
+const MAX = 3600 * 5
+const SCADE = Date.now() + 50000
+const min = (s) => (s / 60).toFixed(1)
 
 if (!dopo('--ritmo')) {
   const giri = await Promise.all(Object.keys(RITMI).map((n) => new Promise((ok) => {
@@ -39,210 +41,262 @@ if (!dopo('--ritmo')) {
     console.log(n + ':\n' + t)
     process.exit(1)
   }
-  console.log('minuti'.padEnd(28) + Object.keys(r).map((n) => n.padStart(11)).join(''))
+  const riga_ = (nome, v) => console.log(nome.padEnd(34) + v.map((x) => String(x).padStart(11)).join(''))
+  riga_('minuti', Object.keys(r))
   missioni.elenco.forEach((m, k) => {
-    if (!k || missioni.elenco[k - 1].fase !== m.fase) console.log('-- ' + missioni.fasi[m.fase - 1].nome)
-    console.log(('   ' + m.nome).padEnd(28) + Object.values(r).map((x) => (x.quando[k] ? min(x.quando[k]) : 'mai').padStart(11)).join('') + (process.argv.includes('--soldi') ? String(r.normale.soldi[k]).padStart(10) + ' monete' : ''))
+    if (!k || missioni.elenco[k - 1].cap !== m.cap) console.log('-- ' + missioni.capitoli[m.cap - 1].nome)
+    riga_('   ' + m.nome, [...Object.values(r).map((x) => (x.quando[k] ? min(x.quando[k]) : 'mai')), ...(process.argv.includes('--soldi') ? [r.normale.foto[k]] : [])])
   })
-  for (const [nome, k] of [['pause (mani ferme) %', 'pause'], ['macchine alla fine', 'case'], ['nastri alla fine', 'nastri']]) console.log(nome.padEnd(28) + Object.values(r).map((x) => String(x[k]).padStart(11)).join(''))
-  for (const [n, x] of Object.entries(r)) if (x.bloccato) console.log(n + ' si e\' bloccato: ' + x.bloccato)
+  for (let k = 0; k < EXTRA; k++) riga_('   dopo: ' + (k + 1) + ' livelli del paese', Object.values(r).map((x) => (x.quando[missioni.elenco.length + k] ? min(x.quando[missioni.elenco.length + k]) : 'mai')))
+  riga_('mani ferme % per capitolo', Object.values(r).map((x) => x.pause.join('/')))
+  riga_('monete al minuto, alla fine', Object.values(r).map((x) => x.rende))
+  for (const [n, x] of Object.entries(r)) if (x.bloccato) console.log(n + ' si e\' fermato: ' + x.bloccato)
   process.exit(0)
 }
 
 // ------------------------------------------------------------- un giocatore
 const g = RITMI[dopo('--ritmo')]
 const cartella = dopo('--salva')
+if (cartella) mkdirSync(cartella, { recursive: true })
 const p = P.creaPartita()
 const quando = []
-const soldi = []
-const pause = missioni.fasi.map(() => [0, 0])
-let ultima = 0
-const aspetta = (s, vuoto) => {
-  const f = p.fase - 1
-  const n = Math.max(1, Math.round(s / 0.2))
-  for (let t = 0; t < n; t++) P.passo(p, s / n)
-  pause[f][vuoto ? 0 : 1] += s
-  for (const e of p.eventi) if (e.tipo === 'missione' && !e.missione.ordine) {
-    quando.push(p.tempo)
-    soldi.push(Math.round(p.monete))
-    ultima = p.tempo
-    if (cartella) writeFileSync(cartella + '/' + String(quando.length).padStart(2, '0') + '_' + e.missione.id + '.json', P.impacchetta(p))
-  }
-  p.eventi.length = 0
-}
-const casa = p.case[0]
-const mezzo = [colonna(casa) + 1.5, riga(casa) + 1.5]
-const fa = (gesto, i, mano, costo = 1) => P.applica(p, gesto, i, mano) && (aspetta(g * costo), true)
-const tipo = (id) => p.case.filter((i) => p.celle[i].id === id && !p.celle[i].fisso)
-const chiFa = (id) => (natura.semi[id] ? 'trattore' : id === 'legno' ? 'taglialegna' : Object.keys(edifici).find((k) => edifici[k].fuori?.[id]))
-
-function costruisci(id, vicino) {
-  if (P.divieto(p, id)) return -1
-  let posto = -1
-  if (edifici[id].vena) {
-    let d0 = 1e9
-    for (let i = 0; i < p.celle.length; i++) if (!P.nonCiSta(p, id, colonna(i), riga(i))) {
-      const d = Math.hypot(colonna(i) - vicino[0], riga(i) - vicino[1])
-      if (d < d0) [d0, posto] = [d, i]
+const foto = []
+const pause = missioni.capitoli.map(() => [0, 0])
+const incassi = []
+p.conto = (n) => incassi.push([p.tempo, n])
+let fine = false
+const traguardi = () => missioni.elenco.length + Math.max(0, p.paese - 12)
+function aspetta(s, ferme) {
+  const c = pause[P.capitolo(p) - 1]
+  c[1] += s
+  if (ferme) c[0] += s
+  for (let t = 0; t < s; t += 0.05) P.passo(p, 0.05)
+  for (const e of p.eventi.splice(0)) {
+    if (e.tipo === 'missione' || (e.tipo === 'paese' && p.missione >= missioni.elenco.length)) {
+      quando.push(p.tempo)
+      foto.push(Math.round(p.monete) + 'm ' + p.bestie.length + 'b ' + P.quantiEdifici(p, 'campo') + 'c ' + p.persone.length + 'p L' + p.paese + ' t' + p.lotti.length)
+      if (cartella) writeFileSync(cartella + '/' + String(quando.length).padStart(2, '0') + '_' + (e.missione?.id || 'livello' + p.paese) + '.json', P.impacchetta(p))
     }
-  } else posto = P.postoVicino(p, id, vicino[0], vicino[1], -1, 16)
-  if (posto < 0 || !P.costruisci(p, id, posto)) return -1
-  if (edifici[id].semi) p.celle[posto].seme = 'grano'
-  aspetta(g * 16)
-  return posto
-}
-const centroDi = (i) => [colonna(i) + 1.5, riga(i) + 1.5]
-const chiuse = {}
-const collega = (da, a) => {
-  if (p.nastri.some((n) => n.da === da && n.a === a)) return true
-  // una strada che non c'era non si ricerca finche' la mappa non cambia
-  const chiave = da + '-' + a
-  if (chiuse[chiave] === p.disegno) return false
-  const no = N.posaNastro(p, da, a)
-  if (no) chiuse[chiave] = p.disegno
-  aspetta(g * 8)
-  return !no
-}
-const versoScorte = (i) => {
-  const c = centroDi(i)
-  const v = p.case.filter((x) => p.celle[x].id === 'magazzino').sort((a, b) => Math.hypot(centroDi(a)[0] - c[0], centroDi(a)[1] - c[1]) - Math.hypot(centroDi(b)[0] - c[0], centroDi(b)[1] - c[1]))
-  return v.some((x) => collega(i, x))
-}
-
-const dalleScorte = (i) => {
-  const c = centroDi(i)
-  const v = p.case.filter((x) => p.celle[x].id === 'magazzino').sort((a, b) => Math.hypot(centroDi(a)[0] - c[0], centroDi(a)[1] - c[1]) - Math.hypot(centroDi(b)[0] - c[0], centroDi(b)[1] - c[1]))
-  return v.some((x) => collega(x, i))
-}
-
-// --- le mani: raccogli, semina, taglia, servi le macchine
-const RIGHE = [17, 18, 19, 20, 21]
-const orto = (n) => {
-  const v = []
-  for (const r of RIGHE) for (let c = 7; c < 17; c++) if (v.length < n && ['campo', undefined].includes(P.cosaIn(p, indice(c, r))?.t) && (p.celle[indice(c, r)] || P.libera(p, indice(c, r)))) v.push(indice(c, r))
-  return v
-}
-function coltiva(id, n) {
-  let fatto = false
-  for (const i of orto(n)) {
-    const o = p.celle[i]
-    if (P.maturo(o) || P.assetato(o)) fatto = fa('cura', i, {}) || fatto
-    if (!p.celle[i] && !P.ha(p, 'seminatrice')) fatto = fa('zappa', i, {}) || fatto
-    if (!p.celle[i]?.seme) fatto = fa('semina', i, { tipo: 'seme', id }) || fatto
-    if (P.assetato(p.celle[i])) fa('cura', i, {})
   }
-  return fatto
+  if (quando.length >= missioni.elenco.length + EXTRA) fine = true
 }
-function taglia() {
-  const i = p.celle.findIndex((o, i) => o?.t === 'albero' && o.cresce >= 1 && P.aperta(p, i))
-  if (i < 0) return false
-  while (P.applica(p, 'colpisci', i, {}) && p.celle[i]) aspetta(natura.mani.colpo_ogni_s)
-  if (P.ha(p, 'alberello')) fa('semina', i, { tipo: 'seme', id: 'alberello' }, 2)
-  aspetta(g * 2)
-  return true
-}
-const aMano = (id) => {
-  if (P.quanti(p, id) >= P.tetto(p) * 0.8) return false
-  return natura.semi[id] ? coltiva(id, p.fase === 1 ? 24 : 45) : id === 'legno' ? taglia() : false
-}
-function servi() {
-  let fatto = false
-  for (const i of p.case) {
-    const o = p.celle[i]
-    const d = edifici[o.id]
-    if (!d.fuori && !d.passo_s) continue
-    const pieno = Object.values(o.fuori).some((n) => n >= P.forza(o)) && !p.nastri.some((n) => n.da === i)
-    const vuoto = Object.keys(d.dentro || {}).some((x) => P.entra(p, i, x) >= 2 * d.dentro[x] && P.quanti(p, x) >= d.dentro[x])
-    if (pieno || vuoto) fatto = fa('servi', i, {}, 2) || fatto
-  }
-  return fatto
-}
-const spingi = () => {
-  const v = p.case.filter((i) => (p.celle[i].gira > 0 || edifici[p.celle[i].id].passo_s) && !(p.celle[i].spinta > 1))
-  return v.slice(0, 4).filter((i) => fa('servi', i, {}, 1.5)).length > 0
-}
+const gesto = (k = 1) => aspetta(g * k)
+const conto = (id) => P.quanti(p, id) + M.quantiInArrivo(p, id)
+const colture = () => Object.keys(natura.semi).filter((s) => P.ha(p, 's_' + s))
+const rende = (s) => (s === 'fieno' ? 0 : ((roba[s].prezzo * natura.semi[s].resa - bottega['s_' + s].prezzo / bottega['s_' + s].pezzi) / (natura.semi[s].cresce_s + 12)))
 
-// --- la fabbrica: una linea per ogni cosa, coi nastri
-const linee = {}
-let doppie = 0
-function linea(id, verso) {
-  const k = chiFa(id)
-  if (!k || !P.ha(p, k)) return false
-  const chiave = id + (verso ?? '#' + doppie)
-  let v = linee[chiave]
-  if (!v || !p.celle[v]) {
-    const giusto = (i) => (k !== 'trattore' || p.celle[i].seme === id)
-    // una macchina gia' fatta e ancora senza nastro in uscita va bene
-    v = tipo(k).find((i) => giusto(i) && !p.nastri.some((n) => n.da === i) && !Object.values(linee).includes(i))
-    if (v === undefined) {
-      v = costruisci(k, verso === undefined ? mezzo : centroDi(verso))
-      if (v < 0) return false
-      if (k === 'trattore') p.celle[v].seme = id
-    }
-    linee[chiave] = v
-  }
-  const fuori = verso === undefined ? versoScorte(v) : collega(v, verso)
-  if (!fuori) return false
-  // se una linea diretta non passa, si prende dalle scorte del magazzino piu' vicino
-  return Object.keys(edifici[k].dentro || {}).every((x) => linea(x, v) || (dalleScorte(v) && linea(x)))
+function posto(id) {
+  const casa = P.trova(p, 'casa')
+  let scelto = -1
+  let d0 = 1e9
+  p.celle.forEach((_, i) => {
+    if (P.nonCiSta(p, id, colonna(i), riga(i))) return
+    let d = Math.hypot(colonna(i) - colonna(casa) - 4, riga(i) - riga(casa) - 3)
+    if (id === 'campo') d += (colonna(i) % 2) * 3 + (riga(i) % 2) * 3
+    if (d < d0) [d0, scelto] = [d, i]
+  })
+  return scelto
 }
-let raddoppio = 0
-function investi() {
+function costruisci(id) {
+  if (P.divieto(p, id)) return false
+  const i = posto(id)
+  if (i < 0) return terreno()
+  gesto(5)
+  return P.costruisci(p, id, i)
+}
+const terreno = () => {
+  if (!P.ha(p, 'terreni') || p.lotti.length >= valle.lotti.length || p.monete < P.prezzoLotto(p)) return false
+  const l = valle.lotti.filter((x) => !p.lotti.includes(x.id) && P.confina(p, x)).sort((a, b) => b.da[1] - a.da[1])[0]
+  gesto(4)
+  return P.compraLotto(p, l.id)
+}
+const bestia = (s) => {
+  if (!P.ha(p, s)) return false
+  if (A.casaPer(p, s) < 0) {
+    const case_ = s === 'gallina' ? ['pollaio', 'nido'] : ['stalla', 'pascolo']
+    const id = case_.find((x) => P.ha(p, x))
+    return id ? costruisci(id) : false
+  }
+  if (M.nonSiCompra(p, s)) return false
+  gesto(3)
+  return M.compraBestia(p, s)
+}
+const persona = (mestiere) => {
+  if (!P.ha(p, 'persone') || p.monete < G.prezzo(p)) return false
+  gesto(3)
+  return G.assumi(p, mestiere)
+}
+// Spende: prima quello che chiede il traguardo, poi quello che rende di piu'.
+function spendi() {
   const m = M.missioneDi(p)
-  const chiesti = Object.keys(m.vuole || {}).filter((id) => M.manca(p, id))
-  // dove portano le linee che non ci stanno piu'
-  if (P.ha(p, 'magazzino')) for (const l of valle.lotti) if (l.prezzo && l.fase <= p.fase && !p.lotti.includes(l.id) && (m.lotto === l.id || p.monete > l.prezzo * 1.5)) {
-    P.compraLotto(p, l.id)
-    aspetta(g * 10)
-    costruisci('magazzino', [(l.da[0] + l.a[0]) / 2 + 0.5, (l.da[1] + l.a[1]) / 2 + 0.5])
+  const [q] = Object.keys(m.vuole || { x: 1 })
+  const [tipo, che] = q.split(':')
+  // le provviste
+  const semi = colture().sort((a, b) => rende(b) - rende(a))
+  const campi = P.quantiEdifici(p, 'campo')
+  const coltivo = scelte()
+  if (campi) for (const s of new Set(coltivo)) if (conto('s_' + s) < 6 && p.monete >= bottega['s_' + s].prezzo) {
+    gesto(1.5)
+    M.compra(p, 's_' + s)
+  }
+  const galline = A.quante(p, 'gallina')
+  if (P.ha(p, 'becchime') && conto('becchime') < galline * 1.5 + 2 && p.monete >= bottega.becchime.prezzo && !P.quantiEdifici(p, 'tramoggia')) {
+    gesto(1.5)
+    M.compra(p, 'becchime')
+  }
+  if (tipo === 'comprato') return M.compra(p, che)
+  if (tipo === 'animali') return bestia(che)
+  if (tipo === 'ha') return costruisci(che) || assi(che)
+  if (tipo === 'terreni') return terreno()
+  if (tipo === 'mezzo') return M.compraMezzo(p)
+  if (tipo === 'persone') return persona(p.persone.some((w) => w.mestiere === 'campi') ? (p.persone.some((w) => w.mestiere === 'animali') ? 'trasporti' : 'animali') : 'campi')
+  const serve = { 'raccolto:rapa': 'campo', 'raccolto:becchime': 'tramoggia', 'venduto:farina': 'mulino', semi: 'setaccio' }[q]
+  if (serve && !P.quantiEdifici(p, serve)) return costruisci(serve) || assi(serve)
+  if (q === 'raccolto:lana' && !A.quante(p, 'pecora')) return bestia('pecora')
+  if (q === 'raccolto:latte' && !A.quante(p, 'mucca')) return bestia('mucca')
+  // si investe tenendo da parte qualcosa
+  const cassa = p.monete
+  if (P.ha(p, 'mezzi') && mezzi[p.mezzo.liv + 1] && cassa > mezzi[p.mezzo.liv + 1].prezzo * 1.1 && M.posto(p) < 6) return M.compraMezzo(p)
+  if (P.ha(p, 'tramoggia') && !P.quantiEdifici(p, 'tramoggia') && !P.divieto(p, 'tramoggia')) return costruisci('tramoggia')
+  if (P.ha(p, 'persone') && cassa > G.prezzo(p) * 1.4 && p.persone.length < Math.min(8, Math.ceil(campi / 4 + p.bestie.length / 12))) return persona(['campi', 'animali', 'trasporti', 'campi', 'animali', 'campi', 'trasporti', 'campi'][p.persone.length])
+  if (galline < 8 + p.paese && cassa > M.prezzoBestia(p, 'gallina') * 1.3 && bestia('gallina')) return true
+  if (campi < 5 + p.persone.filter((w) => w.mestiere === 'campi').length * 4 && P.ha(p, 'campo') && cassa > P.prezzoDi(p, 'campo') * 1.5 + 15 && costruisci('campo')) return true
+  for (const s of ['mucca', 'pecora']) if (P.ha(p, s) && A.quante(p, s) < 4 + p.paese * 0.8 && cassa > M.prezzoBestia(p, s) * 1.3 && bestia(s)) return true
+  if (P.ha(p, 'persone')) for (const w of p.persone) if (G.prezzoAttrezzi(w) && cassa > G.prezzoAttrezzi(w) * 3) return G.attrezza(p, w.id)
+  if (P.ha(p, 'livelli')) for (const i of p.case) {
+    const n = P.prezzoLivello(p.celle[i])
+    if (n && cassa > n * 2.5) return P.migliora(p, i)
+  }
+  if (cassa > P.prezzoLotto(p) * 2.5 && p.lotti.length < 9 && terreno()) return true
+  return p.missione > 20 && cassa > M.prezzoOpera(p) * 4 && M.opera(p)
+}
+const assi = (id) => {
+  const n = edifici[id].assi || 0
+  if (n > conto('assi') && p.monete >= bottega.assi.prezzo && P.ha(p, 'assi')) return M.compra(p, 'assi')
+  return false
+}
+// Che cosa seminare: quello che chiede il traguardo, poi gli ordini, poi quello che rende.
+function scelte() {
+  const m = M.missioneDi(p)
+  const che = Object.keys(m.vuole || {})[0]?.split(':')[1]
+  const v = []
+  const mie = colture()
+  if (mie.includes(che)) v.push(che)
+  if ((che === 'farina' || che === 'becchime' || P.quantiEdifici(p, 'mulino') + P.quantiEdifici(p, 'tramoggia') > 0) && P.quanti(p, 'grano') < 24) v.push('grano')
+  if (P.quantiEdifici(p, 'stalla') && P.quanti(p, 'fieno') < 40) v.push('fieno')
+  for (const s of mie) if (M.mancaOrdini(p, s) > P.quanti(p, s)) v.push(s)
+  v.push(mie.filter((s) => s !== 'fieno').sort((a, b) => rende(b) - rende(a))[0])
+  return v.filter(Boolean)
+}
+function mani() {
+  if (P.ha(p, 'pollaio') && P.quanti(p, 'legna') < 18 && legna(18)) return true
+  const alberi = p.celle.filter((o, i) => o?.t === 'albero' && !natura.frutti[o.specie] && P.aperta(p, i)).length
+  if (alberi < 10 && pianta()) return true
+  const aiuta = (m) => p.persone.filter((w) => w.mestiere === m).length
+  // bestie
+  for (const b of p.bestie) if (b.pronto && (!aiuta('animali') || Math.random() < 0.3)) {
+    gesto(0.5)
+    while (b.pronto && P.spazio(p, animali[b.s].da) >= animali[b.s].quanti) {
+      A.raccogli(p, b)
+      aspetta(natura.mani.colpo_ogni_s)
+    }
     return true
   }
-  if (m.compra && !M.nonSiCompra(p, m.compra)) return M.compraMezzo(p, m.compra), aspetta(g * 10), true
-  if (p.fase < 3) {
-    for (const id of ['segheria', 'mulino', 'forno']) if (P.ha(p, id) && !tipo(id).length && !P.divieto(p, id)) return costruisci(id, [15.5, 24]) >= 0
-    if (P.ha(p, 'irrigatore') && tipo('irrigatore').length < 1 && !P.divieto(p, 'irrigatore') && p.monete > 100) return costruisci('irrigatore', [10.5, 19.5]) >= 0
-    return false
+  const affamate = p.bestie.filter((b) => b.s === 'gallina' && b.sazio <= 0 && !(p.celle[b.casa]?.dentro.becchime > 0))
+  if (affamate.length > p.grani.length && P.quanti(p, 'becchime') > 0 && !edifici[p.celle[affamate[0].casa]?.id]?.mangiatoia) {
+    A.spargi(p, affamate[0].x + 0.4, affamate[0].y) || A.spargi(p, affamate[0].tx, affamate[0].ty)
+    gesto(0.6)
+    return true
   }
-  const n0 = p.case.length + p.nastri.length
-  for (const id of chiesti.length ? chiesti : ['mobile', 'torta', 'ingranaggio', 'lingotto', 'pane', 'asse']) if (!linea(id) && chiesti.length) break
-  if (p.case.length + p.nastri.length !== n0) return true
-  // una missione che non finisce mai vuole una linea in piu'
-  if (p.tempo - Math.max(ultima, raddoppio) > 420 && p.monete > 3e5) {
-    raddoppio = p.tempo
-    doppie++
+  for (const b of p.bestie) if (b.sazio <= 0 && p.celle[b.casa]?.erba && !b.pronto && b.ferma && !b.morde && !aiuta('animali')) {
+    A.guida(p, b, ...A.erbaAlta(p, b))
+    gesto(1.5)
+    return true
   }
-  // poi si migliora quello che c'e', partendo dal meno caro
-  if (P.ha(p, 'livelli')) {
-    const v = p.case.filter((i) => P.siMigliora(p.celle[i]) && p.celle[i].liv < P.livelloMassimo(p)).sort((a, b) => P.prezzoLivello(p, a) - P.prezzoLivello(p, b))[0]
-    const soglia = m.compra ? 0.35 : 0.9
-    if (v !== undefined && P.prezzoLivello(p, v) < p.monete * soglia) return P.migliora(p, v), aspetta(g * 6), true
+  // la cassetta
+  if (M.posto(p) > 0 && M.pronti(p) >= Math.min(p.missione < 5 ? 3 : 5, M.posto(p))) {
+    P.servi(p, P.trova(p, 'cassetta'))
+    gesto()
+    return true
   }
-  const auto = p.mezzi.at(-1).id
-  if (!M.nonSiCompra(p, auto) && M.prezzoMezzo(p, auto) < p.monete * 0.4) return M.compraMezzo(p, auto), aspetta(g * 6), true
+  // edifici: svuota e riempi
+  for (const i of p.case) {
+    const o = p.celle[i]
+    if (o.id === 'cassetta' || o.id === 'campo') continue
+    const n = Object.values(o.fuori).reduce((a, b) => a + b, 0)
+    const manca = P.siMangia(o).some((id) => P.quanti(p, id) > 3 && P.entra(o, id) >= 4)
+    if (Object.keys(o.fuori).some((id) => o.fuori[id] && P.spazio(p, id) > 0) && n >= (o.id === 'nido' ? 1 : 5) || manca) {
+      P.servi(p, i)
+      gesto()
+      return true
+    }
+    if (o.id === 'setaccio') o.scelta = scelte()[0]
+  }
+  const frutto = p.celle.findIndex((o, k) => P.carico(o) && P.aperta(p, k) && P.spazio(p, natura.frutti[o.specie].da) > 0)
+  if (frutto >= 0) {
+    P.cogli(p, frutto)
+    gesto(1.2)
+    return true
+  }
+  // i campi: una passata tocca quattro zolle
+  const semi = scelte()
+  let toccate = 0
+  for (const i of p.case) if (p.celle[i].id === 'campo') p.celle[i].zolle.forEach((z, k) => {
+    if (toccate >= 6) return
+    const j = i + (k % 2) + Math.floor(k / 2) * LARGA
+    const s = semi[Math.floor((i % 7) + k / 4) % semi.length] || semi[0]
+    const id = !z.zappata || z.seme ? (z.seme && !z.conc && P.quanti(p, 'concime') ? 'concime' : null) : P.quanti(p, 's_' + s) ? 's_' + s : semi.map((x) => 's_' + x).find((x) => P.quanti(p, x) > 0)
+    if (P.maturo(z) && P.spazio(p, z.seme) <= 0) return
+    if (P.lavoraZolla(p, j, { id })) toccate++
+  })
+  if (toccate) {
+    gesto(0.4 + toccate * 0.3)
+    return true
+  }
+  return legna(P.ha(p, 'pascolo') ? 40 : 30)
+}
+// La legna: serve per costruire, e quello che avanza si vende.
+function legna(basta) {
+  if (P.ha(p, 'legna') && P.quanti(p, 'legna') < basta) {
+    const i = p.celle.findIndex((o, k) => o?.t === 'albero' && !natura.frutti[o.specie] && o.cresce >= 1 && P.aperta(p, k))
+    if (i >= 0) {
+      for (let k = 0; k < natura.albero.colpi && p.celle[i]; k++) {
+        P.colpisci(p, i)
+        aspetta(natura.mani.colpo_ogni_s)
+      }
+      return true
+    }
+  }
+  return pianta()
+}
+function pianta() {
+  if (P.quanti(p, 'alberello') > 0) {
+    const i = p.celle.findIndex((o, k) => P.libera(p, k) && riga(k) % 3 === 0 && colonna(k) % 2 === 0 && (colonna(k) < 8 || colonna(k) > 15 || riga(k) < 27))
+    if (i >= 0) {
+      P.pianta(p, i, 'alberello')
+      gesto()
+      return true
+    }
+  }
   return false
 }
 
-while (quando.length < missioni.elenco.length && p.tempo < MAX && p.tempo - ultima < 2400) {
-  const m = M.missioneDi(p)
-  let fatto = investi()
-  const mio = p.mezzi.find((x) => !mezzi[x.id].da_solo)
-  if (mio?.stato === 'fermo') {
-    const { n, finisce } = M.caricoPronto(p, mio)
-    if (n >= mezzi[mio.id].porta || finisce) fatto = M.manda(p) && (aspetta(g * 4), true)
+let guarda = 0
+while (!fine && p.tempo < MAX && Date.now() < SCADE) {
+  if (p.missione === 0) {
+    const b = p.bestie[0]
+    A.spargi(p, Math.min(15.4, b.x - 0.3), b.y)
+    aspetta(1 + g * 2)
+    continue
   }
-  fatto = servi() || fatto
-  if (p.fase < 3 || !p.nastri.length) {
-    const serve = new Set()
-    const base = (id) => (natura.semi[id] || id === 'legno' ? serve.add(id) : Object.keys(edifici[chiFa(id)].dentro).forEach(base))
-    for (const id of Object.keys(m.vuole || { [p.fase === 1 ? 'grano' : 'pane']: 1, asse: 1 })) if (natura.semi[id] || id === 'legno' || P.ha(p, chiFa(id))) base(id)
-    for (const id of serve) fatto = aMano(id) || fatto
-    // finito il necessario non si sta fermi: si fa altro da vendere
-    if (!fatto) fatto = aMano('grano') || aMano('legno') || spingi()
-  } else fatto = spingi() || fatto
-  if (!fatto) aspetta(0.5, true)
+  if (p.tempo > guarda) {
+    guarda = p.tempo + 2.5 + g * 3
+    if (spendi()) {
+      aspetta(0.05)
+      continue
+    }
+  }
+  if (!mani()) aspetta(0.4, true)
 }
-const tot = (k) => pause.reduce((a, x) => a + x[k], 0)
-console.log(JSON.stringify({
-  quando, soldi, pause: pause.map(([v, l]) => (v + l ? Math.round((100 * v) / (v + l)) : '-')).join('/'), case: p.case.length, nastri: p.nastri.length,
-  bloccato: quando.length < missioni.elenco.length && (M.missioneDi(p).id + ' ' + JSON.stringify(p.fatto) + ' monete ' + Math.round(p.monete) + ' roba ' + JSON.stringify(p.roba) + ' ' + p.case.map((i) => p.celle[i].id + p.celle[i].liv + ':' + (P.fermo(p, i)?.testo || 'ok')).join(', '))
-}))
+const u = incassi.filter(([t]) => t > p.tempo - 600).reduce((a, [, n]) => a + n, 0)
+console.log(JSON.stringify({ quando, foto, pause: pause.map(([a, b]) => (b ? Math.round((100 * a) / b) : 0)), rende: Math.round(u / 10), bloccato: fine ? null : M.missioneDi(p).nome + ' ' + M.obiettivo(p).join('/') + ' monete ' + Math.round(p.monete) + ' ' + JSON.stringify(p.roba) + JSON.stringify(p.cassetta) }))
