@@ -335,6 +335,20 @@ export function altri(S, serie) {
   S.mietitrice = { lato: serie(2, (f) => mietitrice('lato', f)), su: serie(2, (f) => mietitrice('su', f)), giu: serie(2, (f) => mietitrice('giu', f)) }
   S.golem = serie(2, golem)
   S.dirigibile = serie(2, dirigibile)
+  const segno = (f) => {
+    const t = griglia(16, 16, 8, 8)
+    f(t)
+    return t.contorno().fine()
+  }
+  S.attrezzi.lente = segno((t) => {
+    t.l(10, 10, 14, 14, LEGNO[2], 2).palla(6.5, 6.5, 5.6, 5.6, [FERRO[1], FERRO[2], FERRO[3]]).palla(6.5, 6.5, 4, 4, ['#8fcfe4', '#c8f2fa'])
+  })
+  S.attrezzi.quaderno = segno((t) => {
+    t.r(2, 2, 12, 12, '#7f3b34').r(2, 2, 2, 12, '#5a2826').r(4, 2, 10, 1, '#a65a4c').r(5, 12, 9, 2, TELA[3]).r(5, 13, 9, 1, TELA[1]).r(6, 5, 6, 1, ORO[3]).r(6, 7, 4, 1, ORO[2])
+  })
+  S.attrezzi.sacca = segno((t) => {
+    t.palla(8, 10, 5.6, 5, TELA).r(5, 3, 6, 3, TELA[2]).r(5, 5, 6, 1, '#7f4a5e').r(4, 2, 8, 1, TELA[4]).p(7, 10, PAGLIA[1]).p(9, 9, PAGLIA[1]).p(8, 12, PAGLIA[1])
+  })
   // la staccionata si unisce ai lati: 1 destra, 2 sinistra, 4 sopra, 8 sotto
   S.staccionata = serie(16, (m) => {
     const t = griglia(16, 22, 8, 19)

@@ -66,6 +66,7 @@ export function creaSuono(scelte) {
     semina: (n) => suona(nota(3 + (n % 5)), 0.09, 0.07, 'sine', 0, nota(5 + (n % 5))),
     acqua: () => { suona(620 + Math.random() * 500, 0.11, 0.07, 'sine', 0, 1500); soffio(3000, 0.12, 0.04, 1) },
     raccolto: (n) => { const f = nota(3 + (n % 15)); suona(f, 0.24, 0.15, 'triangle'); suona(f * 2, 0.16, 0.05) },
+    cristallo: (n) => { const f = nota(8 + (n % 10)); suona(f, 0.5, 0.1); suona(f * 2.01, 0.35, 0.05); suona(f * 3.02, 0.2, 0.02) },
     passata: () => [5, 7, 9, 12].forEach((n, k) => suona(nota(n), 0.4, 0.12, 'triangle', k * 0.06)),
     preso: () => suona(1250, 0.05, 0.025),
     servi: () => { suona(nota(4), 0.13, 0.12, 'triangle'); suona(nota(7), 0.2, 0.12, 'triangle', 0.07) },

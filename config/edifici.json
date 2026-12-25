@@ -7,7 +7,8 @@
       "legno": 6,
       "pietra": 3
     },
-    "massimo": 1
+    "massimo": 1,
+    "gruppo": "lavoro"
   },
   "pollaio": {
     "nome": "Pollaio",
@@ -27,7 +28,8 @@
       "s": 9
     },
     "capienza": 10,
-    "galline": 3
+    "galline": 3,
+    "gruppo": "lavoro"
   },
   "dispensa": {
     "nome": "Dispensa",
@@ -37,7 +39,8 @@
       "asse": 14,
       "corda": 5
     },
-    "posti": 40
+    "posti": 40,
+    "gruppo": "aiuti"
   },
   "ruota": {
     "nome": "Ruota ad acqua",
@@ -50,7 +53,8 @@
     },
     "forza": 4,
     "riva": true,
-    "dove": "Tocca la riva del ruscello."
+    "dove": "Tocca la riva del ruscello.",
+    "gruppo": "aiuti"
   },
   "segheria": {
     "nome": "Segheria",
@@ -71,7 +75,8 @@
       },
       "s": 3
     },
-    "capienza": 12
+    "capienza": 12,
+    "gruppo": "lavoro"
   },
   "irrigatore": {
     "nome": "Irrigatore",
@@ -84,7 +89,8 @@
     },
     "usa": 1,
     "annaffia": 1.6,
-    "dove": "In mezzo ai campi: bagna quelli attorno."
+    "dove": "In mezzo ai campi: bagna quelli attorno.",
+    "gruppo": "aiuti"
   },
   "macina": {
     "nome": "Macina",
@@ -105,7 +111,8 @@
       },
       "s": 3.5
     },
-    "capienza": 16
+    "capienza": 16,
+    "gruppo": "lavoro"
   },
   "forno": {
     "nome": "Forno",
@@ -125,7 +132,8 @@
       },
       "s": 6
     },
-    "capienza": 12
+    "capienza": 12,
+    "gruppo": "lavoro"
   },
   "alveare": {
     "nome": "Alveare",
@@ -147,7 +155,8 @@
       "seme": "lavanda",
       "raggio": 2.9
     },
-    "dove": "Vicino a un campo di lavanda."
+    "dove": "Vicino a un campo di lavanda.",
+    "gruppo": "lavoro"
   },
   "trivella": {
     "nome": "Trivella",
@@ -162,7 +171,8 @@
     "scava_s": 3.2,
     "capienza": 20,
     "accanto": "vena",
-    "dove": "Attaccata a una vena di rame, di pietra o di argilla."
+    "dove": "Attaccata a una vena di rame, di pietra o di argilla.",
+    "gruppo": "aiuti"
   },
   "fonderia": {
     "nome": "Fonderia",
@@ -183,7 +193,8 @@
       },
       "s": 4.5
     },
-    "capienza": 16
+    "capienza": 16,
+    "gruppo": "lavoro"
   },
   "caldaia": {
     "nome": "Caldaia",
@@ -194,7 +205,8 @@
       "pietra": 24,
       "argilla": 12
     },
-    "forza": 8
+    "forza": 8,
+    "gruppo": "aiuti"
   },
   "officina": {
     "nome": "Officina",
@@ -207,7 +219,8 @@
     },
     "usa": 2,
     "capienza": 16,
-    "officina": 5
+    "officina": 5,
+    "gruppo": "lavoro"
   },
   "telaio": {
     "nome": "Telaio",
@@ -228,7 +241,8 @@
       "s": 4.5
     },
     "capienza": 16,
-    "usa": 1
+    "usa": 1,
+    "gruppo": "lavoro"
   },
   "cucina": {
     "nome": "Cucina",
@@ -250,7 +264,8 @@
       },
       "s": 7
     },
-    "capienza": 12
+    "capienza": 12,
+    "gruppo": "lavoro"
   },
   "rimessa": {
     "nome": "Mietitrice",
@@ -264,7 +279,8 @@
     },
     "usa": 2,
     "mietitrice": true,
-    "dove": "Vicino ai campi. Poi le disegni il giro col dito."
+    "dove": "Vicino ai campi. Poi le disegni il giro col dito.",
+    "gruppo": "aiuti"
   },
   "cristalleria": {
     "nome": "Cristalleria",
@@ -286,7 +302,8 @@
       "s": 5
     },
     "capienza": 16,
-    "usa": 2
+    "usa": 2,
+    "gruppo": "lavoro"
   },
   "distilleria": {
     "nome": "Distilleria",
@@ -308,7 +325,8 @@
       "s": 8
     },
     "capienza": 12,
-    "usa": 1
+    "usa": 1,
+    "gruppo": "lavoro"
   },
   "custode": {
     "nome": "Custode di pietra",
@@ -320,7 +338,8 @@
       "pistone": 4
     },
     "custode": true,
-    "dove": "In mezzo al bosco, o dove l'erba cresce sempre."
+    "dove": "In mezzo al bosco, o dove l'erba cresce sempre.",
+    "gruppo": "aiuti"
   },
   "attracco": {
     "nome": "Dirigibile",
@@ -332,7 +351,8 @@
       "lume": 8,
       "pistone": 6
     },
-    "dirigibile": true
+    "dirigibile": true,
+    "gruppo": "aiuti"
   },
   "sentiero": {
     "nome": "Sentiero",
@@ -341,7 +361,8 @@
     "costo": {
       "pietra": 1
     },
-    "decoro": 1
+    "decoro": 1,
+    "gruppo": "abbellire"
   },
   "staccionata": {
     "nome": "Staccionata",
@@ -350,7 +371,8 @@
     "costo": {
       "legno": 1
     },
-    "decoro": 1
+    "decoro": 1,
+    "gruppo": "abbellire"
   },
   "aiuola": {
     "nome": "Aiuola",
@@ -360,7 +382,8 @@
       "fibra": 4,
       "ghianda": 1
     },
-    "decoro": 1
+    "decoro": 1,
+    "gruppo": "abbellire"
   },
   "lanterna": {
     "nome": "Lanterna",
@@ -370,7 +393,8 @@
       "asse": 2,
       "miele": 1
     },
-    "decoro": 2
+    "decoro": 2,
+    "gruppo": "abbellire"
   },
   "fontana": {
     "nome": "Fontana",
@@ -380,6 +404,7 @@
       "pietra": 40,
       "lingotto": 4
     },
-    "decoro": 3
+    "decoro": 3,
+    "gruppo": "abbellire"
   }
 }

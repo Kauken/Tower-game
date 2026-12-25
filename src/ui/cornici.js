@@ -1,7 +1,7 @@
 // Le cornici dell'interfaccia, disegnate con lo stesso pennello del gioco:
 // legno intorno, pergamena dentro. Il foglio di stile le usa come bordi.
 
-import { griglia, rumore } from '../game/pixel.js'
+import { griglia } from '../game/pixel.js'
 
 const SCURO = '#4a1a10'
 // anelli: i colori dal bordo verso l'interno; fondo: la tinta che riempie.
@@ -41,8 +41,4 @@ export function mettiCornici() {
     oro: cornice([SCURO, ['#fffbd0', '#e8a83a'], '#ffe27a'], '#ffe27a')
   }
   for (const [k, v] of Object.entries(tutte)) document.documentElement.style.setProperty('--' + k, 'url(' + v + ')')
-  // il legno a vista dietro ai pannelli lunghi
-  const t = griglia(32, 16, 0, 0)
-  for (let y = 0; y < 16; y++) for (let x = 0; x < 32; x++) t.p(x, y, y % 8 === 7 ? '#8a4a1c' : y % 8 === 0 ? '#d98a3c' : rumore(x >> 2, y) > 0.7 ? '#b8692a' : '#c67830')
-  document.documentElement.style.setProperty('--assi', 'url(' + t.immagine().toDataURL() + ')')
 }

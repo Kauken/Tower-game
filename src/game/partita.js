@@ -354,7 +354,8 @@ export function siMette(p, id, i, mia) {
   if (!dentro(c0, r0) || !dentro(c0 + lato - 1, r0 + lato - 1)) return false
   for (let r = r0; r < r0 + lato; r++) for (let c = c0; c < c0 + lato; c++) {
     const j = indice(c, r)
-    if (!libera(p, j, mia) || p.coperte[j] || !aperta(p, j)) return false
+    // l'erba alta si falcia da sola quando ci si costruisce sopra
+    if ((!libera(p, j, mia) && p.celle[j]?.t !== 'erba') || p.coperte[j] || !aperta(p, j)) return false
   }
   if (accanto) return !!venaAccanto(p, i, lato)
   if (!riva) return true
