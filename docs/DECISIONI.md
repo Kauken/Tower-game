@@ -22,6 +22,7 @@ Il sito mostra ancora il gioco dell'isola. Metterci Vallechiara vuol dire render
 - 2026-12-24: **PERCHÉ TORRE DI GUARDIA ANNOIAVA.** Risposta: *"Guardavo e basta"* e *"L'aspetto o l'atmosfera"*. Da qui le regole 11 e 14 di `CLAUDE.md`.
 - 2026-12-24: **NESSUN PERSONAGGIO.** Quinta conferma. Si guarda dall'alto e si agisce col dito.
 - 2026-12-24: **VALLE FANTASY.** Prati luminosi, ruscelli, macchine di legno e ottone, poi vapore e cristalli.
+- 2026-12-25: **L'ASPETTO È PIXEL ART.** Parole dell'autore, davanti alla prima versione disegnata a forme morbide: *"No la grafica cosi non mi piace proprio, falla piu alla stardew valley, troppo brutta cosi"*. Rifatto tutto: scena, oggetti, pannelli e scritte. Disegni originali: lo stile si prende, i disegni degli altri giochi no.
 - 2026-12-24: **Prima due ere fatte bene, poi il resto.** Scelta di progetto, detta all'autore: si prova prima di costruire tutto.
 - 2026-12-24: **Il paniere è uno solo per tutta la valle.** Scelta di progetto. Nell'isola non c'era un magazzino centrale perché il gioco era il trasporto; qui nessuno trasporta niente, e un magazzino per edificio sarebbe solo burocrazia. Se i nastri dell'era 3 lo chiedono, si riapre.
 - 2026-12-24: **Gli alberi non ricrescono da soli.** Regola dell'autore, ripresa dall'isola: si ripiantano con le ghiande.

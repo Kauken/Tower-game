@@ -1,7 +1,7 @@
 // Granelli, cose che volano nel paniere, scritte. Tutto da elenchi gia' pronti.
 
 import aspetto from '../../config/aspetto.json'
-import { copia } from './sprite.js'
+import { copiaSchermo, PX } from './pixel.js'
 
 const L = aspetto.limiti
 const T = Math.PI * 2
@@ -79,38 +79,32 @@ export function creaEffetti() {
     for (const p of scritte) if (p.vivo && (p.t += dt) > 1.1) p.vivo = false
   }
 
+  const q = (v) => Math.round(v / PX) * PX
   E.disegnaMondo = (g) => {
     for (const p of granelli) {
       if (!p.vivo) continue
       const k = p.t / p.s
-      g.globalAlpha = p.forma === 'fumo' ? 0.45 * (1 - k) : Math.min(1, (1 - k) * 2)
+      const x = q(p.x)
+      const y = q(p.y)
       g.fillStyle = p.col
       if (p.forma === 'anello') {
-        g.strokeStyle = p.col
-        g.lineWidth = 4 * (1 - k)
-        g.beginPath()
-        g.arc(p.x, p.y, p.r * (0.3 + 0.7 * k), 0, T)
-        g.stroke()
-      } else if (p.forma === 'foglia') {
-        g.beginPath()
-        g.ellipse(p.x, p.y, p.r * 1.5, p.r * 0.8, p.giro, 0, T)
-        g.fill()
+        const r = p.r * (0.3 + 0.7 * k)
+        if (k < 0.8) for (let j = 0; j < 20; j++) g.fillRect(q(p.x + Math.cos((j * T) / 20) * r), q(p.y + Math.sin((j * T) / 20) * r), PX * 2, PX * 2)
+      } else if (p.forma === 'fumo') {
+        const n = 2 + Math.round(k * 3)
+        g.globalAlpha = 0.65 * (1 - k)
+        g.fillRect(x - PX, y, (n + 2) * PX, n * PX)
+        g.fillRect(x, y - PX, n * PX, (n + 2) * PX)
+        g.globalAlpha = 1
       } else if (p.forma === 'stella') {
-        const r = p.r * (1 - k) * 1.5
-        g.beginPath()
-        for (let j = 0; j < 8; j++) {
-          const a = (j * T) / 8 + p.giro * 0.2
-          const q = j % 2 ? r * 0.35 : r
-          g.lineTo(p.x + Math.cos(a) * q, p.y + Math.sin(a) * q)
-        }
-        g.fill()
-      } else {
-        g.beginPath()
-        g.arc(p.x, p.y, p.forma === 'fumo' ? p.r * (1 + k * 1.6) : p.r * (1 - k * 0.5), 0, T)
-        g.fill()
-      }
+        const n = k < 0.6 ? 1 : 0
+        g.fillRect(x - n * PX, y, (n * 2 + 1) * PX, PX)
+        g.fillRect(x, y - n * PX, PX, (n * 2 + 1) * PX)
+      } else if (p.forma === 'foglia') {
+        const giro = Math.floor(p.giro * 1.3) & 1
+        g.fillRect(x, y, PX * (giro ? 2 : 1), PX * (giro ? 1 : 2))
+      } else g.fillRect(x, y, PX * (k < 0.5 && p.r > 2.6 ? 2 : 1), PX * (k < 0.5 && p.r > 2.6 ? 2 : 1))
     }
-    g.globalAlpha = 1
   }
   E.disegnaSopra = (g, z, versoSchermo) => {
     for (const p of voli) {
@@ -120,18 +114,18 @@ export function creaEffetti() {
       const m = p.meta()
       const x = p.x + (m.x - p.x) * e + p.curva * Math.sin(k * Math.PI)
       const y = p.y + (m.y - p.y) * e - 50 * Math.sin(k * Math.PI)
-      copia(g, p.sprite, x, y, 1.15 - 0.4 * k)
+      copiaSchermo(g, p.sprite, x, y, (1 - 0.35 * k) * 0.9)
     }
     g.textAlign = 'center'
-    g.lineJoin = 'round'
+    g.lineJoin = 'miter'
     for (const p of scritte) {
       if (!p.vivo) continue
       const q = versoSchermo(p.x, p.y)
       const su = Math.min(1, p.t * 7)
       g.globalAlpha = Math.min(1, (1.1 - p.t) * 3)
-      g.font = '800 ' + Math.round((p.grande ? 27 : 17) * (0.6 + 0.4 * su)) + 'px "Baloo 2"'
+      g.font = '400 ' + Math.round((p.grande ? 36 : 24) * (0.6 + 0.4 * su)) + 'px "Jersey 10"'
       g.lineWidth = 5
-      g.strokeStyle = 'rgba(74,44,32,.75)'
+      g.strokeStyle = '#4a1f12'
       g.strokeText(p.testo, q.x, q.y - 22 * z - p.t * 26)
       g.fillStyle = p.col
       g.fillText(p.testo, q.x, q.y - 22 * z - p.t * 26)

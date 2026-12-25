@@ -1,5 +1,5 @@
 {
-  "limiti": { "granelli": 420, "voli": 60, "scritte": 24, "densita_massima": 2, "disegni": 2 },
+  "limiti": { "granelli": 420, "voli": 60, "scritte": 24, "densita_massima": 2 },
   "giornata": [
     { "a": 0, "tinta": [255, 238, 214], "buio": 0 },
     { "a": 0.12, "tinta": [255, 255, 250], "buio": 0 },

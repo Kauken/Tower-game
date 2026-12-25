@@ -63,6 +63,12 @@ A gioco chiuso la valle va avanti per al massimo 4 ore.
 
 ## 7. L'aspetto
 
-Prati luminosi, ruscello turchese, casetta col tetto rosso, legno e ottone. Tutto si muove un poco: erba, chiome, nuvole, farfalle. La luce cambia dall'alba alla sera ed è **solo bella da vedere**: di notte non succede niente di male. Quello che dorme è grigio-azzurro, quello che si sveglia prende colore.
+**Pixel art alla Stardew Valley**, chiesta dall'autore il 2026-12-25. Una cella è 16×16 pixel, e un pixel è grande uguale dappertutto: niente mezze misure, niente sfumature, niente contorni sfocati.
+
+- **Contorno** di un pixel, quasi nero ma della tinta della cosa. **Luce da sinistra in alto.** Cinque tinte per materiale, dallo scuro freddo al chiaro caldo.
+- Prati a chiazze e ciuffi, ruscello con la riva di terra, terra zappata che si unisce ai campi vicini, casa di legno col tetto rosso.
+- **Interfaccia di legno e pergamena**, caselle come in uno zaino, carattere Jersey 10 (si deve leggere: ne è stato scartato uno perché la C sembrava una O).
+- Tutto si muove un poco: erba, chiome, acqua, farfalle. La luce cambia dall'alba alla sera ed è **solo bella da vedere**.
+- Quello che dorme è grigio-azzurro, quello che si sveglia prende colore.
 
 La musica è un giro lento che non si ripete mai uguale. Raccogliere suona una scala che sale.

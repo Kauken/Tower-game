@@ -1,11 +1,12 @@
 # Roadmap
 
-**v20, 2026-12-24.** Si esegue un punto alla volta (`/punto N`).
+**v21, 2026-12-25.** Si esegue un punto alla volta (`/punto N`).
 
 | # | Cosa | Stato |
 | --- | --- | --- |
 | 1 | Motore della valle, contenuti delle prime due ere, simulatore | **FATTO** |
 | 2 | Aspetto, suoni, comandi col dito, traguardi, cambio d'era | **FATTO** |
+| 2b | Aspetto rifatto in pixel art, su richiesta dell'autore | **FATTO** |
 | 🛑 3 | **L'autore gioca le prime due ere sul telefono.** Domande: falciare e raccogliere è piacevole? Quando arriva l'irrigatore si sente il sollievo? Dove ti sei annoiato? | da fare |
 | 4 | Correzioni nate dal punto 3 | |
 | 5 | **Era 3, prima metà**: caldaia, trivella sul rame, fonderia, nastri disegnati col dito | |

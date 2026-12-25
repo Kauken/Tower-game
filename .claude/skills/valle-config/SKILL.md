@@ -11,7 +11,7 @@ Il codice legge questi file, non contiene mai i valori. Chiavi in italiano, `sna
 
 | Cosa | File | Non dimenticare |
 | --- | --- | --- |
-| un materiale | `roba.json` | il disegno in `sprite.js` → oggetti, con la stessa chiave |
+| un materiale | `roba.json` | il disegno 16×16 in `sprite.js` → `OGGETTI`, con la stessa chiave; deve distinguersi dagli altri a colpo d'occhio |
 | una pianta | `natura.json` → `semi` | è anche un materiale; 4 stadi disegnati; un traguardo che la sblocca |
 | una ricetta al banco | `ricette.json` | un traguardo che la sblocca |
 | una macchina | `edifici.json` | `ricetta` {dentro, fuori, s}, `capienza`, `usa` se vuole forza, `dove` se il posto conta |

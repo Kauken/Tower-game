@@ -44,14 +44,14 @@ function Alto({ g }) {
             <b>{pronto ? 'Pronto da consegnare!' : t ? t.nome : 'La valle è tua'}</b>
             {t && <span className="vuole">{Object.entries(t.vuole).map(([id, n]) => {
               const h = Math.min(n, consegnato(p, t, id) + quanti(p, id))
-              return <i key={id} className={h >= n ? 'ok' : ''}><Fig g={g} id={id} lato={18} />{h}/{n}</i>
+              return <i key={id} className={h >= n ? 'ok' : ''}><Fig g={g} id={id} lato={20} />{h}/{n}</i>
             })}</span>}
           </span>
         </button>
         <button type="button" className="tondo" aria-label="Altro" onClick={() => g.apri('altro')}><span className="tre" /></button>
       </div>
       <div className="paniere" aria-label="Il paniere">
-        {cose.map((id) => <span key={id} className={quanti(p, id) >= cap && !roba[id].senza_limite ? 'pieno' : ''}><Fig g={g} id={id} lato={24} />{quanti(p, id)}</span>)}
+        {cose.map((id) => <span key={id} className={quanti(p, id) >= cap && !roba[id].senza_limite ? 'pieno' : ''}><Fig g={g} id={id} lato={32} /><b>{quanti(p, id)}</b></span>)}
       </div>
       <div className="avvisi">{g.avvisi.map((a) => <p key={a.id}>{a.icona && <Fig g={g} id={a.icona} lato={22} />}{a.testo}</p>)}</div>
     </header>
@@ -68,7 +68,7 @@ function Basso({ g }) {
     const chiave = mano.id || mano.tipo
     return (
       <button type="button" className={'presa' + (m.tipo === mano.tipo && m.id === mano.id ? ' scelta' : '') + (s?.dove === chiave ? ' qui' : '')} onClick={() => g.prendi(mano)}>
-        <Fig g={g} id={fig} lato={38} />
+        <Fig g={g} id={fig} lato={40} />
         <span>{nome}</span>
         {conta != null && <em>{conta}</em>}
         {g.novita.includes(chiave) && <u />}
@@ -96,7 +96,7 @@ function Basso({ g }) {
           </div>
           {puoCostruire && (
             <button type="button" className={'costruisci' + (s?.dove === 'costruisci' ? ' qui' : '')} onClick={() => g.apri('costruisci')}>
-              <Fig g={g} id="martello" lato={38} /><span>Costruisci</span>
+              <Fig g={g} id="martello" lato={40} /><span>Costruisci</span>
               {g.novita.some((x) => edifici[x]) && <u />}
             </button>
           )}
@@ -220,7 +220,7 @@ function Altro({ g }) {
         ? <article><p>Perdi tutta la valle e riparti dal prato incolto. Sicuro?</p><button type="button" className="tasto" onClick={g.ricomincia}>Sì, ricomincia da capo</button><button type="button" className="tasto chiaro" onClick={() => setSicuro(false)}>No, tienila</button></article>
         : <button type="button" className="tasto chiaro" onClick={() => setSicuro(true)}>Ricomincia da capo</button>}
       <p className="nota">Un dito sulle cose lavora, sul prato sposta la vista. Due dita allontanano e avvicinano.</p>
-      <p className="nota">Caratteri Baloo 2 e Nunito, licenza SIL Open Font.</p>
+      <p className="nota">Carattere Jersey 10, licenza SIL Open Font.</p>
     </Pannello>
   )
 }

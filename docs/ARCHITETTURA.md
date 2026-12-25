@@ -14,12 +14,13 @@
 | `src/game/config.js` | carica i file e **controlla** che siano coerenti (`trovaErrori`) |
 | `src/game/partita.js` | **le regole.** Non sa niente dello schermo: la usa anche il simulatore |
 | `src/game/salvataggio.js` | l'unico che tocca la memoria del telefono |
-| `src/game/sprite.js` | tutti i disegni, fatti una volta e poi copiati |
+| `src/game/pixel.js` | il pennello a pixel: griglia, palla illuminata, contorno, copia |
+| `src/game/sprite.js` | tutti i disegni in pixel art, fatti una volta e poi copiati |
 | `src/game/disegno.js` | la scena, riga per riga dall'alto in basso |
 | `src/game/effetti.js` | granelli, cose che volano, scritte |
 | `src/game/suono.js` | rumori e musica, senza file audio |
 | `src/game/gioco.js` | ciclo, dito, vista, consigli; trasforma gli eventi in effetti e suoni |
-| `src/ui/` | interfaccia React e stile |
+| `src/ui/` | interfaccia React e stile; `cornici.js` disegna legno e pergamena |
 | `strumenti/simula.mjs` | il giocatore finto |
 | `strumenti/pagina.mjs` | tutto il gioco in un file solo |
 
@@ -29,6 +30,8 @@ Il dito → `gestoPer` decide il gesto quando si appoggia → `applica` su ogni 
 
 ## Le trappole già viste
 
+- **La scena si disegna su una tela piccola**, un punto per pixel, e solo alla fine si ingrandisce. Quello che si disegna direttamente su quella grande esce con i pixel di un'altra misura.
+- **Il tempo del primo fotogramma può essere negativo**: `giro` lo taglia a zero, o gli elenchi di disegni si leggono fuori posto.
 - **Un campo maturo si libera sempre**, anche a paniere pieno. Prima no, e la partita si bloccava.
 - **L'alveare senza lavanda vicina non fa niente.** È voluto, ma va detto: campo `dove` in `edifici.json` e fumetto con la lavanda.
 - **Cambiare la mappa cambia la durata**: dopo, si rifà `npm run simula`.

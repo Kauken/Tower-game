@@ -26,6 +26,7 @@ Se tutto festeggia forte, l'era non vale più niente.
 
 ## Vincoli
 
+- **Pixel art, sempre** (`GDD.md` §7): contorno scuro della stessa tinta, luce da sinistra, poche tinte. Niente forme morbide da app: rifiutate il 2026-12-25.
 - Niente scossoni dello schermo, lampi, rosso d'allarme: è un gioco per rilassarsi.
 - Niente resta fermo: erba, chiome, acqua, nuvole. Poco, ma sempre.
 - Le macchine si vedono lavorare. Ferme, dicono cosa manca con un fumetto.

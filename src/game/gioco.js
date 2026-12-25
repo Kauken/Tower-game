@@ -7,7 +7,8 @@ import * as P from './partita.js'
 import { creaScena, W, H } from './disegno.js'
 import { creaEffetti } from './effetti.js'
 import { creaSuono } from './suono.js'
-import { copia, figura } from './sprite.js'
+import { figura } from './sprite.js'
+import { copiaSchermo } from './pixel.js'
 import * as memoria from './salvataggio.js'
 
 const { indice, colonna, riga } = P
@@ -496,7 +497,7 @@ export function creaGioco() {
   // ----------------------------------------------------------------- il ciclo
   const giro = (ora) => {
     anima = requestAnimationFrame(giro)
-    const dt = Math.min(0.1, (ora - ultimo) / 1000 || 0)
+    const dt = Math.max(0, Math.min(0.1, (ora - ultimo) / 1000 || 0))
     ultimo = ora
     g.t += dt
     resto += dt
@@ -543,7 +544,7 @@ export function creaGioco() {
       ctx.save()
       ctx.translate(d.x + 6, d.y - 46)
       ctx.rotate(attrezzo.nome === 'acqua' ? -0.5 : -colpo * 1.1 + 0.2)
-      copia(ctx, s, 0, 0, 1.5)
+      copiaSchermo(ctx, s, 0, 0, 1.15)
       ctx.restore()
     } else if (!dita.size && ditoGuida && !g.pannello && !g.carta) {
       const k = (g.t * 0.55) % 1
@@ -551,11 +552,10 @@ export function creaGioco() {
       const q = schermo(ditoGuida.x + ditoGuida.lungo * 1.4 * passo, ditoGuida.y)
       const giu = ditoGuida.lungo ? 0 : Math.abs(Math.sin(g.t * 6)) * 8
       ctx.globalAlpha = Math.min(1, (1 - k) * 5) * Math.min(1, k * 8)
-      ctx.fillStyle = 'rgba(255,255,255,.55)'
-      ctx.beginPath()
-      ctx.arc(q.x, q.y, 17, 0, 7)
-      ctx.fill()
-      copia(ctx, scena.S.attrezzi.mano, q.x + 5, q.y + 27 - giu, 1.9)
+      ctx.fillStyle = 'rgba(255,255,255,.6)'
+      ctx.fillRect(q.x - 9, q.y - 15, 18, 30)
+      ctx.fillRect(q.x - 15, q.y - 9, 30, 18)
+      copiaSchermo(ctx, scena.S.attrezzi.mano, q.x + 6, q.y + 27 - giu, 1.15)
       ctx.globalAlpha = 1
     }
   }
@@ -580,11 +580,11 @@ export function creaGioco() {
       tieni()
     }
     if (!scena) {
-      scena = creaScena(g.dpr * Math.min(1.4, tela.getBoundingClientRect().width / (valle.vista.celle_in_larghezza * C)))
+      scena = creaScena()
       const S = scena.S
-      for (const [k, s] of Object.entries({ ...S.oggetti, ...S.attrezzi })) g.figure[k] = figura(s, 80)
-      for (const [k, s] of Object.entries(S.edifici)) g.figure['edificio_' + k] = figura(s, 160)
-      g.figure.grande = [0, 1, 2].map((k) => figura(S.grande[k], 260))
+      for (const [k, s] of Object.entries({ ...S.oggetti, ...S.attrezzi })) g.figure[k] = figura(s)
+      for (const [k, s] of Object.entries(S.edifici)) g.figure['edificio_' + k] = figura(s, true)
+      g.figure.grande = [0, 1, 2].map((k) => figura(S.grande[k], true))
     }
     misura(true)
     const guarda = new ResizeObserver(misura)

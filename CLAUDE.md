@@ -12,7 +12,7 @@ Prima si fa a mano, e dev'essere bello farlo a mano. Poi arriva la macchina, e s
 
 ## Cosa vale e cosa no
 
-Il 2026-12-24 l'autore ha provato Torre di Guardia (*"No, lo trovo noioso"*) e ha chiesto questo gioco. Valgono **solo** `GDD.md` v9 e `ROADMAP.md` v20. Torre di Guardia è intera al commit `cebd670`, il gioco dell'isola al commit `f10a275`. Da non riportare in vita:
+Il 2026-12-24 l'autore ha provato Torre di Guardia (*"No, lo trovo noioso"*) e ha chiesto questo gioco. Valgono **solo** `GDD.md` v9 e `ROADMAP.md` v21. Torre di Guardia è intera al commit `cebd670`, il gioco dell'isola al commit `f10a275`. Da non riportare in vita:
 
 > orde · torri · sconfitta · corsie · reclute · personaggio con la levetta · operaio che porta le casse
 
@@ -47,7 +47,7 @@ L'autore **non sa programmare** e lavora **dal telefono**. Quindi:
 12. **Non si perde niente, mai.** Le piante non muoiono, le macchine non esplodono, smontare ridà tutto. Nessun conto alla rovescia, nessun riflesso.
 13. **Quello che lavora si vede lavorare.** Una macchina ferma dice con un fumetto cosa le manca.
 14. **Ogni gesto risponde subito**: attrezzo sotto il dito, rumore, qualcosa che salta o vola.
-15. **Quello che si legge è vero.** I numeri nelle descrizioni sono quelli applicati.
+15. **Pixel art, sempre**: una cella è 16×16, un pixel è grande uguale dappertutto (`GDD.md` §7). E **quello che si legge è vero.** I numeri nelle descrizioni sono quelli applicati.
 
 ### Come si aggiunge roba senza rovinare il gioco
 
