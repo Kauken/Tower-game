@@ -14,15 +14,20 @@ Ogni voce ha la data e, dove si può, **le parole esatte dell'autore**. Riassume
 
 Il sito mostra ancora il gioco dell'isola. Metterci Vallechiara vuol dire renderla visibile a tutti: serve un sì esplicito dell'autore.
 
+---
+
+## Decise
+
 ### C3. La fattoria vera: dalla gallina all'industria
 
 Parole dell'autore, 2026-12-25, dopo aver visto la versione pulita: *"Migliora la grafica, va bene cosi pulita ma migliora i modelli. In piu la cultura iniziale non dev essere infinita ma si deve conquistare e acquistare, che col tempo riusciamo a migliorare, magari parti con un animale, tipo una gallina selvatica o un qualcosa che mi procura pochi soldi per iniziare ad acquistare le prime risorse con cui poi inizia il farming, poi ci sarà anche la progressione per le miniere e materiali per iniziare la produzione anche di materiali . Non bisogna vendere con un click ma magari all inizio ho un pastore che porta al mercato, poi piano piano anxhe questa si migliora, piu gente che lavora, piu automazioni e piu mezzi per lavorare cosi da fare una fattoria industriale che funziona in modo piu automatica. Magari all inzio devo sprecare molto terreno poi piano piano si inizia a usare cose piu compatte e efficienti, prima vendiamo prodotti senza lavorarli, poi li miglioriamo lavorandoli, si acquistano beni e poj li riusciamo a produrre, pensa anche a farming con animali e fabbriche. Quando si costruisce si costruisce su griglie. Migliora un po il tutto e pensa meglio come dev essere il gioco, dev essere un gioco che la gente vuole giocare non un flash games ma un gioco vero e proprio"*.
 
-Proposta: `docs/bozze/fattoria-vera.md`, con le immagini `fattoria-vera.png` e `modelli.png`. **In attesa del suo sì** prima di toccare il gioco.
+**Sì dell'autore**, stesso giorno: *"Si va bene cosi, però dev essere quasi un gioco infinito, sblocco le cose ma dev essere bello da costruire e giocare in modo continui con nuove cose e si deve trovare un senso per fare le cose e migliorarle, non solo ferro ma anche altri minerali, non solo poche culture ma anche altre. Progressione tipo all inizio porto la mucca al pascolo e la mungo a mano tramite operaio, poi si arriva al punto che è tutto automatico, ma con un intermezzo che migliora sempre p automatismo. Cosi per tutte le altre meccaniche e funzioni. Pensa al meglio su tutto quello che bisogna aggiungere e ti fermi a ragionare a metodo per metodo per farlo al meglio"*.
 
----
+**Deciso**: `GDD.md` v12. Il motivo per fare le cose è il **paese che cresce**; ogni mestiere ha la stessa **scaletta di cinque passi**; il paese, gli ordini e la fama delle merci non hanno un ultimo livello. Si costruiscono prima i capitoli 1-3, poi lui gioca. **"Niente gente che porta la roba" decade**: ora ci sono persone che lavorano da sole. Resta vietato guidarle.
 
-## Decise
+La versione di prima (dal banchetto agli aerei, coi nastri) e' intera al commit `5cd0463`: i nastri e i mezzi grandi torneranno da li' nei capitoli 6-8.
+
 
 - 2026-12-25: **GRAFICA PULITA, E DAL BANCHETTO AGLI AEREI** (era la C3). Parole dell'autore: *"La grafica e il modo di giocare lo vedo molto caotico, questa grafica mi fa mancare l aria non si casci nulle e non si vede bene, bisogna migliorare per la gicoabilità e la progressione, considera che poi dobbiamo arrivare al punto che ci saranno molti nastri e automazioni, e le missioni sono che all inizio portiamo pochi pezzi al mercato tutto quello che facciamo, poi iniziamo con la produzione industriale e iniziamo a mandare aerei e altri mezzi. Sempre con una progressione calcolata e fatta bene. Grafica piu pulita vorrei"*. Davanti alla bozza (`docs/bozze/grafica-pulita.png`): *"sì, vai, senza fermarti fino agli aerei"*. **Cosa ne consegue:** il mercato prende il posto del Grande Albero e delle ere; via cristalli, custodi di pietra, dirigibile, erba alta e sera. **Cosa costa:** si riparte da una valle nuova. La versione di prima è intera al commit `cea4709`.
 - 2026-12-25: **Le macchine crescono di livello invece di moltiplicarsi.** Scelta di progetto: con quattro livelli bastano trenta macchine per arrivare agli aerei, e il prato resta leggibile.

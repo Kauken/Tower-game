@@ -1,81 +1,135 @@
-# Vallechiara: documento di design
+# Vallechiara, documento di design v12
 
-**v11, 2026-12-25.** Comanda su tutto. Se il codice dice una cosa diversa, uno dei due è sbagliato.
+**Da una gallina selvatica a una valle industriale, e poi avanti senza fine.** Gioco rilassante per telefono, in verticale. Approvato dall'autore il 2026-12-25 (voce C3 di `DECISIONI.md`).
 
-## 1. Cos'è
+## 1. La frase che decide tutto
 
-Un prato vuoto, una casa e un banchetto sulla strada. All'inizio porti al mercato cinque rape col carretto. Alla fine una fabbrica intera carica aerei da sola.
+> ### Ogni passo toglie un gesto che hai fatto cento volte, e te ne dà uno nuovo.
 
-> **Ogni fase toglie un gesto che hai fatto cento volte, e te ne dà uno nuovo.**
+E le due che la completano:
 
-Quello che si deve provare, in ordine: **aria**, **piacere nelle mani**, **sollievo** quando una macchina prende il tuo posto, **orgoglio** guardando le linee dall'alto.
+- **Prima lo compri, poi lo produci tu.** Semi, mangime, assi, mattoni, attrezzi.
+- **Prima occupa mezzo prato, poi sta in un edificio.** Migliorare restituisce terra, e la terra costa.
 
-## 2. Le cinque fasi
+## 2. Perché si fanno le cose
 
-Si passa alla fase dopo **comprando il mezzo più grande**.
+Tre motivi, sempre tutti e tre accesi:
 
-| Fase | Mezzo | Gesto nuovo | Gesto tolto |
-| --- | --- | --- | --- |
-| **1. Il banchetto** | carretto, 5 pezzi | zappare, seminare, annaffiare, raccogliere, tagliare, mandare il carretto | niente |
-| **2. La bottega** | furgone, 25 | costruire le macchine, riempirle, svuotarle, spingerle | zappare a parte (la seminatrice), annaffiare (l'irrigatore) |
-| **3. La fabbrica** | camion, 80 | tirare i nastri, comprare terreni, migliorare | mandare il mezzo, coltivare (trattore), tagliare (boscaiolo), servire le macchine |
-| **4. L'industria** | treno, 300 | disegnare tante linee insieme, scegliere cosa vendere | rifornire a mano |
-| **5. Il campo di volo** | aereo, 1200 | la fabbrica di motori, ordini senza fine dalle città | niente resta a mano, se non lo vuoi |
+1. **Il paese cresce.** Vallechiara è un paese vero, si vede sotto la strada. All'inizio c'è una casa sola. Ogni ordine consegnato dà stelle, le stelle fanno salire il paese, e **a ogni livello compare una casa, un campanile, una fontana**. Quello che produci serve a qualcuno che ha un nome.
+2. **Il lavoro si alleggerisce.** Ogni miglioria dice sulla sua scheda **quale gesto ti toglie**.
+3. **La terra torna libera.** Una stalla fa il lavoro di tre pascoli: quello spazio è tuo.
 
-## 3. I gesti
+## 3. La scaletta: vale per ogni mestiere
 
-Nessun personaggio. Il dito decide cosa fare da quello che tocca **per primo**, e continua a fare quello finché non lo alzi.
+| Passo | Chi lavora | Cosa si sente |
+| --- | --- | --- |
+| **1. A mano** | il tuo dito, capo per capo | è bello, ma è lento |
+| **2. Una persona** | la assumi, fa quello che facevi tu | *"finalmente"* |
+| **3. L'edificio** | tanti in un posto solo, da servire | un gesto invece di dieci |
+| **4. La macchina** | si serve da sola, coi nastri | non ci torni più |
+| **5. Compatto** | dieci volte tanto, nello stesso spazio | si libera la terra |
 
-| Si striscia su | Succede |
-| --- | --- |
-| prato, con la zappa o coi semi in mano | si zappa, si semina |
-| campo assetato (goccia) | si annaffia |
-| campo maturo | si raccoglie |
-| albero, vena | tieni premuto: colpi uno dopo l'altro |
-| macchina | la riempie e la svuota; se sta già lavorando la **spinge**: tre volte più veloce per 4 secondi |
-| prato vuoto | sposta la vista; due dita avvicinano e allontanano |
+Un passo non arriva mai prima che quello di sotto sia stato fatto abbastanza da stancare.
 
-**Tenere premuta** una macchina apre la scheda: ricetta, cosa le manca, livello, Sposta, Smonta, Stacca i nastri.
+## 4. Mestiere per mestiere
 
-**I nastri:** si tira da una macchina all'altra, oppure si tocca la partenza e poi l'arrivo. La strada la trova il gioco. Due nastri che vanno nello stesso posto si uniscono, quelli che si incrociano fanno un ponte. Un tocco su un nastro lo toglie e ridà le monete.
+### Le galline e le uova
+1. Una gallina selvatica: spargi il becchime e si fida. Fa le uova nel nido, le raccogli.
+2. Le altre si comprano. **Pollaio**: otto galline, una mangiatoia. Non spargi più: riempi.
+3. **L'addetta agli animali** riempie e raccoglie.
+4. *(cap. 6)* Mangiatoia a nastro e nastro delle uova.
+5. *(cap. 7)* Pollaio a piani.
 
-**I livelli:** ogni miglioria raddoppia quello che una macchina fa, nello stesso posto. È il modo di crescere senza affollare il prato.
+### Le pecore e la lana, le mucche e il latte
+1. **Pascolo**, largo. L'animale mangia l'erba dove sta: **lo porti tu col dito** dove è alta, che poi ricresce. Lo tosi o lo mungi a mano, a colpi.
+2. **L'addetta** li porta a mangiare, tosa e munge.
+3. **Stalla**: otto in meno spazio di tre. Niente erba, serve fieno. Lana e secchi si ritirano con un gesto. In più dà **concime**.
+4. *(cap. 6)* Mungitrice e fieno sul nastro.
+5. *(cap. 7)* Stalla moderna.
 
-## 4. Il mercato
+### I campi
+1. Ogni campo si compra. Zappi una volta, poi semini, annaffi, raccogli. I semi finiscono.
+2. **Pozzo con le canalette**: chi gli sta vicino non ha più sete.
+3. **La contadina** semina, annaffia e raccoglie. Il **concime** della stalla fa raccogliere il doppio.
+4. *(cap. 6)* Trattore.
+5. *(cap. 7)* Serra, poi serra a piani.
 
-- **Una missione alla volta**, in alto. Chiede merce, oppure un acquisto. Le missioni sono 25, in `config/missioni.json`; dopo l'ultima arrivano ordini senza fine, ognuno un po' più grande.
-- **La merce della missione parte per prima**, sul mezzo più grande. Il resto si vende da solo, dal più caro.
-- **Quello che serve alle tue macchine non si svende**: se ne tiene un quarto del magazzino. In *Le tue merci* si può cambiare, cosa per cosa.
-- **Le scorte sono una sola**, uguali in tutti i magazzini. Il tetto cresce a ogni fase.
-- **I mezzi più piccoli continuano a lavorare** accanto a quelli grandi, su strada, binari e pista.
-- Non si perde niente: smontare ridà tutto, le piante non muoiono, nessun tempo che scade.
+Colture: rapa, grano, carota, patata, erba medica, mais, zucca, e il melo che dà frutti per sempre. Poi girasole, pomodoro, lino, uva, barbabietola da zucchero, luppolo.
 
-A gioco chiuso la valle va avanti per al massimo 20 minuti di lavoro: basta per trovare una sorpresa, non per saltare una fase.
+### Vendere
+Non si vende con un tocco. Metti la roba **nella cassetta sulla strada**, e parte quando passa qualcuno.
+1. Il pastore con l'asino. 2. Bisacce più grandi. 3. Il carretto. 4. Il carro coi buoi. 5. *(cap. 4 e oltre)* Furgone, camion, treno, aerei, ognuno col suo viaggio sulla mappa.
 
-## 5. L'aspetto
+La cassetta la riempi tu, poi il **garzone**, poi i nastri.
 
-**Pixel art pulita.** Chiesta dall'autore il 2026-12-25: *"mi fa mancare l aria"* della versione affollata, dopo *"falla piu alla stardew valley"* di quella liscia. Valgono tutte e due.
+### Comprare
+Ordini alla bottega del paese e **te lo porta chi torna dal mercato**. Gli animali arrivano a piedi dietro di lui. Quello che impari a produrre resta in vendita, ma non ne hai più bisogno.
 
-- **Un prato chiaro e vuoto.** Niente erba alta, fiori, chiazze, buio della sera. Quello che c'è serve a qualcosa.
-- **Ogni macchina ha il suo spazio**: una cella libera tutto intorno, obbligatoria, e un cortiletto chiaro sotto.
-- **Un'insegna dice cosa fa**: la merce disegnata grande sulla facciata. Un colore di tetto per mestiere.
-- **Nastri chiari e stretti, merce grande sopra.** Si segue con gli occhi dove va.
-- **In alto** la missione, due o tre scorte che servono adesso, le monete. **In basso** al massimo quattro tasti.
-- Un fumetto solo quando una macchina è ferma e tocca a te.
-- Una cella è 16×16 pixel, un pixel è grande uguale dappertutto. Contorno scuro, luce da sinistra. Scritte in Nunito, schede chiare.
+### Il bosco
+1. Abbatti e ripianti a mano. 2. *(cap. 4)* Boscaiolo e segheria: le assi non si comprano più. 3. Vivaio compatto.
 
-## 6. Quanto dura
+### La miniera *(cap. 4)*
+La montagna sta in cima alla valle e si vede dal primo minuto. Ogni minerale apre qualcosa:
 
-Misurato con `npm run simula` il 2026-12-25. Il ritmo è quanti secondi costa un gesto al giocatore finto.
+| Minerale | Dove | A cosa serve |
+| --- | --- | --- |
+| pietra | in superficie | fondamenta, macine |
+| argilla | al fiume | mattoni, vasi |
+| sale | grotta | formaggio, conserve |
+| carbone | galleria 1 | forni che non chiedono legna |
+| rame | galleria 1 | tubi, pentole |
+| ferro | galleria 2 | attrezzi, ruote, macchine |
+| sabbia | fiume | vetro, serre |
+| argento | galleria 3 | orologi, posate |
+| oro | galleria 4 | gioielli, circuiti |
+| gemme | galleria 4, rare | ordini speciali |
 
-| Minuti | svelto | normale | tranquillo |
-| --- | --- | --- | --- |
-| Il furgone | 2,8 | 3,5 | 5,1 |
-| Il camion | 9,4 | 14,7 | 23,7 |
-| Il treno | 27,1 | 33,5 | 44,1 |
-| Il primo aereo | 48,8 | 57,7 | 72,6 |
-| Il giro del mondo | 69,0 | 83,2 | 100,2 |
+1. Piccone, colpo per colpo. 2. Il minatore. 3. La galleria col carrello. 4. L'ascensore e il nastro. 5. La trivella. Le gallerie scendono **sempre più in fondo**: è uno dei motori senza fine.
 
-**Bersagli:** una missione ogni 1-3 minuti nella prima fase, mai più di 10 fra una e l'altra; mani ferme sotto il 15% a ritmo tranquillo.
+### Le botteghe *(cap. 5)*
+Forno, caseificio, tessitura, conserve, birra, vasaio. Il lavorato vale molto più del grezzo. 1. Servi tu. 2. Un artigiano. 3. Bottega grande. 4. Coi nastri. 5. Dentro una fabbrica.
 
-**Mani ferme**, per fase: svelto 41/0/67/16/2, normale 20/0/44/3/0, tranquillo 4/0/14/0/0 (per cento). Il ritmo svelto fa sette gesti al secondo e nella fabbrica resta ad aspettare: **è il punto debole da guardare giocando.** Una persona vera si guarda intorno e sbaglia: probabilmente ci metterà di più.
+### Chi lavora
+Si assumono, hanno un nome e un mestiere, **si cambia mestiere quando vuoi**. Non si guidano mai. Si migliorano con attrezzi migliori: vanno più svelti.
+- **Campi**: annaffia, raccoglie, risemina.
+- **Animali**: porta al pascolo, munge, tosa, riempie le mangiatoie.
+- **Trasporti** (il garzone): serve le macchine, svuota, riempie la cassetta.
+- *(poi)* Miniera, bosco, bottega.
+
+## 5. I capitoli
+
+| # | Capitolo | Cosa arriva | Prima compri | Poi produci |
+| --- | --- | --- | --- | --- |
+| 1 | La gallina selvatica | nido, cassetta, pastore, ordini, pollaio | becchime, galline | uova |
+| 2 | L'orto | campi, terreni, tramoggia, pozzo, contadina | semi | rape, grano, carote, **becchime** |
+| 3 | La fattoria | pecore, mucche, stalla, mulino, setaccio, garzone | animali, assi | lana, latte, farina, **semi**, **concime** |
+| 4 | La miniera | minerali, segheria, furgone | attrezzi, ferro | **assi**, mattoni, lingotti |
+| 5 | Le botteghe | forno, caseificio, tessitura | vetro, macchinari | pane, formaggio, stoffa |
+| 6 | La fabbrica | nastri, trattori, camion | pezzi | **pezzi e macchine** |
+| 7 | L'industria | serre a piani, stalle moderne, treno | niente | in grande |
+| 8 | Il mondo | aerei, altre città | niente | tutto |
+
+**Costruiti: 1, 2 e 3.** Dopo la fine del capitolo 3 il gioco continua con gli ordini e il paese.
+
+## 6. Perché non finisce
+
+- **Il paese non ha un ultimo livello.** Ogni livello chiede più stelle e alza del 3% tutti i prezzi.
+- **Gli ordini nascono da quello che sai fare**: ogni merce nuova porta ordini nuovi, sempre più grandi.
+- **Ogni merce ha la sua fama**: più ne vendi, più vale. Le tappe non finiscono.
+- **I capitoli aggiungono mestieri**, non solo numeri: è la regola 22.
+- *(cap. 4)* Gallerie sempre più profonde. *(cap. 8)* Altre città, ognuna coi suoi gusti.
+
+## 7. Com'è fatto lo schermo
+
+- In alto: il traguardo di adesso, le scorte che servono, le monete.
+- In basso: **Sacca** (becchime, semi, concime), **Costruisci**, **Bottega**, **Paese** (ordini), **Persone**. Compaiono uno alla volta.
+- **La griglia si vede solo mentre costruisci**: bianco si può, rosso no.
+- Pixel art pulita: prato vuoto, un contorno, cinque tinte per materiale, un pixel uguale dappertutto. Ogni edificio ha la sua sagoma.
+
+## 8. Quello che resta vietato
+
+Personaggio da guidare. Conti alla rovescia. Perdere qualcosa: gli animali senza cibo rallentano, non muoiono; le piante aspettano. Premi per l'accesso quotidiano. Prato affollato. Aria infantile. Schermo caotico.
+
+## 9. Ritmo
+
+Bersaglio di tutto il gioco: **8-10 ore** per gli otto capitoli, poi senza fine. Si misura con `npm run simula`.
