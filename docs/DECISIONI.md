@@ -14,6 +14,12 @@ Ogni voce ha la data e, dove si può, **le parole esatte dell'autore**. Riassume
 
 Il sito mostra ancora il gioco dell'isola. Metterci Vallechiara vuol dire renderla visibile a tutti: serve un sì esplicito dell'autore.
 
+### C3. Grafica pulita e progressione dal mercato all'industria
+
+Parole dell'autore, 2026-12-25: *"La grafica e il modo di giocare lo vedo molto caotico, questa grafica mi fa mancare l'aria, non si capisce nulla e non si vede bene [...] poi dobbiamo arrivare al punto che ci saranno molti nastri e automazioni, e le missioni sono che all'inizio portiamo pochi pezzi al mercato, tutto quello che facciamo, poi iniziamo con la produzione industriale e iniziamo a mandare aerei e altri mezzi. Sempre con una progressione calcolata e fatta bene. Grafica più pulita vorrei"*.
+
+Bozza mostrata: `docs/bozze/grafica-pulita.png` (disegnata da `grafica-pulita.js`). **In attesa del suo sì** prima di toccare il gioco.
+
 ---
 
 ## Decise
