@@ -680,7 +680,7 @@ export function creaGioco() {
     const pronto = t && Object.entries(t.vuole).every(([id, n]) => P.consegnato(p, t, id) + P.quanti(p, id) >= n)
     if (pronto) return { testo: 'Hai tutto! Tocca il traguardo in alto.', dove: 'traguardo' }
     if (!P.ha(p, 'zappa')) return { testo: 'Tieni giù il dito e striscia sull\'erba alta.', dito: 'erba' }
-    if (p.raccolti >= 4) {
+    if (p.raccolti >= 4 && p.fatti.includes('orto')) {
       if (P.ha(p, 'banco') && !p.celle.some((o) => o?.id === 'banco')) return P.bastano(p, edifici.banco.costo) ? { testo: 'Apri Costruisci e posa il banco da lavoro.', dove: 'costruisci' } : { testo: 'Per il banco servono legno e pietra: tieni il dito su un albero.', dito: 'albero' }
       if (P.quanti(p, 'ghianda') > 5 && !p.piantato) return { testo: 'Le ghiande si ripiantano: prendile in basso e tocca il prato.', dove: 'ghianda' }
       return g.mano.tipo === 'mano' ? primaVolta(p) : null
@@ -712,6 +712,8 @@ export function creaGioco() {
       if (!PROVE[c.dito](o, i) || !P.aperta(g.p, i)) return
       const q = centro(i)
       const fila = colonna(i) < LARGA - 1 && PROVE[c.dito](g.p.celle[i + 1], i + 1) ? 0 : 120
+      // il dito non indica una cella nascosta dietro a qualcosa di alto
+      for (const sotto of [1, 2]) if (['grande', 'albero', 'casa', 'edificio'].includes(P.cosaIn(g.p, i + sotto * LARGA)?.t) || ['grande'].includes(P.cosaIn(g.p, i + sotto * LARGA + 1)?.t)) return
       const d = Math.hypot(q.x - m.x, q.y - m.y) + fila
       if (d < d0) {
         d0 = d

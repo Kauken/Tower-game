@@ -112,7 +112,7 @@ function Basso({ g }) {
       {m.tipo === 'seme' && semi.length > 1 && (
         <div className="semi">
           {semi.map((id) => (
-            <button type="button" key={id} className={'presa' + (m.id === id ? ' scelta' : '') + (s?.dove === id ? ' qui' : '')} onClick={() => m.id !== id && g.prendi({ tipo: 'seme', id })}>
+            <button type="button" key={id} ref={m.id === id ? (x) => x && !x.visto && (x.visto = true, x.scrollIntoView({ inline: 'nearest', block: 'nearest' })) : null} className={'presa' + (m.id === id ? ' scelta' : '') + (s?.dove === id ? ' qui' : '')} onClick={() => m.id !== id && g.prendi({ tipo: 'seme', id })}>
               <Fig g={g} id={id} lato={36} /><span>{natura.semi[id].nome}</span><em>{quanti(p, id)}</em>{g.novita.includes(id) && <u />}
             </button>
           ))}

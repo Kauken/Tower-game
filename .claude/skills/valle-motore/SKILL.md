@@ -8,7 +8,7 @@ description: Convenzioni del ciclo di gioco e del disegno su canvas 2D per quest
 La mappa dei file e le trappole già viste stanno in `docs/ARCHITETTURA.md`. Qui ci sono le regole.
 
 - **Un solo canvas.** Mai un elemento DOM per una cosa di gioco.
-- **Il motore non tocca lo schermo.** `partita.js` non conosce `window` né `document`: è quello che fa funzionare il simulatore.
+- **Il motore non tocca lo schermo.** `partita.js` e `trasporti.js` non conoscono `window` né `document`: è quello che fa funzionare il simulatore.
 - **Lo stato è un oggetto solo, `p`.** Il motore racconta quello che è successo con `racconta(p, tipo, ...)`; effetti, suoni e avvisi partono da lì, in `ascoltaEventi` di `gioco.js`.
 - **Ogni gesto passa da `gestoPer` e `applica`.** Anche il simulatore. Mai una scorciatoia nell'interfaccia.
 - **I disegni si fanno una volta sola** in `sprite.js`, con il pennello di `pixel.js`, e poi si copiano con `copia`. L'origine è il centro del bordo basso.

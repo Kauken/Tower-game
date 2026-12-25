@@ -13,6 +13,8 @@ Tre voci, tutte lette e scritte **solo** da `salvataggio.js`: `vallechiara` (la 
 
 ## Quando cambia il formato
 
-1. Alza `VERSIONE` in `partita.js`. 2. In `riapri` converti quella vecchia. 3. **Mai buttare via la valle di qualcuno.** 4. Prova con una valle salvata prima della modifica: `npm run simula -- --salva CARTELLA` ne fa undici.
+1. Alza `VERSIONE` in `partita.js`. 2. In `riapri` converti quella vecchia. 3. **Mai buttare via la valle di qualcuno.** 4. Prova con una valle salvata prima della modifica: `npm run simula -- --salva CARTELLA` ne fa ventitré.
+
+La versione 1 (mappa di 34 righe) si converte in `daUno`: le otto righe nuove stanno in alto, tutto il resto scende.
 
 **Attenzione alla mappa:** la valle salvata contiene le sue celle. Se cambi `valle.json`, chi ha già giocato tiene la mappa vecchia: va detto all'autore, o convertito.

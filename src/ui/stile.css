@@ -25,7 +25,7 @@ header { position: absolute; inset: 0 0 auto; padding: calc(6px + var(--su)) 6px
 header button { pointer-events: auto; }
 .riga { display: flex; gap: 6px; align-items: flex-start; }
 .meta { flex: 1; min-width: 0; display: flex; gap: 8px; align-items: center; text-align: left; }
-.meta > span { min-width: 0; display: grid; margin: -4px 0; }
+.meta > span { min-width: 0; display: grid; margin: -3px 0 -4px 3px; }
 .meta small { font-size: 19px; color: var(--piano); line-height: 1.05; }
 .meta b { font-size: 24px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .meta.pronto b { color: var(--rosso); animation: lampo .9s steps(2) infinite; }
@@ -53,11 +53,12 @@ footer > * { pointer-events: auto; }
 .semi .presa { margin: -4px 0; }
 .consiglio { padding: 3px 8px; text-align: center; font-size: 22px; pointer-events: none; animation: entra .2s steps(3); }
 .barra { display: flex; gap: 8px; }
-.prese { display: flex; gap: 2px; overflow-x: auto; flex: 1; scrollbar-width: none; min-width: 0; margin: -4px 0 -4px -4px; }
+.prese { display: flex; gap: 2px; flex: 1; scrollbar-width: none; min-width: 0; margin: -4px 0 -4px -4px; }
 .presa, .costruisci { position: relative; flex: none; width: 62px; height: 68px; display: grid; justify-items: center; align-content: center; font-size: 19px; line-height: 1; }
 .presa.scelta::after, .griglia [aria-pressed=true]::after, .qui::after { content: ''; position: absolute; inset: -6px; border: 4px solid #c9402f; }
 .qui::after { animation: lampo .8s steps(2) infinite; }
 .presa em { position: absolute; top: -4px; right: -2px; font-weight: 400; font-size: 20px; color: #fff; text-shadow: 2px 0 var(--testo), -2px 0 var(--testo), 0 2px var(--testo), 0 -2px var(--testo); }
+.prese .presa { flex: 0 1 66px; min-width: 46px; } .prese .presa span { white-space: nowrap; letter-spacing: -.3px; }
 .presa u, .costruisci u, .schede u { position: absolute; top: -4px; left: -4px; width: 12px; height: 12px; background: #c9402f; box-shadow: 0 0 0 2px var(--testo); }
 .costruisci { border-image-source: var(--verde); width: 84px; margin: -4px -4px -4px 0; color: #20401c; font-weight: 400; }
 .presa:active img, .costruisci:active img { transform: translateY(2px); }
@@ -122,4 +123,5 @@ details { padding: 8px; } summary { min-height: 34px; font-size: 24px; cursor: p
 @keyframes riempi { from { transform: scaleX(0); } }
 @keyframes batti { 50% { transform: translateY(-4px); } }
 @keyframes nasce { from { transform: scale(0); } }
+@media (max-width: 374px) { .barra { gap: 6px; } .prese .presa { border-width: 4px; font-size: 18px; } .costruisci { width: 76px; font-size: 18px; } }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }

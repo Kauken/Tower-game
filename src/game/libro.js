@@ -18,7 +18,7 @@ export function serveA(p, id) {
   if (id === 'nastro') v.push('Collegare le macchine')
   for (const t of attivi(p)) if (t.vuole[id]) v.push('Traguardo: ' + t.nome)
   for (const [k, r] of Object.entries(ricette)) if (r.dentro[id] && ha(p, k)) v.push({ corda: 'Corda', asse: 'Assi', ingranaggio: 'Ingranaggi', nastro: 'Nastri', pistone: 'Pistoni' }[k])
-  for (const [k, e] of Object.entries(edifici)) if (ha(p, k) && (e.ricetta?.dentro[id] || (e.costo[id] && !e.decoro))) v.push(e.nome + (e.ricetta?.dentro[id] ? '' : ' (costruire)'))
+  for (const [k, e] of Object.entries(edifici)) if (ha(p, k) && (e.ricetta?.dentro[id] || (e.costo[id] && !e.decoro && !(e.massimo === 1 && p.celle.some((o) => o?.id === k))))) v.push(e.nome + (e.ricetta?.dentro[id] ? '' : ' (per costruirla)'))
   return [...new Set(v)]
 }
 // Le cose da tenere d'occhio: quelle dei traguardi aperti, con i loro ingredienti.

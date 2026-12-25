@@ -8,7 +8,7 @@ Ogni voce ha la data e, dove si può, **le parole esatte dell'autore**. Riassume
 
 ### C1. Le mani hanno abbastanza da fare quando le macchine fanno tutto?
 
-È il rischio numero uno di questo gioco: l'automazione riporta a *"guardavo e basta"*. La risposta di progetto è che ogni era **dà un gesto nuovo mentre ne toglie uno** (nastri da disegnare, mietitrice da guidare). Si verifica al punto 3 e di nuovo al punto 7 della roadmap.
+**Costruita una risposta, da confermare giocando.** Nelle ere 3 e 4 il dito collega, disegna giri, dà rotte e coglie cristalli, invece di raccogliere. Si chiude dopo il punto 3 della roadmap.
 
 ### C2. Il gioco va sul sito pubblico?
 
@@ -17,6 +17,8 @@ Il sito mostra ancora il gioco dell'isola. Metterci Vallechiara vuol dire render
 ---
 
 ## Decise
+
+- 2026-12-25: **Il gioco si completa senza fermarsi.** Parole dell'autore: *"Ora senza fermarti completa il gioco, migliora il tutto e gioca tu in modo che capisci cosa bisogna fare e aggiustare [...] basati su giochi già esistenti per capire la progressione e non fare un gioco caotico e noioso, non farlo troppo infantile"*. Costruite le ere 3 e 4 e un finale che non chiude il gioco. Da **Satisfactory** viene il traguardo a consegne che rende scomodo portare a mano; da **Stardew Valley** l'ordine prima gli attrezzi migliori, poi l'irrigatore; dalle critiche a **Graveyard Keeper** la regola di non nascondere l'automazione dietro ore di attesa e di non lasciare macchine inutili dopo il loro traguardo. Contro il caos: una barra sola con un posto per i semi, in alto solo quello che serve ai traguardi aperti, niente fumetti sulle macchine già servite.
 
 - 2026-12-24: **SI CAMBIA GIOCO: FATTORIA CHE SI AUTOMATIZZA.** Parole dell'autore, dopo aver provato Torre di Guardia: *"No, lo trovo noioso non so, se invece facciamo un gioco farming? Tipo uno stradew valley, graveyard keeper e giochi simili, però che si parte da cose manuali e poi si inizia ad automatizzare il tutto, prendendo spunto anche da minecraft moddato, lightyear frontier e satisfactory. Con mileston che cambiano l era del gioco e che sei soddisfatto quando raggiungi un obbiettivo. Molto cozy game ma con molta progressione. Non che raggiungo subito l automatismo massivo. Ma inizio da poco e poi inizio con struttre e mezzi avanzati. Ambientazione molto colorata e che spinge a giocare e a rilassarsi"*
 - 2026-12-24: **PERCHÉ TORRE DI GUARDIA ANNOIAVA.** Risposta: *"Guardavo e basta"* e *"L'aspetto o l'atmosfera"*. Da qui le regole 11 e 14 di `CLAUDE.md`.

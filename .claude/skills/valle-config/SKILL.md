@@ -14,7 +14,7 @@ Il codice legge questi file, non contiene mai i valori. Chiavi in italiano, `sna
 | un materiale | `roba.json` | il disegno 16×16 in `sprite.js` → `OGGETTI`, con la stessa chiave; deve distinguersi dagli altri a colpo d'occhio |
 | una pianta | `natura.json` → `semi` | è anche un materiale; 4 stadi disegnati; un traguardo che la sblocca |
 | una ricetta al banco | `ricette.json` | un traguardo che la sblocca |
-| una macchina | `edifici.json` | `ricetta` {dentro, fuori, s}, `capienza`, `usa` se vuole forza, `dove` se il posto conta |
+| una macchina | `edifici.json` | `ricetta` {dentro, fuori, s}, `capienza`, `usa` se vuole forza, `dove` se il posto conta, `gruppo` (lavoro, aiuti, abbellire); disegno in `sprite_macchine.js` |
 | un traguardo | `traguardi.json` | tutto quello che chiede dev'essere ottenibile **prima** di lui |
 | una terra | `valle.json` → `mappa` e `regioni` | 16 lettere per riga; ogni lettera sta nella `legenda` |
 

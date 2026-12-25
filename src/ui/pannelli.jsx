@@ -50,7 +50,7 @@ export function Traguardi({ g }) {
               )
             })}
             <p className="premio"><small>In cambio</small>{t.premio}</p>
-            <button type="button" className="tasto" disabled={!puo} onClick={() => g.consegna(t.id)}>{puo ? 'Consegna' : 'Non hai ancora niente'}</button>
+            <button type="button" className="tasto" disabled={!puo} onClick={() => g.consegna(t.id)}>{puo ? 'Consegna' : 'Niente da consegnare'}</button>
           </article>
         )
       })}

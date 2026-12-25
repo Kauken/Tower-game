@@ -43,6 +43,14 @@ export function trovaErrori() {
   controlla('albero', natura.albero.da)
   controlla('masso', natura.masso.da)
   for (const [k, v] of Object.entries(natura.vene)) controlla(k, v.da)
+  // Un numero dimenticato qui ferma un mezzo senza dirlo a nessuno.
+  const NUMERI = {
+    nastro: ['celle_al_s', 'distanza', 'lungo_massimo', 'riserva', 'costo_acqua', 'costo_incrocio', 'costo_campo', 'costo_curva'],
+    mietitrice: ['giro_massimo', 'aggira'],
+    dirigibile: ['tappe_massime']
+  }
+  for (const [k, v] of Object.entries(NUMERI)) for (const n of v) if (!(natura[k]?.[n] > 0)) no('natura, ' + k, 'manca il numero "' + n + '"')
+  for (const [k, e] of Object.entries(edifici)) if (!['lavoro', 'aiuti', 'abbellire'].includes(e.gruppo)) no(k, 'gruppo "' + e.gruppo + '" sconosciuto: lavoro, aiuti o abbellire')
   for (const k of Object.keys(natura.semi)) if (!roba[k]) no('semi', '"' + k + '" non e\' fra i materiali')
   for (const [k, e] of Object.entries(edifici)) {
     controlla(k, e.costo)

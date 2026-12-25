@@ -249,7 +249,7 @@ export function creaScena() {
       for (let k = 0; k < 5; k++) punto(g, x - 9 + k * 3, y - 18, '#b8412f', 1), punto(g, x - 9 + k * 3, y - 6, '#b8412f', 1)
       return
     }
-    const alto = o.lato === 1 ? 72 : { macina: 144, forno: 110, pollaio: 126, segheria: 104, telaio: 96 }[o.id] || 120
+    const alto = o.lato === 1 ? 72 : { macina: 144, forno: 110, pollaio: 126, segheria: 82, telaio: 96 }[o.id] || 120
     const fuori = Object.keys(q.fuori)[0]
     if (o.fuori[fuori] > 0 && !da.has(i)) sopra.push([x, y - alto, S.oggetti[fuori], String(o.fuori[fuori]), false])
     else if (o.stato === 'vuota' && !prende.has(i)) sopra.push([x, y - alto, S.oggetti[Object.entries(q.dentro).find(([id, n]) => !(o.dentro[id] >= n))?.[0] || fuori], '', true])

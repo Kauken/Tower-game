@@ -2,7 +2,7 @@
 
 **Vallechiara: una valle fantasy da coltivare col dito, che poco per volta impara a lavorare da sola.** Gioco rilassante per telefono, in verticale. Un po' di Stardew Valley e Graveyard Keeper, un po' di Minecraft con le mod tecniche, Lightyear Frontier e Satisfactory. Web (Vite + React + canvas 2D), poi impacchettato con Capacitor.
 
-Il documento di design è `docs/GDD.md` (v9): **leggilo prima di qualunque modifica al gioco.** Dove mettere le mani nel codice sta in `docs/ARCHITETTURA.md`.
+Il documento di design è `docs/GDD.md` (v10): **leggilo prima di qualunque modifica al gioco.** Dove mettere le mani nel codice sta in `docs/ARCHITETTURA.md`.
 
 ## La frase che decide tutto
 
@@ -12,7 +12,7 @@ Prima si fa a mano, e dev'essere bello farlo a mano. Poi arriva la macchina, e s
 
 ## Cosa vale e cosa no
 
-Il 2026-12-24 l'autore ha provato Torre di Guardia (*"No, lo trovo noioso"*) e ha chiesto questo gioco. Valgono **solo** `GDD.md` v9 e `ROADMAP.md` v21. Torre di Guardia è intera al commit `cebd670`, il gioco dell'isola al commit `f10a275`. Da non riportare in vita:
+Il 2026-12-24 l'autore ha provato Torre di Guardia (*"No, lo trovo noioso"*) e ha chiesto questo gioco. Valgono **solo** `GDD.md` v10 e `ROADMAP.md` v22. Torre di Guardia è intera al commit `cebd670`, il gioco dell'isola al commit `f10a275`. Da non riportare in vita:
 
 > orde · torri · sconfitta · corsie · reclute · personaggio con la levetta · operaio che porta le casse
 
@@ -65,7 +65,7 @@ L'autore **non sa programmare** e lavora **dal telefono**. Quindi:
 - `npm install`: dipendenze
 - `npm run dev`: sviluppo locale
 - `npm run build`: build di produzione (**deve passare**)
-- `npm run simula`: il computer gioca a tre ritmi e dice quando arriva ogni traguardo (circa 20 secondi)
+- `npm run simula`: il computer gioca a tre ritmi e dice quando arriva ogni traguardo (circa 10 secondi)
 - `npm run simula -- --salva CARTELLA`: lascia una valle salvata dopo ogni traguardo, per guardare le fasi avanzate senza rigiocare
 - `npm run pagina`: tutto il gioco in un file solo, `pagina/index.html`, da pubblicare come pagina di prova
 

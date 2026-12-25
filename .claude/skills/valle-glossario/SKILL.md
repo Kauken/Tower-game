@@ -19,9 +19,10 @@ description: Vocabolario condiviso fra il linguaggio comune dell'autore e le ent
 | **il paniere, l'inventario, il magazzino** | la roba raccolta, una sola per tutta la valle | `p.roba` |
 | **la forza, l'energia** | quella del ruscello, dalla ruota | `forza(p)` |
 | **l'automazione** | una macchina che toglie un gesto | |
-| **i mezzi** | mietitrice (era 3), dirigibili (era 4): non esistono ancora | `ROADMAP.md` |
+| **i mezzi** | mietitrice, custodi di pietra, dirigibile | `trasporti.js` |
+| **il nastro** | collega due macchine, o una macchina e la dispensa | `p.nastri` |
 | **le nuvole** | coprono le terre chiuse | `aperta(p, i)` |
-| **lo spiritello** | passa ogni tanto, toccato fa un regalo | `natura.json` → `folletto` |
+| **la luce del bosco** (nel codice `folletto`) | passa ogni tanto, toccata fa un regalo | `natura.json` → `folletto` |
 
 ## Il registro dei rifiuti: leggilo prima di proporre
 
@@ -29,6 +30,8 @@ description: Vocabolario condiviso fra il linguaggio comune dell'autore e le ent
 | --- | --- | --- |
 | **Torre di Guardia (difendere un borgo dalle orde)** | 2026-12-24 | *"No, lo trovo noioso"*: *"guardavo e basta"*, *"l'aspetto o l'atmosfera"* |
 | **La grafica morbida, a forme lisce da app** | 2026-12-25 | *"non mi piace proprio, falla più alla Stardew Valley, troppo brutta così"* |
+| **L'aria infantile** (guance rosse, vocine, esclamazioni) | 2026-12-25 | *"non farlo troppo infantile"* |
+| **Il caos sullo schermo** | 2026-12-25 | *"non fare un gioco caotico e noioso"* |
 | **Un personaggio da guidare** | rifiutato **cinque volte** | *"non l'omino che si muove"* · *"non vorrei un personaggio ma più da gestionale che col dito comando"* · *"va bene la torre al centro ferma"* · *"nessun personaggio"* |
 | **Le corsie** | 2026-12-24 | *"non vorrei un tower defence a corsie, ma più un gioco a orde"* |
 | **Il tower defense a reclute** | 2026-08-11 | *"sembra molto noioso da vedere e giocare"* |

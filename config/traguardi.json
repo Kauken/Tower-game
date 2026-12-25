@@ -443,7 +443,7 @@
       "nome": "La valle dall'alto",
       "testo": "Da lassù la valle sta in una mano. Fu allora che capii di essere stanca.",
       "vuole": {
-        "tela": 40,
+        "tela": 54,
         "asse": 160,
         "lume": 12
       },
@@ -464,9 +464,9 @@
       "vuole": {
         "elisir": 24,
         "torta": 40,
-        "lume": 30,
-        "tela": 40,
-        "lingotto": 80
+        "lume": 24,
+        "tela": 26,
+        "lingotto": 64
       },
       "sblocca": [],
       "premio": "La valle si sveglia tutta",

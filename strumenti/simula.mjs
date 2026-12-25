@@ -70,6 +70,7 @@ function gioca(ritmo) {
     if (vuoi) for (const [id, n] of Object.entries(edifici[vuoi].costo)) chiedi(id, n)
     return s
   }
+  const campoAccanto = (k) => VICINI.some((d) => p.celle[k + d]?.t === 'campo' && Math.abs(P.colonna(k + d) - P.colonna(k)) <= 2)
   const daCostruire = () => {
     const f = P.forza(p)
     const poca = f.data - f.usata < 2
@@ -137,7 +138,7 @@ function gioca(ritmo) {
     }
     const b = daCostruire()
     if (b && !P.divieto(p, b)) {
-      const i = p.celle.findIndex((_, k) => P.siMette(p, b, k) && (!edifici[b].vicino || VICINI.filter((d) => p.celle[k + d]?.t === 'campo').length > 0) && (!edifici[b].annaffia || VICINI.some((d) => p.celle[k + d]?.t === 'campo')))
+      const i = p.celle.findIndex((_, k) => P.siMette(p, b, k) && (!edifici[b].vicino || campoAccanto(k)) && (!edifici[b].annaffia || campoAccanto(k)))
       if (i >= 0 && P.costruisci(p, b, i)) passa(ritmo * 6, 'costruire')
     }
     const s = serve()
