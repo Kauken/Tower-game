@@ -41,6 +41,7 @@ Il dito → `gestoPer` decide il gesto quando si appoggia → `applica` su ogni 
 - **Cambiare la mappa cambia la durata**: dopo, si rifà `npm run simula`.
 - **I pannelli lunghi**: ogni griglia ha `minmax(0, 1fr)`, o il contenuto la allarga fuori dallo schermo.
 - **`partita.js` e `trasporti.js` si importano a vicenda**: quello che serve appena si carica il file (`indice`, `colonna`, `riga`) sta in `config.js`, o la build si rompe anche se in sviluppo va.
+- **L'erba appena falciata è ancora una cella `erba`** (`alta: false`), non una cella vuota: chi cerca il prato libero deve contarle entrambe.
 - **`p.coperte`** dice quali celle hanno sopra un nastro (1) o il giro della mietitrice (2). Dopo ogni modifica a nastri o giri: `segnaCoperte`.
 - **La cella prima della colonna 0 è l'ultima della riga sopra.** Chi guarda i vicini sommando numeri deve controllare anche la colonna. Il giocatore finto ci è cascato e sembrava un blocco del gioco.
 - **Un campo nuovo di `p`** che conta deve passare da `impacchetta` e `riapri`.

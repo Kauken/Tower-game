@@ -168,8 +168,13 @@ export function creaGioco() {
     const B = valle.vista.bordo_px
     const v = (a, min, max) => (a < min + B ? (a - min - B) / B : a > max - B ? (a - max + B) / B : 0)
     const lim = (k) => Math.max(-1, Math.min(1, k)) * valle.vista.bordo_velocita * dt
-    const dx = lim(v(d.x, 0, g.vw))
-    const dy = lim(v(d.y, g.sopra, g.vh - g.sotto))
+    // chi comincia gia' sul bordo non fa scappare la vista: prima ne deve uscire
+    const fx = v(d.x, 0, g.vw)
+    const fy = v(d.y, g.sopra, g.vh - g.sotto)
+    if (!fx) d.liberoX = true
+    if (!fy) d.liberoY = true
+    const dx = d.liberoX ? lim(fx) : 0
+    const dy = d.liberoY ? lim(fy) : 0
     if (!dx && !dy) return
     g.cam.x += dx / g.cam.z
     g.cam.y += dy / g.cam.z
@@ -237,7 +242,9 @@ export function creaGioco() {
       return
     }
     const modo = ['edificio', 'togli', 'sposta', 'nastro', 'rotta'].includes(g.mano.tipo)
-    const gesto = i < 0 || modo ? null : P.gestoPer(g.p, i, g.mano)
+    // Finche' non c'e' la zappa si falcia e basta, da qualunque punto si parta:
+    // il primissimo gesto non deve spostare la vista.
+    const gesto = i < 0 || modo ? null : P.gestoPer(g.p, i, g.mano) || (!P.ha(g.p, 'zappa') && P.aperta(g.p, i) && (g.p.celle[i]?.t || 'erba') === 'erba' ? 'falcia' : null)
     if (!modo && i >= 0 && P.cosaIn(g.p, i)?.t === 'edificio' && P.aperta(g.p, i)) premuto = { i: P.ancora(g.p, i), t: g.t, d }
     if (gesto && gesto !== 'apri') {
       passata = { gesto, serviti: new Set(), prossimo: 0, n: 0, x: q.x, y: q.y }
@@ -713,7 +720,7 @@ export function creaGioco() {
       const q = centro(i)
       const fila = colonna(i) < LARGA - 1 && PROVE[c.dito](g.p.celle[i + 1], i + 1) ? 0 : 120
       // il dito non indica una cella nascosta dietro a qualcosa di alto
-      for (const sotto of [1, 2]) if (['grande', 'albero', 'casa', 'edificio'].includes(P.cosaIn(g.p, i + sotto * LARGA)?.t) || ['grande'].includes(P.cosaIn(g.p, i + sotto * LARGA + 1)?.t)) return
+      for (const lato of [0, 1]) for (const sotto of [1, 2, 3]) if ((sotto < 3 ? ['grande', 'albero', 'casa', 'edificio'] : ['grande', 'casa']).includes(P.cosaIn(g.p, i + lato + sotto * LARGA)?.t)) return
       const d = Math.hypot(q.x - m.x, q.y - m.y) + fila
       if (d < d0) {
         d0 = d
