@@ -1,7 +1,7 @@
 // L'unico file che tocca la memoria del telefono. Con Capacitor si cambia qui.
 
-// La valle del mercato. Quella vecchia resta dov'era, sotto 'vallechiara'.
-const VALLE = 'vallechiara_mercato'
+// La fattoria vera. Quelle di prima restano dov'erano, sotto i loro nomi.
+const VALLE = 'vallechiara_fattoria'
 const ROTTO = 'vallechiara_non_letto'
 const SUONI = 'vallechiara_suoni'
 

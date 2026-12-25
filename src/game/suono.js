@@ -60,6 +60,10 @@ export function creaSuono(scelte) {
   const V = {
     legno: () => { suona(210 + Math.random() * 30, 0.1, 0.26, 'triangle', 0, 120); soffio(1300, 0.05, 0.16) },
     pietra: () => { suona(900 + Math.random() * 180, 0.07, 0.1, 'triangle', 0, 600); soffio(3400, 0.05, 0.16, 3) },
+    forbici: () => { soffio(5200, 0.05, 0.12, 4); soffio(4200, 0.05, 0.1, 4, undefined, 0.07) },
+    latte: () => { soffio(1800, 0.1, 0.12, 2, 3400); suona(420, 0.08, 0.05, 'sine', 0.02, 620) },
+    becca: () => suona(980 + Math.random() * 300, 0.03, 0.04, 'triangle'),
+    coccode: () => [0, 0.09, 0.2].forEach((t, k) => suona(k === 2 ? 720 : 540, k === 2 ? 0.14 : 0.05, 0.035, 'triangle', t, k === 2 ? 520 : 600)),
     cade: () => { suona(160, 0.28, 0.24, 'triangle', 0, 65); soffio(700, 0.25, 0.14, 0.7, 260) },
     zappa: () => { soffio(480, 0.12, 0.28, 1, 240) },
     semina: (n) => suona(nota(3 + (n % 5)), 0.09, 0.07, 'sine', 0, nota(5 + (n % 5))),

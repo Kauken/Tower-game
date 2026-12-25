@@ -10,7 +10,7 @@ const somma = (o) => Object.values(o).reduce((a, b) => a + b, 0)
 // La strada di chi porta la roba: dal mercato del paese alla cassetta.
 const rigaStrada = valle.mappa.findIndex((r) => r[0] === '=')
 const colCassetta = valle.mappa.find((r) => r.includes('C')).indexOf('C')
-export const STRADA = [[3.5, rigaStrada + 4.6], [3.5, rigaStrada + 1.4], [colCassetta - 0.6, rigaStrada + 1.4]]
+export const STRADA = [[4.3, rigaStrada + 4.8], [4.3, rigaStrada + 1.4], [colCassetta - 0.6, rigaStrada + 1.4]]
 const TRATTI = STRADA.slice(1).map(([x, y], k) => Math.hypot(x - STRADA[k][0], y - STRADA[k][1]))
 const LUNGA = TRATTI.reduce((a, b) => a + b, 0)
 export function doveMezzo(p) {

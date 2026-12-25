@@ -2,12 +2,12 @@
 @import '@fontsource/nunito/latin-800.css';
 :root {
   --testo: #33413f; --piano: #66736e; --carta: #fffaf0; --velo: #f1ead9; --linea: #e5e0d0;
-  --verde: #4a8a4a; --verde2: #a9d39a; --oro: #ffdb5c; --rosso: #b23c2f;
+  --verde: #4a8a4a; --oro: #ffdb5c; --rosso: #b23c2f;
   --ombra: 0 2px 0 #33413f33;
   --giu: env(safe-area-inset-bottom, 0px); --su: env(safe-area-inset-top, 0px);
 }
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-html, body, #root { height: 100%; overflow: hidden; background: #93c46c; }
+html, body, #root { height: 100%; overflow: hidden; background: #8fc268; }
 body { font: 700 16px/1.3 Nunito, system-ui, sans-serif; color: var(--testo); user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; touch-action: manipulation; text-align: left; }
 button:focus-visible { outline: 3px solid #3f6d96; outline-offset: 2px; }
@@ -34,9 +34,11 @@ header button { pointer-events: auto; }
 .tre { width: 5px; height: 5px; border-radius: 3px; background: var(--testo); box-shadow: -9px 0 var(--testo), 9px 0 var(--testo); }
 .avvisi { display: grid; justify-items: center; }
 .avvisi p { padding: 8px 14px; display: flex; gap: 8px; align-items: center; text-align: center; animation: entra .16s; }
+.banda { background: var(--carta); border-radius: 14px; box-shadow: 0 0 0 3px var(--oro), var(--ombra); padding: 10px 14px; display: grid; justify-items: center; gap: 2px; text-align: center; animation: entra .2s; }
+.banda b { font-size: 18px; } .banda > span { color: var(--piano); font-size: 15px; }
+.nuove { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 16px; padding-top: 4px; } .nuove i { display: flex; gap: 6px; align-items: center; color: var(--testo); font-weight: 800; }
 .asta { display: block; height: 8px; border-radius: 4px; background: var(--linea); position: relative; overflow: hidden; margin-top: 5px; }
 .asta i { position: absolute; inset: 0 auto 0 0; background: var(--verde); border-radius: 4px; transition: width .3s; }
-.asta .avuto { background: var(--verde2); }
 
 footer { position: absolute; inset: auto 0 0; padding: 0 12px calc(14px + var(--giu)); max-width: 560px; margin: auto; pointer-events: none; display: grid; gap: 10px; }
 footer > * { pointer-events: auto; }
@@ -50,10 +52,10 @@ footer > * { pointer-events: auto; }
 .presa { position: relative; flex: 1; min-width: 0; height: 72px; display: grid; justify-items: center; align-content: center; gap: 2px; font-size: 14px; font-weight: 800; white-space: nowrap; }
 .presa:active, .tasto:active { transform: translateY(2px); box-shadow: none; }
 .presa.scelta { box-shadow: 0 0 0 3px var(--testo); }
-.presa.spenta { background: #dfe3d0; } .presa.spenta img { opacity: .5; }
+.presa em { position: absolute; top: 4px; right: 7px; font-size: 13px; }
 .qui { animation: lampo 1s infinite; }
 .presa u { position: absolute; top: 7px; right: 7px; width: 11px; height: 11px; border-radius: 6px; background: #cf6552; }
-.semi { display: flex; padding: 4px; } .semi .presa { box-shadow: none; height: 66px; }
+.semi { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 4px; } .semi .presa { box-shadow: none; height: 66px; } .semi .presa span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
 .inMano { display: flex; align-items: center; gap: 10px; padding: 10px 10px 10px 16px; min-height: 72px; }
 .inMano p { flex: 1; line-height: 1.25; font-size: 15px; color: var(--piano); } .inMano b { display: block; font-size: 18px; color: var(--testo); }
 .inMano .tasto { width: auto; padding: 0 16px; }
@@ -73,16 +75,23 @@ article, .edificio { background: var(--carta); border-radius: 14px; padding: 12p
 .edificio.no { background: #f8f3e5; } .edificio.no img { opacity: .6; }
 .prezzo { display: inline-flex; gap: 4px; align-items: center; font-weight: 800; white-space: nowrap; } .edificio .poco { color: var(--rosso); }
 .ricetta { display: flex; gap: 8px; align-items: center; font-weight: 800; } .ricetta i { display: flex; gap: 2px; align-items: center; } .ricetta em { color: var(--piano); }
+.costi { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; } .toglie { color: #2f6b38; } .stelle { display: flex; gap: 4px; align-items: center; }
+.compra { min-width: 84px; min-height: 48px; border-radius: 12px; background: #cfe7c2; padding: 4px 10px; display: grid; justify-items: center; align-content: center; } .compra small { font-size: 13px; color: #44604a; } .compra.no { background: #e5dfcf; } .compra .poco, .costi .poco { color: var(--rosso); }
+.sempre { min-height: 44px; font-size: 14px; color: #3f6d96; justify-self: start; padding-right: 12px; } .sempre.si { color: #2f6b38; }
+.mestiere { display: flex; gap: 12px; align-items: center; width: 100%; min-height: 56px; background: var(--velo); border-radius: 12px; padding: 8px 12px; } .mestiere span { display: grid; } .mestiere small { line-height: 1.25; } .mestiere.no img { opacity: .6; }
 .tasto { min-height: 50px; width: 100%; border-radius: 14px; background: #3f7f43; color: #fff; font-weight: 800; font-size: 17px; padding: 0 12px; display: flex; gap: 6px; align-items: center; justify-content: center; text-align: center; box-shadow: 0 3px 0 #2d5f35; }
 .tasto:disabled { background: #d8d2c1; color: #5c675f; box-shadow: none; } .tasto.chiaro { background: var(--carta); color: var(--testo); box-shadow: 0 3px 0 #33413f26; font-size: 16px; }
 .inMano .chiaro { background: var(--velo); }
+.tasto.piccolo { min-height: 44px; background: var(--velo); box-shadow: none; font-size: 15px; }
 .coppia { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 10px; }
 .interr { min-width: 92px; min-height: 48px; padding: 5px 10px; border-radius: 12px; background: #e5dfcf; display: grid; justify-items: center; align-content: center; line-height: 1.15; } .interr small { font-size: 13px; color: #55615c; } .interr.si { background: #cfe7c2; }
-.scelte { display: flex; gap: 8px; } .scelte button { flex: 1; display: grid; justify-items: center; padding: 8px 4px; border-radius: 12px; background: var(--velo); font-weight: 800; } .scelte [aria-pressed=true] { background: #cfe7c2; box-shadow: 0 0 0 2px var(--verde); }
+.scelte { display: flex; gap: 8px; } .scelte.griglia { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); } .scelte button { flex: 1; min-height: 44px; display: grid; justify-items: center; align-content: center; padding: 6px 4px; font-size: 15px; border-radius: 12px; background: var(--velo); font-weight: 800; } .scelte [aria-pressed=true] { background: #cfe7c2; box-shadow: 0 0 0 2px var(--verde); }
 .stato { color: var(--rosso); }
 .doni { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; } .doni span { display: grid; justify-items: center; gap: 4px; background: var(--carta); border-radius: 14px; padding: 10px 12px; min-width: 96px; font-weight: 800; font-size: 14px; text-align: center; }
+.piccoli span { min-width: 84px; padding: 8px; font-size: 13px; } .ricetta.larga { flex-wrap: wrap; gap: 8px 16px; }
 .fasi { list-style: none; display: grid; gap: 2px; background: var(--carta); border-radius: 14px; padding: 8px 14px; }
 .fasi li { display: grid; grid-template-columns: 1fr auto; padding: 7px 0 7px 22px; position: relative; } .fasi small { grid-column: 1; line-height: 1.25; } .fasi em { grid-column: 2; grid-row: 1; color: var(--piano); }
+.fasi .poi { color: var(--piano); padding: 4px 0 4px 22px; } .fasi .poi::before { top: 8px; }
 .fasi li::before { content: ''; position: absolute; left: 0; top: 12px; width: 12px; height: 12px; border-radius: 6px; background: var(--linea); } .fasi .ora::before { background: var(--oro); box-shadow: 0 0 0 3px #f3cd78; } .fasi .fatta::before { background: var(--verde); }
 .comandi p { color: var(--piano); } .comandi b { color: var(--testo); }
 .nota { color: var(--piano); text-align: center; font-size: 15px; }

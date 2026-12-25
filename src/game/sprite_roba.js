@@ -1,14 +1,9 @@
 // La roba, gli attrezzi e le piante: disegni piccoli, 16x16.
 
 import { griglia } from './pixel.js'
-import { LEGNO, ASSE, PAGLIA, FERRO, INTONACO, ORO, RAME, TELA, FOGLIA, pietra } from './tinte.js'
+import { LEGNO, ASSE, PAGLIA, FERRO, INTONACO, ORO, FOGLIA } from './tinte.js'
 
-const lingotto = (t, x, y) => t.poli([[x + 2, y], [x + 9, y], [x + 11, y + 5], [x, y + 5]], RAME[2]).r(x + 2, y, 7, 1, RAME[4]).r(x + 2, y + 1, 7, 1, RAME[3]).r(x, y + 4, 11, 1, RAME[1])
 const manico = (t, x0, y0, x1, y1) => t.l(x0, y0, x1, y1, LEGNO[2], 2).l(x0, y0, x1, y1, LEGNO[4])
-const dente = (t, cx, cy, r, n, c) => {
-  for (let k = 0; k < n; k++) t.r(Math.round(cx - 1 + Math.cos((k * 6.283) / n) * r), Math.round(cy - 1 + Math.sin((k * 6.283) / n) * r), 2, 2, c[k > 0 && k < n / 2 ? 1 : 3])
-  return t.palla(cx, cy, r - 0.6, r - 0.6, [c[1], c[2], c[3], c[4]]).r(cx - 1, cy - 1, 2, 2, '#33413f')
-}
 export const OGGETTI = {
   rapa(t) {
     t.palla(8, 9.5, 5, 4.4, ['#9a3574', '#cf5a98', '#ef8dbb', '#ffc4dc', '#ffffff'])
@@ -22,13 +17,13 @@ export const OGGETTI = {
     }
     t.r(6, 10, 4, 2, '#c74a30')
   },
-  legno(t) {
+  legna(t) {
     const tr = (x, y) => t.r(x, y, 10, 5, LEGNO[2]).r(x, y, 10, 1, LEGNO[4]).r(x, y + 4, 10, 1, LEGNO[0]).r(x + 2, y + 2, 4, 1, LEGNO[1]).r(x + 9, y, 3, 5, ASSE[4]).r(x + 10, y + 1, 1, 3, ASSE[2])
     tr(4, 3)
     t.contorno()
     tr(1, 8)
   },
-  asse(t) {
+  assi(t) {
     // due tavole dritte, una sull'altra, con la testa chiara e i chiodi
     const a = (x, y) => t.r(x, y, 12, 4, ASSE[3]).r(x, y, 12, 1, ASSE[4]).r(x, y + 3, 12, 1, ASSE[1]).r(x + 3, y + 1, 4, 1, ASSE[2]).r(x + 6, y + 2, 4, 1, ASSE[2]).p(x + 1, y + 1, LEGNO[0]).p(x + 10, y + 1, LEGNO[0])
     a(3, 2)
@@ -40,39 +35,69 @@ export const OGGETTI = {
     t.palla(8, 10, 5.6, 5, INTONACO).r(5, 4, 6, 3, INTONACO[3]).r(4, 3, 8, 1, INTONACO[4]).r(5, 6, 6, 1, LEGNO[2])
     t.l(8, 8, 8, 12, PAGLIA[2]).p(7, 9, PAGLIA[2]).p(9, 9, PAGLIA[2]).p(7, 11, PAGLIA[2]).p(9, 11, PAGLIA[2])
   },
-  pane(t) {
-    t.palla(8, 9, 6.8, 4.4, ['#8a4818', '#b8692a', '#dd9340', '#f3b95f', '#ffdf96'])
-    for (const x of [4, 7, 10]) t.l(x, 9, x + 2, 6, '#fff0c0')
+  more(t) {
+    for (const [x, y] of [[5, 7], [10, 7], [8, 11]]) t.palla(x, y, 3.4, 3.2, ['#3a2468', '#5a3a8c', '#7c58b4', '#b69ae0'])
+    t.r(6, 3, 4, 1, FOGLIA[2]).r(7, 2, 2, 3, FOGLIA[3]).r(4, 4, 3, 1, FOGLIA[3]).r(10, 4, 3, 1, FOGLIA[2])
   },
-  rame(t) {
-    pietra(t, 8, 8.5, 6.4, 5.6, ['#3d4a5c', '#586a78', '#7b8f96', '#a3b5b3', '#cfdad0'], 4)
-    for (const [x, y] of [[5, 6], [9, 5], [7, 10], [11, 9]]) t.r(x, y, 2, 2, RAME[2]).p(x, y, RAME[4])
+  carota(t) {
+    t.poli([[4, 6], [10, 5], [12, 8], [3, 15], [2, 14]], '#ef7d2c').l(5, 7, 3, 13, '#ffa552').l(8, 7, 10, 8, '#c85a1c').l(6, 10, 7, 11, '#c85a1c')
+    t.l(9, 5, 9, 1, FOGLIA[2], 2).l(10, 5, 13, 2, FOGLIA[3], 2).l(10, 6, 14, 6, FOGLIA[1])
   },
-  lino(t) {
-    for (const d of [-4, -1.5, 1.5, 4]) t.l(8, 14, 8 + d, 5, FOGLIA[2]).l(8, 13, 8 + d * 0.8, 7, FOGLIA[1])
-    for (const [x, y] of [[4, 4], [7, 2], [10, 3], [12, 5]]) t.r(x - 1, y, 3, 1, '#6f93d8').r(x, y - 1, 1, 3, '#a9c4f2').p(x, y, '#f7f0e0')
-    t.r(6, 10, 4, 2, PAGLIA[3])
+  patata(t) {
+    t.palla(6, 6, 4.6, 3.8, ['#9a6a3c', '#c08c54', '#dcae74', '#f2cf9c']).p(5, 6, '#7a5230').p(8, 7, '#7a5230')
+    t.contorno()
+    t.palla(9.5, 10.5, 5, 4, ['#9a6a3c', '#c08c54', '#dcae74', '#f2cf9c']).p(8, 10, '#7a5230').p(11, 11, '#7a5230').p(11, 8, '#7a5230')
   },
-  tela(t) {
-    t.r(2, 4, 12, 9, TELA[3]).r(2, 4, 12, 1, TELA[4]).r(2, 12, 12, 1, TELA[1]).r(12, 4, 2, 9, TELA[2])
-    t.r(2, 7, 12, 1, '#7f4a5e').r(2, 9, 12, 1, '#a06e80').palla(3, 8.5, 2, 4.5, TELA).p(3, 8, TELA[0])
+  mais(t) {
+    t.palla(8, 7, 3.6, 6.4, ORO)
+    for (let y = 2; y < 13; y += 2) for (let x = 6; x < 11; x += 2) t.p(x, y, ORO[1])
+    t.poli([[3, 5], [7, 14], [7, 15], [4, 13]], FOGLIA[3]).poli([[13, 5], [9, 14], [9, 15], [12, 13]], FOGLIA[1]).r(7, 12, 3, 3, FOGLIA[2])
   },
-  torta(t) {
-    t.palla(8, 11, 6.6, 3.4, ['#8a4818', '#b8692a', '#dd9340']).r(2, 7, 12, 4, '#c98236').r(2, 7, 2, 4, '#f3b95f')
-    t.palla(8, 7, 6.4, 2.8, ['#e8b34a', '#f6cf6a', '#ffe8a0']).p(5, 7, '#b8412f').p(8, 6, '#b8412f').p(11, 7, '#b8412f').r(4, 9, 1, 2, '#ffe8a0').r(9, 9, 1, 3, '#ffe8a0')
+  zucca(t) {
+    for (const [x, c] of [[4.5, 0], [11.5, 0], [8, 1]]) t.palla(x, 9.5, c ? 4 : 3.8, 5, ['#a84a18', '#d86a20', '#f28c34', '#ffb868'])
+    t.r(7, 2, 2, 3, FOGLIA[1]).r(9, 2, 3, 1, FOGLIA[3])
   },
-  lingotto(t) { lingotto(t, 4, 3); t.contorno(); lingotto(t, 1, 8) },
-  ingranaggio(t) { dente(t, 8, 8, 5.8, 8, FERRO) },
-  mobile(t) {
-    // una poltrona
-    t.r(3, 2, 10, 8, '#5b8fb9').r(3, 2, 10, 2, '#86b3d3').r(1, 7, 3, 6, '#5b8fb9').r(12, 7, 3, 6, '#3f6d96').r(1, 7, 3, 1, '#86b3d3').r(12, 7, 3, 1, '#86b3d3')
-    t.r(4, 9, 8, 3, '#86b3d3').r(4, 12, 8, 1, '#3f6d96').r(2, 13, 2, 2, LEGNO[2]).r(12, 13, 2, 2, LEGNO[1])
+  mela(t) {
+    t.palla(6, 9, 4.4, 5, ['#8c1f2c', '#c8323a', '#e6574c', '#ff9a86']).palla(10, 9, 4.2, 5, ['#8c1f2c', '#c8323a', '#dc4a44']).r(4, 7, 2, 2, '#ffc4b4')
+    t.l(8, 5, 9, 1, LEGNO[1]).r(10, 2, 3, 2, FOGLIA[3])
   },
-  motore(t) {
-    t.r(3, 6, 10, 7, '#cf6552').r(3, 6, 10, 2, '#e58a72').r(3, 11, 10, 2, '#a8483c').r(4, 3, 2, 3, FERRO[2]).r(8, 3, 2, 3, FERRO[2]).r(3, 2, 4, 2, FERRO[3]).r(7, 2, 4, 2, FERRO[3])
-    t.r(13, 8, 2, 3, FERRO[1]).r(3, 13, 3, 2, FERRO[0]).r(10, 13, 3, 2, FERRO[0])
-    t.palla(8, 10, 2.4, 2.4, [FERRO[1], FERRO[2], FERRO[4]])
+  lana(t) {
+    for (const [x, y, r] of [[5, 9, 4], [11, 9, 4], [8, 6, 4.4], [8, 11, 3.6]]) t.palla(x, y, r, r, ['#c4b6a4', '#e2d8c8', '#f6f0e2', '#ffffff'])
+    t.l(4, 10, 7, 8, '#c4b6a4').l(9, 11, 12, 9, '#c4b6a4').l(6, 5, 9, 4, '#c4b6a4')
+  },
+  latte(t) {
+    t.r(4, 6, 8, 8, FERRO[2]).r(4, 6, 2, 8, FERRO[4]).r(10, 6, 2, 8, FERRO[1]).r(5, 3, 6, 3, FERRO[2]).r(5, 3, 1, 3, FERRO[4]).r(4, 2, 8, 2, FERRO[3]).r(4, 9, 8, 3, '#fffaf0').r(4, 13, 8, 1, FERRO[0]).l(2, 6, 2, 9, FERRO[1]).l(13, 6, 13, 9, FERRO[1])
+  },
+  fieno(t) {
+    t.r(2, 4, 12, 10, PAGLIA[2]).r(2, 4, 12, 2, PAGLIA[4]).r(2, 13, 12, 1, PAGLIA[0]).r(5, 4, 1, 10, '#b8453a').r(10, 4, 1, 10, '#b8453a')
+    for (const [x, y] of [[3, 8], [7, 7], [8, 11], [12, 9], [3, 11]]) t.l(x, y, x + 1, y + 1, PAGLIA[1])
+    t.l(4, 3, 3, 1, PAGLIA[3]).l(9, 3, 10, 1, PAGLIA[3])
+  },
+  becchime(t) {
+    t.palla(8, 11, 6.4, 4, LEGNO).palla(8, 9, 6, 2.8, PAGLIA)
+    for (const [x, y] of [[4, 9], [7, 8], [10, 9], [9, 10], [6, 10]]) t.p(x, y, PAGLIA[4]).p(x + 1, y, PAGLIA[1])
+    t.p(3, 4, PAGLIA[3]).p(7, 3, PAGLIA[2]).p(11, 5, PAGLIA[3])
+  },
+  concime(t) {
+    t.palla(8, 11, 6.6, 3.6, ['#3f2a20', '#5e3f2c', '#7a5438', '#94694a']).palla(7.5, 7, 3.8, 3.4, ['#5e3f2c', '#7a5438', '#94694a']).l(8, 5, 11, 1, FOGLIA[3], 2).l(8, 5, 5, 2, FOGLIA[4])
+  },
+  alberello(t) { t.r(7, 9, 2, 5, LEGNO[2]).palla(8, 6, 5.4, 5, ['#2f6e46', '#4a9450', '#78b85c', '#b0da74']).r(4, 13, 8, 2, LEGNO[1]) }
+}
+// I semi: un sacchetto chiaro con la pianta disegnata sopra.
+export const sacchetto = (frutto) => {
+  const t = griglia(18, 18, 9, 9)
+  t.palla(9, 11, 6.6, 6, INTONACO).r(5, 3, 8, 3, INTONACO[3]).r(5, 5, 8, 1, '#b8453a').r(4, 2, 10, 1, INTONACO[4])
+  t.contorno()
+  if (frutto) {
+    const f = griglia(16, 16, 8, 8)
+    frutto(f)
+    // la figura a meta' misura, un pixel ogni due
+    for (let y = 0; y < 16; y += 2) for (let x = 0; x < 16; x += 2) {
+      const c = f.c(x, y) || f.c(x + 1, y) || f.c(x, y + 1) || f.c(x + 1, y + 1)
+      if (c) t.p(5 + x / 2, 7 + y / 2, c)
+    }
   }
+  return t
 }
 export const ATTREZZI = {
   ascia(t) { manico(t, 12, 13, 6, 3); t.poli([[6, 1], [8, 6], [3, 10], [1, 4]], FERRO[2]).l(2, 4, 3, 9, FERRO[4]).l(6, 2, 7, 5, FERRO[0]) },
@@ -91,14 +116,21 @@ export const ATTREZZI = {
     t.gia = true
   },
   martello(t) { manico(t, 12, 14, 6, 6); t.poli([[2, 6], [8, 0], [11, 3], [5, 9]], FERRO[2]).l(2, 6, 7, 1, FERRO[4]).l(5, 8, 10, 3, FERRO[0]) },
-  alberello(t) {
-    t.r(7, 9, 2, 6, LEGNO[2]).palla(8, 6, 5.4, 5, ['#4c8f4e', '#5da35a', '#5da35a', '#79b969'])
-  },
-  nastro(t) {
-    t.r(1, 4, 14, 8, '#d5d8e0').r(1, 4, 14, 1, '#7f869c').r(1, 11, 14, 1, '#7f869c')
-    for (const x of [3, 8]) t.l(x, 5, x + 2, 7, '#7f869c', 2).l(x + 2, 8, x, 9, '#7f869c', 2)
-  },
   moneta(t) { t.palla(8, 8, 6.4, 6.4, ['#c28a2c', '#e3b04a', '#f3cd78', '#ffe9a8']).r(7, 5, 2, 6, '#c28a2c') },
+  forbici(t) {
+    t.l(4, 14, 11, 2, FERRO[3], 2).l(11, 14, 4, 2, FERRO[2], 2)
+    for (const x of [3.5, 11.5]) t.palla(x, 13, 2.8, 2.6, ['#b8453a', '#e0684a']).palla(x, 13, 1.1, 1, ['#fffaf0'])
+  },
+  sacca(t) {
+    t.palla(8, 10, 6.4, 5.2, ['#7a451f', '#a2652c', '#c5873f', '#dea55a']).poli([[2, 6], [14, 6], [12, 10], [4, 10]], '#a2652c').r(3, 6, 10, 1, '#f2c882').r(7, 9, 2, 3, ORO[3])
+    for (let a = 0; a <= 12; a++) t.p(8 + Math.cos((a / 12) * Math.PI) * 5, 5 - Math.sin((a / 12) * Math.PI) * 4, LEGNO[1])
+  },
+  secchio(t) {
+    t.poli([[3, 6], [13, 6], [12, 14], [4, 14]], FERRO[2]).r(3, 6, 10, 2, '#fffaf0').l(4, 8, 5, 13, FERRO[4]).r(4, 13, 8, 1, FERRO[0])
+    for (let a = 0; a <= 12; a++) t.p(8 + Math.cos((a / 12) * Math.PI) * 5, 6 - Math.sin((a / 12) * Math.PI) * 4, FERRO[0])
+  },
+  stella(t) { t.poli([[8, 1], [10, 6], [15, 6], [11, 9], [13, 14], [8, 11], [3, 14], [5, 9], [1, 6], [6, 6]], ORO[3]).l(8, 2, 6, 7, ORO[4]).l(11, 9, 12, 13, ORO[1]).l(8, 11, 12, 13, ORO[2]) },
+  lettera(t) { t.r(1, 4, 14, 9, '#fff6dc').r(1, 12, 14, 1, '#d9c39a').l(1, 4, 7, 9, '#b08a66').l(14, 4, 8, 9, '#b08a66').palla(8, 9, 2.2, 2.2, ['#b8453a', '#e0684a']) },
   cartello(t) { t.r(7, 9, 2, 6, LEGNO[2]).r(2, 2, 12, 8, '#fff6dc').r(2, 8, 12, 2, '#d9c39a').r(4, 4, 8, 1, '#cf6552').r(4, 6, 5, 1, '#cf6552') }
 }
 export const PIANTE = {
@@ -129,13 +161,42 @@ export const PIANTE = {
       } else if (s) t.p(x - 1, piede - h / 2, FOGLIA[3]).p(x + 1, piede - h / 2 - 2, FOGLIA[4])
     }
   },
-  lino(t, s) {
-    const alto = [3, 7, 11, 13][s]
-    for (const [x, d] of [[3, -1.4], [5, -0.6], [8, 0], [10, 0.7], [12, 1.5]]) for (let j = 0; j < alto - Math.abs(d); j++) {
-      const q = x + (d * j) / 7
-      t.p(q, 18 - j, FOGLIA[j < 3 ? 1 : 2])
-      if (s && j % 3 === 1) t.p(q + (j % 2 ? 1 : -1), 18 - j, FOGLIA[3])
-      if (s === 3 && j > alto - Math.abs(d) - 2) t.r(q - 1, 17 - j, 3, 1, '#6f93d8').p(q, 16 - j, '#a9c4f2').p(q, 17 - j, '#f7f0e0')
+  carota(t, s) {
+    const alto = [3, 6, 8, 8][s]
+    for (const [x, d, n] of [[8, -0.5, 1], [8, 0.5, 2], [8, -0.15, 3], [8, 0.2, 2]]) for (let j = 0; j < alto; j++) {
+      const y = (s === 3 ? 14 : 18) - j
+      t.p(x + d * j, y, FOGLIA[n]).p(x + d * j + (j % 2 ? 1 : -1), y, FOGLIA[n + 1])
     }
+    if (s === 3) t.palla(8, 17, 3.2, 3.4, ['#c85a1c', '#ef7d2c', '#ffa552']).r(6, 18, 4, 1, '#c85a1c')
+  },
+  patata(t, s) {
+    const r = [2, 3.4, 4.8, 5.2][s]
+    t.palla(8, 18 - r, r, r * 0.8, [FOGLIA[0], FOGLIA[1], FOGLIA[2], FOGLIA[3]], 0.35, 5)
+    if (s > 1) for (const [x, y] of [[5, 12], [9, 10], [11, 14]]) t.r(x, y, 2, 2, '#f6f0ff').p(x, y, '#f5cc55')
+    if (s === 3) for (const [x, y] of [[4, 18], [11, 18]]) t.palla(x, y, 2.6, 2, ['#c08c54', '#dcae74', '#f2cf9c'])
+  },
+  mais(t, s) {
+    const alto = [4, 9, 15, 18][s]
+    for (let j = 0; j < alto; j++) t.r(7, 18 - j, 2, 1, FOGLIA[j % 5 === 4 ? 1 : 2])
+    for (let j = 3; j < alto - 1; j += 4) {
+      const v = j % 8 === 3 ? 1 : -1
+      t.l(8, 18 - j, 8 + v * 3, 15 - j, FOGLIA[3]).l(8 + v * 3, 15 - j, 8 + v * 5, 17 - j, FOGLIA[1])
+    }
+    if (s > 1) t.l(8, 18 - alto, 7, 16 - alto, PAGLIA[2]).p(9, 17 - alto, PAGLIA[3])
+    if (s === 3) t.palla(11, 10, 2, 3.4, ORO).palla(5, 13, 2, 3.2, ORO).p(11, 6, PAGLIA[1]).p(5, 9, PAGLIA[1])
+  },
+  zucca(t, s) {
+    const r = [2.4, 4, 6, 6.6][s]
+    t.palla(8, 17.5 - r * 0.45, r, r * 0.5, [FOGLIA[1], FOGLIA[2], FOGLIA[3]], 0.4, 9)
+    if (s === 2) t.r(5, 14, 2, 2, ORO[3]).r(10, 15, 2, 2, ORO[3])
+    if (s === 3) {
+      for (const x of [5, 11, 8]) t.palla(x, 14.5, 3.6, 4.4, ['#a84a18', '#d86a20', '#f28c34', '#ffb868'])
+      t.r(7, 9, 2, 2, FOGLIA[1])
+    }
+  },
+  fieno(t, s) {
+    const alto = [3, 5, 8, 10][s]
+    for (let x = 2; x < 15; x += 2) for (let j = 0; j < alto - (x % 3); j++) t.p(x + Math.round(j * (x % 4 ? 0.15 : -0.15)), 18 - j, FOGLIA[j > alto * 0.6 ? 3 : 2])
+    if (s === 3) for (const [x, y] of [[3, 8], [7, 9], [11, 8], [14, 10]]) t.r(x - 1, y, 2, 2, '#b07ad0').p(x - 1, y, '#dcb4f0')
   }
 }
